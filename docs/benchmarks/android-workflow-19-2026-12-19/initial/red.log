@@ -1,0 +1,51 @@
+> Building...
+√ Building...
+Application bundle generation complete. [5.157 seconds] - 2026-12-18T09:21:30.207Z
+
+
+ RUN  v5.0.5 C:/Development/ngrx-sqlite-store
+
+ ❯ |ngrx-sqlite-store| projects/ngrx-sqlite-store/src/lib/schema/workflow-cost.spec.ts (3 tests | 2 failed) 331ms
+   ❯ whole-feature reducers and array growth (3)
+     × loads complete reset input in one narrow result, including chunks, typed ids and escaped keys 143ms
+     × appends 100 events without rebuilding old element matches or looking up each old view by id 176ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |ngrx-sqlite-store| projects/ngrx-sqlite-store/src/lib/schema/workflow-cost.spec.ts > whole-feature reducers and array growth > loads complete reset input in one narrow result, including chunks, typed ids and escaped keys
+AssertionError: expected 11 to be less than or equal to 6
+ ❯ projects/ngrx-sqlite-store/src/lib/schema/workflow-cost.spec.ts:45:85
+     43|     expect(responses).toHaveLength(1);
+     44|     expect(responses[0].length).toBeGreaterThan(50);
+     45|     expect(Math.max(...responses[0].map((row: object) => Object.keys(r…
+       |                                                                                     ^
+     46|   });
+     47|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  |ngrx-sqlite-store| projects/ngrx-sqlite-store/src/lib/schema/workflow-cost.spec.ts > whole-feature reducers and array growth > appends 100 events without rebuilding old element matches or looking up each old view by id
+AssertionError: expected 2 to be +0 // Object.is equality
+
+- Expected
++ Received
+
+- 0
++ 2
+
+ ❯ projects/ngrx-sqlite-store/src/lib/schema/workflow-cost.spec.ts:67:18
+     65|     expect(old.childPos!.size).toBe(1200);
+     66|     expect(await read()).toEqual({ events: next });
+     67|     expect(maps).toBe(0);
+       |                  ^
+     68|   });
+     69|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  2 failed | 1 passed (3)
+   Start at  19:21:32
+   Duration  28.84s (environment 93%, setup 4%, tests 1%, transform 1%)
+

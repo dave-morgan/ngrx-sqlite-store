@@ -1,0 +1,35 @@
+> Building...
+√ Building...
+Initial chunk files | Names               |  Raw size
+chunk-JJHYMQOM.js   | -                   | 991.11 kB | 
+chunk-LJC3VT2F.js   | -                   | 458.93 kB | 
+chunk-NTHRBCQP.js   | -                   | 253.25 kB | 
+chunk-ADOO3V2J.js   | -                   |  18.29 kB | 
+main.js             | main                |   6.27 kB | 
+styles.css          | styles              |   4.17 kB | 
+chunk-JAAXABMO.js   | -                   |   2.23 kB | 
+
+                    | Initial total       |   1.73 MB
+
+Lazy chunk files    | Names               |  Raw size
+chunk-ZFQN53K5.js   | jeep-sqlite-entry   | 538.28 kB | 
+chunk-M52X5SFU.js   | -                   | 164.92 kB | 
+chunk-6XI4F7MB.js   | sql-wasm-browser    |  75.49 kB | 
+chunk-KPCVBU4V.js   | -                   |  37.48 kB | 
+chunk-TSSU3MKR.js   | ngrx-store-devtools |  34.57 kB | 
+chunk-6P7TVB7V.js   | todos-page          |  25.24 kB | 
+chunk-UUAQ4PPS.js   | index               |  23.18 kB | 
+chunk-25TCI3XV.js   | notes-page          |  20.11 kB | 
+chunk-RMMYQKGM.js   | -                   |  17.71 kB | 
+chunk-FSSHHIPW.js   | diagnostics-page    |  16.64 kB | 
+chunk-N2UCKVDV.js   | web                 |  14.40 kB | 
+chunk-LL62Q7NC.js   | todo-detail-page    |  11.30 kB | 
+chunk-UL4QCQPW.js   | app-config          |  11.16 kB | 
+chunk-BCKH2POV.js   | workflow-page       |  10.68 kB | 
+chunk-6AMNOBKG.js   | app                 |   9.17 kB | 
+...and 8 more lazy chunks files. Use "--verbose" to show all the files.
+
+Application bundle generation complete. [3.254 seconds] - 2026-12-18T19:28:51.592Z
+
+Output location: C:\Development\ngrx-sqlite-store\.tmp\phase19b\e2e-dist-sqlite
+

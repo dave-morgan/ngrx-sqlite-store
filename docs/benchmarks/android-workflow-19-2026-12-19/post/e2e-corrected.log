@@ -1,0 +1,55 @@
+[WebServer] (node:7892) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:1432) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:1432) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:37036) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:17988) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:17988) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:35496) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:11012) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+
+Running 30 tests using 1 worker
+
+(node:32796) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok  1 [classic] › projects\harness\e2e\devtools.spec.ts:3:5 › devtools keeps effects exactly once after commit without reducer warnings (552ms)
+  ok  2 [classic] › projects\harness\e2e\harness.spec.ts:20:7 › ngrx harness › boots, seeds deterministically and renders through select + selectSignal (352ms)
+  ok  3 [classic] › projects\harness\e2e\harness.spec.ts:27:7 › ngrx harness › effects observe post-reducer state via withLatestFrom (ADR-0003) (524ms)
+  ok  4 [classic] › projects\harness\e2e\harness.spec.ts:46:7 › ngrx harness › filters, search and owner filter compose in derived selectors (682ms)
+  ok  5 [classic] › projects\harness\e2e\harness.spec.ts:71:7 › ngrx harness › remove and clear completed update entity state (481ms)
+  ok  6 [classic] › projects\harness\e2e\harness.spec.ts:83:7 › ngrx harness › router-store: route params, navigation actions and effects (605ms)
+  ok  7 [classic] › projects\harness\e2e\harness.spec.ts:104:7 › ngrx harness › users are sorted by sortComparer and link to filtered todos (400ms)
+  ok  8 [classic] › projects\harness\e2e\harness.spec.ts:115:7 › ngrx harness › nested arrays: checklist toggle, note reorder, add and remove (541ms)
+  ok  9 [classic] › projects\harness\e2e\harness.spec.ts:136:7 › ngrx harness › large scalars round-trip (1.5 MB and 3 MB attachments) (467ms)
+  ok 10 [classic] › projects\harness\e2e\harness.spec.ts:146:7 › ngrx harness › theme toggle is reflected by a non-dispatching effect (397ms)
+  ok 11 [classic] › projects\harness\e2e\harness.spec.ts:154:7 › ngrx harness › state survives a reload only with the sqlite store (623ms)
+  ok 12 [classic] › projects\harness\e2e\harness.spec.ts:168:7 › ngrx harness › a fresh start begins at the launch URL, not the last visited route (ADR-0030) (978ms)
+  ok 13 [classic] › projects\harness\e2e\harness.spec.ts:179:7 › ngrx harness › diagnostics benchmark completes (383ms)
+  ok 14 [classic] › projects\harness\e2e\shapes.spec.ts:18:7 › phase 16 shapes › flat object: single key, ten keys, replace and burst (1.5s)
+  ok 15 [classic] › projects\harness\e2e\shapes.spec.ts:32:7 › phase 16 shapes › workflow: nested edits to depth 10, load cycle, steps, reset, events (821ms)
+(node:25128) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok 16 [sqlite] › projects\harness\e2e\devtools.spec.ts:3:5 › devtools keeps effects exactly once after commit without reducer warnings (745ms)
+  ok 17 [sqlite] › projects\harness\e2e\harness.spec.ts:20:7 › ngrx harness › boots, seeds deterministically and renders through select + selectSignal (521ms)
+  ok 18 [sqlite] › projects\harness\e2e\harness.spec.ts:27:7 › ngrx harness › effects observe post-reducer state via withLatestFrom (ADR-0003) (782ms)
+  ok 19 [sqlite] › projects\harness\e2e\harness.spec.ts:46:7 › ngrx harness › filters, search and owner filter compose in derived selectors (912ms)
+  ok 20 [sqlite] › projects\harness\e2e\harness.spec.ts:71:7 › ngrx harness › remove and clear completed update entity state (663ms)
+  ok 21 [sqlite] › projects\harness\e2e\harness.spec.ts:83:7 › ngrx harness › router-store: route params, navigation actions and effects (806ms)
+  ok 22 [sqlite] › projects\harness\e2e\harness.spec.ts:104:7 › ngrx harness › users are sorted by sortComparer and link to filtered todos (595ms)
+  ok 23 [sqlite] › projects\harness\e2e\harness.spec.ts:115:7 › ngrx harness › nested arrays: checklist toggle, note reorder, add and remove (730ms)
+  ok 24 [sqlite] › projects\harness\e2e\harness.spec.ts:136:7 › ngrx harness › large scalars round-trip (1.5 MB and 3 MB attachments) (778ms)
+  ok 25 [sqlite] › projects\harness\e2e\harness.spec.ts:146:7 › ngrx harness › theme toggle is reflected by a non-dispatching effect (586ms)
+  ok 26 [sqlite] › projects\harness\e2e\harness.spec.ts:154:7 › ngrx harness › state survives a reload only with the sqlite store (898ms)
+  ok 27 [sqlite] › projects\harness\e2e\harness.spec.ts:168:7 › ngrx harness › a fresh start begins at the launch URL, not the last visited route (ADR-0030) (1.2s)
+  ok 28 [sqlite] › projects\harness\e2e\harness.spec.ts:179:7 › ngrx harness › diagnostics benchmark completes (742ms)
+  ok 29 [sqlite] › projects\harness\e2e\shapes.spec.ts:18:7 › phase 16 shapes › flat object: single key, ten keys, replace and burst (1.8s)
+  ok 30 [sqlite] › projects\harness\e2e\shapes.spec.ts:32:7 › phase 16 shapes › workflow: nested edits to depth 10, load cycle, steps, reset, events (1.0s)
+
+  30 passed (33.8s)

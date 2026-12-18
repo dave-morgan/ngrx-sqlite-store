@@ -1,0 +1,51 @@
+> Building...
+√ Building...
+Application bundle generation complete. [1.434 seconds] - 2026-12-18T19:27:03.717Z
+
+
+ RUN  v5.0.5 C:/Development/ngrx-sqlite-store
+
+ ❯ |ngrx-sqlite-store| projects/ngrx-sqlite-store/src/lib/schema/workflow-cost.spec.ts (7 tests | 2 failed) 176ms
+   ❯ whole-feature reducers and array growth (7)
+     × binds one shared parent for sibling rows and preserves mixed parents and arbitrary paths 59ms
+     × avoids rescanning packed JSON when accounting for the native transaction size 14ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |ngrx-sqlite-store| projects/ngrx-sqlite-store/src/lib/schema/workflow-cost.spec.ts > whole-feature reducers and array growth > binds one shared parent for sibling rows and preserves mixed parents and arbitrary paths
+AssertionError: expected [ Array(1) ] to include 'f/a~1b~0é"\'
+ ❯ projects/ngrx-sqlite-store/src/lib/schema/workflow-cost.spec.ts:57:38
+     55|       expect(statements).toHaveLength(1);
+     56|       if (!mixed) {
+     57|         expect(statements[0].params).toContain(parent);
+       |                                      ^
+     58|         expect(JSON.stringify(statements[0].params).split('a~1b~0').le…
+     59|       }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  |ngrx-sqlite-store| projects/ngrx-sqlite-store/src/lib/schema/workflow-cost.spec.ts > whole-feature reducers and array growth > avoids rescanning packed JSON when accounting for the native transaction size
+AssertionError: expected 2 to be +0 // Object.is equality
+
+- Expected
++ Received
+
+- 0
++ 2
+
+ ❯ projects/ngrx-sqlite-store/src/lib/schema/workflow-cost.spec.ts:77:19
+     75|     });
+     76|     expect(await driver.query('SELECT coll,id,pos,data FROM nss_entity…
+     77|     expect(scans).toBe(0);
+       |                   ^
+     78|   });
+     79|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  2 failed | 5 passed (7)
+   Start at  05:27:03
+   Duration  1.45s (environment 53%, setup 19%, tests 13%, transform 10%, import 3%, worker 1%)
+

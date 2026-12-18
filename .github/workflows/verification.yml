@@ -1,0 +1,33 @@
+name: Store verification
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  contracts:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - run: npm ci
+      - name: Install checksum-pinned Lean
+        run: |
+          version=4.24.0
+          test "$(cat formal/lean-toolchain)" = "leanprover/lean4:v$version"
+          cd "$RUNNER_TEMP"
+          curl -fsSL "https://github.com/leanprover/lean4/releases/download/v$version/lean-$version-linux.tar.zst" -o lean.tar.zst
+          echo "b14f5e5159219dd1a1956c3b806813319f5e94ccd5bdfd56f54520609a5bb5ec  lean.tar.zst" | sha256sum -c -
+          tar --zstd -xf lean.tar.zst
+          echo "$RUNNER_TEMP/lean-$version-linux/bin" >> "$GITHUB_PATH"
+      - run: npm run verify:formal
+      - run: npm run test:lib
+      - run: node --test tools/*.test.mjs
+      - run: npm run test:harness
+      - run: npm run build:lib

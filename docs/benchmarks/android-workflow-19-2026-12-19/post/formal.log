@@ -1,0 +1,25 @@
+
+> ngrx-sqlite-store@0.0.0 verify:formal
+> node formal/check.mjs && lean -DwarningAsError=true formal/Contracts.lean
+
+Artifacts: C:\Development\ngrx-sqlite-store\.tmp\formal-pipeline\run-Sb0y2n
+WritePipeline 889 states generated, 445 distinct states found, 0 states left on queue.
+Dispatch 14717 states generated, 7943 distinct states found, 0 states left on queue.
+Recovery 51 states generated, 29 distinct states found, 0 states left on queue.
+Commit {
+  blocked: 2,
+  peak: 2,
+  sentIds: [ 1, 2, 3, 4 ],
+  events: [
+    [ 'commit', 0 ],
+    [ 'commit resolved', 0 ],
+    [ 'notify', 0 ],
+    [ 'callback', 0 ]
+  ]
+}
+Rollback {
+  blocked: 2,
+  peak: 2,
+  sentIds: [ 1, 1, 3 ],
+  events: [ [ 'rollback', 0 ], [ 'rollback resolved', 0 ] ]
+}

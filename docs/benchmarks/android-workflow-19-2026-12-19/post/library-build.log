@@ -1,0 +1,32 @@
+Building Angular Package
+
+------------------------------------------------------------------------------
+Building entry point 'ngrx-sqlite-store'
+------------------------------------------------------------------------------
+- Compiling with Angular sources in partial compilation mode.
+√ Compiling with Angular sources in partial compilation mode.
+- Writing FESM and DTS bundles
+√ Writing FESM and DTS bundles
+- Copying assets
+√ Copying assets
+- Writing package manifest
+√ Writing package manifest
+√ Built ngrx-sqlite-store
+
+------------------------------------------------------------------------------
+Building entry point 'ngrx-sqlite-store/entity'
+------------------------------------------------------------------------------
+- Compiling with Angular sources in partial compilation mode.
+√ Compiling with Angular sources in partial compilation mode.
+- Writing FESM and DTS bundles
+√ Writing FESM and DTS bundles
+√ Built ngrx-sqlite-store/entity
+
+------------------------------------------------------------------------------
+Built Angular Package
+- from: C:/Development/ngrx-sqlite-store/projects/ngrx-sqlite-store
+- to:   C:/Development/ngrx-sqlite-store/dist/ngrx-sqlite-store
+------------------------------------------------------------------------------
+
+Build at: 2026-12-18T15:23:37.806Z - Time: 2078ms
+

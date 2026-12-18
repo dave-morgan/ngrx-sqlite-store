@@ -1,0 +1,87 @@
+{
+  "priorExit": {
+    "pid": 42548,
+    "code": 1,
+    "signal": null,
+    "start": "2026-12-18T15:21:52.524Z",
+    "end": "2026-12-18T15:22:29.695Z",
+    "runner": "324cc74dd0cb6a8bb56175091c01e716fe7d400eef27439a31b34c1a0b449cb0",
+    "output": "4b2af9c549acf7ab987c56f50156e724ed78671c2c2648d8c046bfa1e0b02bae"
+  },
+  "checks": [
+    {
+      "name": "formal",
+      "command": "npm.cmd run verify:formal",
+      "code": 0,
+      "signal": null,
+      "file": ".tmp/phase19v2/post/formal.log",
+      "sha256": "bd9e7a0afad3cce2d176d1ce5041683ec87bcbfc8629794597ef5134cba395c6"
+    },
+    {
+      "name": "library",
+      "command": "npx.cmd ng test ngrx-sqlite-store --watch=false",
+      "code": 0,
+      "signal": null,
+      "file": ".tmp/phase19v2/post/library.log",
+      "sha256": "ad7257d7c0b78551136938fc89fcfd298490c13df601fb7edee0daa691d64334"
+    },
+    {
+      "name": "tools",
+      "command": "node --no-experimental-webstorage --test tools/*.test.mjs benchmarks/persistence/*.test.mjs",
+      "code": 0,
+      "signal": null,
+      "file": ".tmp/phase19v2/post/tools.log",
+      "sha256": "e6ce4a9305c9cbd5ee7a1c621c330fb54b97f1ce4c5f8c9f19cfdc6bbfb42df8"
+    },
+    {
+      "name": "harness",
+      "command": "npx.cmd ng test harness --watch=false",
+      "code": 0,
+      "signal": null,
+      "file": ".tmp/phase19v2/post/harness.log",
+      "sha256": "0aec8e2eb7150486376a810a3532d7581a33efbf6a32ee9dd28baac5c159e292"
+    },
+    {
+      "name": "e2e-app-classic",
+      "command": "npx.cmd ng build harness --configuration=development,classic --output-path=.tmp/phase19v2/post/e2e-dist-classic",
+      "code": 0,
+      "signal": null,
+      "file": ".tmp/phase19v2/post/e2e-app-classic.log",
+      "sha256": "68be38a61f35d84db25ed57be568fe6ea21b1d5f0788001a1ce98c64186bced1"
+    },
+    {
+      "name": "e2e-app-sqlite",
+      "command": "npx.cmd ng build harness --configuration=development,sqlite --output-path=.tmp/phase19v2/post/e2e-dist-sqlite",
+      "code": 0,
+      "signal": null,
+      "file": ".tmp/phase19v2/post/e2e-app-sqlite.log",
+      "sha256": "3078d3491334a3dabc7b391cf6163d944e506648f3ee055a84e3a9d2c02725ac"
+    },
+    {
+      "name": "e2e",
+      "command": "npx.cmd playwright test --config .tmp/phase19v2/post/e2e-compiled.config.ts",
+      "code": 1,
+      "signal": null,
+      "file": ".tmp/phase19v2/post/e2e.log",
+      "sha256": "fa60e11e71a8feeebafb8c2491896175af838230d50f27918b662bbfe75ea05f"
+    },
+    {
+      "name": "e2e-corrected",
+      "command": "playwright test --config .tmp/phase19v2/post/e2e-corrected.config.ts",
+      "code": 0,
+      "file": ".tmp\\phase19v2\\post\\e2e-corrected.log",
+      "sha256": "ef76a234efd09fcaea243d08d69b2bfc69492a8fc50545f40833ce2aa0772c23"
+    },
+    {
+      "name": "library-build",
+      "command": "ng build ngrx-sqlite-store",
+      "code": 0,
+      "file": ".tmp\\phase19v2\\post\\library-build.log",
+      "sha256": "a6cf15f3016f4e616e431b1e5a7be63e79646fb6e436338b621caaa7d9425693"
+    }
+  ],
+  "assets": 134,
+  "inputs": 206,
+  "correctedConfig": "c43e76685ea4a51cb2e0b97702055d570d82ded010be4af3ca929af83a66cf7e",
+  "declarationsMatch": true
+}

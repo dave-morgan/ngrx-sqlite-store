@@ -232,10 +232,11 @@ export class StorageEngine {
             bulk = true;
             this.driver.beginBulk?.();
           }
+          // A shifted promise is still in flight until it settles (ADR-0155).
+          if (inflight.length >= MAX_INFLIGHT_BATCHES) await inflight.shift();
           const sent = this.driver.batch(statements, { transaction: false });
           sent.catch(() => undefined); // surfaced by drain(); avoid an unhandled rejection
           inflight.push(sent);
-          if (inflight.length > MAX_INFLIGHT_BATCHES) await inflight.shift();
         } else if (this.driver.batch) await this.driver.batch(statements, { transaction: false });
         else for (const { sql, params } of statements) await this.driver.run(sql, params);
       };

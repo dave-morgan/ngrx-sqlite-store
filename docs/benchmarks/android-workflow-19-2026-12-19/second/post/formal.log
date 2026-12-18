@@ -1,0 +1,32 @@
+
+> ngrx-sqlite-store@0.0.0 verify:formal
+> node formal/check.mjs && lean -DwarningAsError=true formal/Contracts.lean
+
+Artifacts: C:\Development\ngrx-sqlite-store\.tmp\formal-pipeline\run-i4AHAF
+WritePipeline 889 states generated, 445 distinct states found, 0 states left on queue.
+Exception in thread "main" util.Assert$TLCRuntimeException: TLC writes its files to a directory whose name is generated from the current time.
+This directory should be C:\Development\ngrx-sqlite-store\.tmp\formal-pipeline\run-i4AHAF\states\26-12-19-06-15-53, but that directory already exists.
+Trying to run TLC again will probably fix this problem.
+	at util.Assert.check(Assert.java:91)
+	at util.FileUtil.makeMetaDir(FileUtil.java:252)
+	at tlc2.TLC.handleParameters(TLC.java:958)
+	at tlc2.TLC.main(TLC.java:246)
+
+Recovery 51 states generated, 29 distinct states found, 0 states left on queue.
+Commit {
+  blocked: 2,
+  peak: 2,
+  sentIds: [ 1, 2, 3, 4 ],
+  events: [
+    [ 'commit', 0 ],
+    [ 'commit resolved', 0 ],
+    [ 'notify', 0 ],
+    [ 'callback', 0 ]
+  ]
+}
+Rollback {
+  blocked: 2,
+  peak: 2,
+  sentIds: [ 1, 1, 3 ],
+  events: [ [ 'rollback', 0 ], [ 'rollback resolved', 0 ] ]
+}

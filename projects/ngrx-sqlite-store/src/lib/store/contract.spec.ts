@@ -70,6 +70,36 @@ const counter = ngrx.createReducer(
 );
 
 describe('phase 4a integration contract', () => {
+  it('scans refreshed physical and query values before processing reentrant dispatch', async () => {
+    const { store } = await boot({ counter });
+    const query = createQuerySelector({ path: 'counter', key: 'count', initial: -1 }, async (sql) => {
+      const [row] = await sql.query<{ value: string }>(
+        'SELECT value FROM nss_node WHERE path = ?', ['counter/count']);
+      return Number(row.value);
+    });
+    let physical: unknown;
+    let queried: unknown;
+    const seen: unknown[][] = [];
+    const subscriptions = [
+      store.select('counter', 'count').subscribe((v) => (physical = v)),
+      store.select(query).subscribe((v) => (queried = v)),
+      TestBed.inject(ngrx.ScannedActionsSubject).subscribe((action) => {
+        if (action.type !== increment.type) return;
+        seen.push([physical, queried]);
+        if (seen.length === 1) store.dispatch(increment({ amount: 4 }));
+      }),
+    ];
+    try {
+      await store.settle();
+      store.dispatch(increment({ amount: 1 }));
+      store.dispatch(increment({ amount: 2 }));
+      await store.settle();
+      expect(seen).toEqual([[1, 1], [3, 3], [7, 7]]);
+    } finally {
+      subscriptions.forEach((subscription) => subscription.unsubscribe());
+    }
+  });
+
   it('keeps first-feature hooks and resetAll for otherwise inactive features', async () => {
     const dirty = ngrx.createAction('[lazy-handle] dirty');
     const reset = ngrx.createAction('[lazy-handle] reset');

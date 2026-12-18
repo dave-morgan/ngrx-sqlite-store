@@ -1,0 +1,19 @@
+{
+  "date": "2026-12-17",
+  "session": "17a-accept-1797477716",
+  "apkHashes": {
+    "classic": "58ad9c2ab62cb9e1ec71004f80bbad22a67edb82b12496698e2ebba5e0526311",
+    "sqlite": "5e44087e80a2d4b6cf329a85547c30d977591144a0aa167d536ccf8c26a26289"
+  },
+  "keys": [
+    50,
+    500,
+    5000
+  ],
+  "trials": 5,
+  "startupBarrier": "__harness hook followed by settle() (route independent)",
+  "backgroundSeed": 50,
+  "backgroundNormalization": "benchSeed(50) before flat/workflow setup navigation",
+  "platformFile": "docs/benchmarks/android-empty-17a-2026-12-17.json",
+  "platformSha256": "95ab70d989ff5764491e2beb8deea2e4955efdb31f9be76f538cf71eabc17eb0"
+}

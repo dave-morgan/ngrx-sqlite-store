@@ -772,3 +772,5 @@ Finalcandidate16an2 supersedesUNMEASUREDfirst16anAPK/source. ProxyownKeysorderre
 - 2026-11-05 USER: accepts 50k emitP95 (ADR-0152). BOTH PHASE 16 GOALS MET AS DEFINED: lists 16L20 = PASS/PB/BB/CB plus user-accepted 0145/0152; shapes 16av = PASS/PB plus ADR limits 0146-0151. User asked to continue with runs: keep improving where measurable. First candidate: 16bx bounded JSON size estimator (ADR-0147 known optimisation, ~1.7 ms/append).
 
 - 16bx NOT STARTED: the bounded size estimator is unsafe. serializedSize also validates non-serializable state (functions, Dates, cycles), so an early exit skips validation of new elements. The real append cost is the size memo (SIZE_CACHE_LIMIT 1024, cleared when full): with more than 1024 events every append re-measures all of them. Raising the limit trades JS heap (the ADR-0150 gate). No change made. Both goals met; no further safe measurable candidate identified this round.
+
+- 2026-11-05: Phase16 committed/pushed (phase16-wip 6b88d43, main merge 2986aef, repo private). Loop task phase16-until-parity-20261026 DELETED per user.

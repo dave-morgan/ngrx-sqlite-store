@@ -1,0 +1,217 @@
+2026-12-17T10:54:25.823Z 1 classic flat 5000
+verified UI 70
+2026-12-17T10:54:36.877Z 1 classic workflow 50
+verified UI 120
+2026-12-17T10:54:45.471Z 1 classic ui 10000
+verified UI 200
+2026-12-17T10:54:51.850Z 1 direct flat 5000
+verified reopened 70
+2026-12-17T10:55:04.439Z 1 direct workflow 50
+verified reopened 120
+2026-12-17T10:55:13.634Z 1 direct ui 10000
+verified reopened 200
+2026-12-17T10:55:20.884Z 1 drizzle flat 5000
+verified reopened 70
+2026-12-17T10:55:33.624Z 1 drizzle workflow 50
+verified reopened 120
+2026-12-17T10:55:43.580Z 1 drizzle ui 10000
+verified reopened 200
+2026-12-17T10:55:50.707Z 1 sqlite flat 5000
+verified committed 70
+2026-12-17T10:56:05.359Z 1 sqlite workflow 50
+verified committed 120
+2026-12-17T10:56:16.639Z 1 sqlite ui 10000
+verified committed 200
+2026-12-17T10:56:25.924Z 1 typeorm flat 5000
+verified reopened 70
+2026-12-17T10:56:38.641Z 1 typeorm workflow 50
+verified reopened 120
+2026-12-17T10:56:48.021Z 1 typeorm ui 10000
+verified reopened 200
+2026-12-17T10:56:55.147Z 1 ionic flat 5000
+verified reopened 70
+2026-12-17T10:57:07.960Z 1 ionic workflow 50
+verified reopened 120
+2026-12-17T10:57:17.461Z 1 ionic ui 10000
+verified reopened 200
+2026-12-17T10:57:24.857Z 2 direct flat 5000
+verified reopened 70
+2026-12-17T10:57:36.343Z 2 direct workflow 50
+verified reopened 120
+2026-12-17T10:57:45.543Z 2 direct ui 10000
+verified reopened 200
+2026-12-17T10:57:52.539Z 2 drizzle flat 5000
+verified reopened 70
+2026-12-17T10:58:04.544Z 2 drizzle workflow 50
+verified reopened 120
+2026-12-17T10:58:14.060Z 2 drizzle ui 10000
+verified reopened 200
+2026-12-17T10:58:21.290Z 2 sqlite flat 5000
+verified committed 70
+2026-12-17T10:58:35.816Z 2 sqlite workflow 50
+verified committed 120
+2026-12-17T10:58:46.807Z 2 sqlite ui 10000
+verified committed 200
+2026-12-17T10:58:55.692Z 2 typeorm flat 5000
+verified reopened 70
+2026-12-17T10:59:08.177Z 2 typeorm workflow 50
+verified reopened 120
+2026-12-17T10:59:17.623Z 2 typeorm ui 10000
+verified reopened 200
+2026-12-17T10:59:24.858Z 2 ionic flat 5000
+verified reopened 70
+2026-12-17T10:59:38.043Z 2 ionic workflow 50
+verified reopened 120
+2026-12-17T10:59:47.282Z 2 ionic ui 10000
+verified reopened 200
+2026-12-17T10:59:54.331Z 2 classic flat 5000
+verified UI 70
+2026-12-17T11:00:05.913Z 2 classic workflow 50
+verified UI 120
+2026-12-17T11:00:14.547Z 2 classic ui 10000
+verified UI 200
+2026-12-17T11:00:21.091Z 3 drizzle flat 5000
+verified reopened 70
+2026-12-17T11:00:33.794Z 3 drizzle workflow 50
+verified reopened 120
+2026-12-17T11:00:43.290Z 3 drizzle ui 10000
+verified reopened 200
+2026-12-17T11:00:50.574Z 3 sqlite flat 5000
+verified committed 70
+2026-12-17T11:01:05.220Z 3 sqlite workflow 50
+verified committed 120
+2026-12-17T11:01:16.649Z 3 sqlite ui 10000
+verified committed 200
+2026-12-17T11:01:25.870Z 3 typeorm flat 5000
+verified reopened 70
+2026-12-17T11:01:38.709Z 3 typeorm workflow 50
+verified reopened 120
+2026-12-17T11:01:48.174Z 3 typeorm ui 10000
+verified reopened 200
+2026-12-17T11:01:55.464Z 3 ionic flat 5000
+verified reopened 70
+2026-12-17T11:02:08.644Z 3 ionic workflow 50
+verified reopened 120
+2026-12-17T11:02:17.903Z 3 ionic ui 10000
+verified reopened 200
+2026-12-17T11:02:25.279Z 3 classic flat 5000
+verified UI 70
+2026-12-17T11:02:37.089Z 3 classic workflow 50
+verified UI 120
+2026-12-17T11:02:45.763Z 3 classic ui 10000
+verified UI 200
+2026-12-17T11:02:52.262Z 3 direct flat 5000
+verified reopened 70
+2026-12-17T11:03:05.064Z 3 direct workflow 50
+verified reopened 120
+2026-12-17T11:03:14.532Z 3 direct ui 10000
+verified reopened 200
+2026-12-17T11:03:22.026Z 4 sqlite flat 5000
+verified committed 70
+2026-12-17T11:03:36.864Z 4 sqlite workflow 50
+verified committed 120
+2026-12-17T11:03:48.096Z 4 sqlite ui 10000
+verified committed 200
+2026-12-17T11:03:57.264Z 4 typeorm flat 5000
+verified reopened 70
+2026-12-17T11:04:10.434Z 4 typeorm workflow 50
+verified reopened 120
+2026-12-17T11:04:20.051Z 4 typeorm ui 10000
+verified reopened 200
+2026-12-17T11:04:27.724Z 4 ionic flat 5000
+verified reopened 70
+2026-12-17T11:04:40.786Z 4 ionic workflow 50
+verified reopened 120
+2026-12-17T11:04:50.337Z 4 ionic ui 10000
+verified reopened 200
+2026-12-17T11:04:57.674Z 4 classic flat 5000
+verified UI 70
+2026-12-17T11:05:09.336Z 4 classic workflow 50
+verified UI 120
+2026-12-17T11:05:18.271Z 4 classic ui 10000
+verified UI 200
+2026-12-17T11:05:24.721Z 4 direct flat 5000
+verified reopened 70
+2026-12-17T11:05:37.452Z 4 direct workflow 50
+verified reopened 120
+2026-12-17T11:05:47.205Z 4 direct ui 10000
+verified reopened 200
+2026-12-17T11:05:54.615Z 4 drizzle flat 5000
+verified reopened 70
+2026-12-17T11:06:07.483Z 4 drizzle workflow 50
+verified reopened 120
+2026-12-17T11:06:17.458Z 4 drizzle ui 10000
+verified reopened 200
+2026-12-17T11:06:25.120Z 5 typeorm flat 5000
+verified reopened 70
+2026-12-17T11:06:37.856Z 5 typeorm workflow 50
+verified reopened 120
+2026-12-17T11:06:48.707Z 5 typeorm ui 10000
+verified reopened 200
+2026-12-17T11:06:56.303Z 5 ionic flat 5000
+verified reopened 70
+2026-12-17T11:07:09.771Z 5 ionic workflow 50
+verified reopened 120
+2026-12-17T11:07:19.893Z 5 ionic ui 10000
+verified reopened 200
+2026-12-17T11:07:27.708Z 5 classic flat 5000
+verified UI 70
+2026-12-17T11:07:39.766Z 5 classic workflow 50
+verified UI 120
+2026-12-17T11:07:48.691Z 5 classic ui 10000
+verified UI 200
+2026-12-17T11:07:55.662Z 5 direct flat 5000
+verified reopened 70
+2026-12-17T11:08:07.323Z 5 direct workflow 50
+verified reopened 120
+2026-12-17T11:08:17.570Z 5 direct ui 10000
+verified reopened 200
+2026-12-17T11:08:25.330Z 5 drizzle flat 5000
+verified reopened 70
+2026-12-17T11:08:44.729Z 5 drizzle workflow 50
+verified reopened 120
+2026-12-17T11:08:58.590Z 5 drizzle ui 10000
+verified reopened 200
+2026-12-17T11:09:09.194Z 5 sqlite flat 5000
+verified committed 70
+2026-12-17T11:09:26.180Z 5 sqlite workflow 50
+verified committed 120
+2026-12-17T11:09:39.507Z 5 sqlite ui 10000
+verified committed 200
+2026-12-17T11:09:50.194Z 6 ionic flat 5000
+verified reopened 70
+2026-12-17T11:10:05.796Z 6 ionic workflow 50
+verified reopened 120
+2026-12-17T11:10:17.291Z 6 ionic ui 10000
+verified reopened 200
+2026-12-17T11:10:26.684Z 6 classic flat 5000
+verified UI 70
+2026-12-17T11:10:41.818Z 6 classic workflow 50
+verified UI 120
+2026-12-17T11:10:52.440Z 6 classic ui 10000
+verified UI 200
+2026-12-17T11:10:59.018Z 6 direct flat 5000
+verified reopened 70
+2026-12-17T11:11:10.256Z 6 direct workflow 50
+verified reopened 120
+2026-12-17T11:11:19.696Z 6 direct ui 10000
+verified reopened 200
+2026-12-17T11:11:27.096Z 6 drizzle flat 5000
+verified reopened 70
+2026-12-17T11:11:38.808Z 6 drizzle workflow 50
+verified reopened 120
+2026-12-17T11:11:48.313Z 6 drizzle ui 10000
+verified reopened 200
+2026-12-17T11:11:55.682Z 6 sqlite flat 5000
+verified committed 70
+2026-12-17T11:12:10.276Z 6 sqlite workflow 50
+verified committed 120
+2026-12-17T11:12:26.811Z 6 sqlite ui 10000
+verified committed 200
+2026-12-17T11:12:38.097Z 6 typeorm flat 5000
+verified reopened 70
+2026-12-17T11:12:51.094Z 6 typeorm workflow 50
+verified reopened 120
+2026-12-17T11:13:00.870Z 6 typeorm ui 10000
+verified reopened 200
+COMPLETE p18-measure1

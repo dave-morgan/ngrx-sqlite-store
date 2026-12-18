@@ -1,0 +1,12 @@
+{
+  "started": "2026-12-18T15:14:54.057Z",
+  "command": [
+    "C:\\Users\\morgo\\AppData\\Local\\Volta\\tools\\image\\node\\26.5.1\\node.exe",
+    "tools/android-benchmark-device.mjs"
+  ],
+  "scriptSha256": "dd3981b2faa7de8e43218ca28f39134e29e127d0b06dfc70d609a92287c3aee1",
+  "pid": 26384,
+  "code": 0,
+  "signal": null,
+  "finished": "2026-12-18T15:16:27.588Z"
+}

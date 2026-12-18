@@ -1,5 +1,6 @@
 import type { Database, InitSqlJsStatic, SqlJsStatic } from 'sql.js';
 
+import { WriteQueue } from '../storage/write-queue';
 import type { Row, SqlDriver, SqlValue } from './sql-driver';
 
 export interface SqlJsDriverOptions {
@@ -11,18 +12,33 @@ export interface SqlJsDriverOptions {
 /** SQLite in WASM. Browser apps must serve the WASM file and supply locateFile. */
 export class SqlJsDriver implements SqlDriver {
   private db?: Database;
+  private readonly lifecycle = new WriteQueue();
+  private opening?: Promise<void>;
 
   constructor(private readonly options: SqlJsDriverOptions = {}) {}
 
-  async open(): Promise<void> {
-    if (this.db) return;
-    const sql = this.options.sqlJs ? await this.options.sqlJs() : await this.loadSqlJs();
-    this.db = new sql.Database(this.options.data);
+  open(): Promise<void> {
+    if (this.opening) return this.opening;
+    const attempt = this.lifecycle.enqueue(async () => {
+      try {
+        if (this.db) return;
+        const sql = this.options.sqlJs ? await this.options.sqlJs() : await this.loadSqlJs();
+        this.db = new sql.Database(this.options.data);
+      } finally {
+        // A queued close followed by another open may already own the next attempt.
+        if (this.opening === attempt) this.opening = undefined;
+      }
+    });
+    this.opening = attempt;
+    return attempt;
   }
 
-  async close(): Promise<void> {
-    this.db?.close();
-    this.db = undefined;
+  close(): Promise<void> {
+    this.opening = undefined;
+    return this.lifecycle.enqueue(async () => {
+      this.db?.close();
+      this.db = undefined;
+    });
   }
 
   async exec(sql: string): Promise<void> {
@@ -77,7 +93,13 @@ export class SqlJsDriver implements SqlDriver {
       }
       if (opts.transaction) db.exec('COMMIT');
     } catch (error) {
-      if (opts.transaction) db.exec('ROLLBACK');
+      if (opts.transaction) {
+        try {
+          await this.rollback();
+        } catch (rollbackError) {
+          throw new AggregateError([error, rollbackError], 'Transaction and rollback failed');
+        }
+      }
       throw error;
     }
   }
@@ -88,8 +110,15 @@ export class SqlJsDriver implements SqlDriver {
   commit(): Promise<void> {
     return this.exec('COMMIT');
   }
-  rollback(): Promise<void> {
-    return this.exec('ROLLBACK');
+  async rollback(): Promise<void> {
+    try {
+      await this.exec('ROLLBACK');
+    } catch (error) {
+      // INSERT OR ROLLBACK and RAISE(ROLLBACK, ...) can already have ended the transaction.
+      if (error instanceof Error && error.message === 'cannot rollback - no transaction is active')
+        return;
+      throw error;
+    }
   }
 
   export(): Uint8Array {

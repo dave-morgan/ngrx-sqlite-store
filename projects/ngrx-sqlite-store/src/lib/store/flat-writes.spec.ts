@@ -2,7 +2,8 @@
 import { TestBed } from '@angular/core/testing';
 import { createAction, props } from '@ngrx/store';
 import { firstValueFrom } from 'rxjs';
-import { afterEach, describe, expect, it } from 'vitest';
+import { afterEach, describe, expect, it, vi } from 'vitest';
+import { SqlJsDriver } from '../driver/sqljs-driver';
 import { countingDriver } from '../../../spikes/bridge-cost-workload';
 import { createReducer, on } from '../reducer/reducer';
 import { NodeStore } from '../schema/node-store';
@@ -18,6 +19,7 @@ const keysSet = createAction('[Flat] keys', props<{ patch: Flat }>());
 const replaced = createAction('[Flat] replace', props<{ profile: Flat }>());
 const key = (i: number) => `k${String(i).padStart(4, '0')}`;
 afterEach(async () => {
+  vi.restoreAllMocks();
   await TestBed.inject(StorageEngine).close();
   TestBed.resetTestingModule();
 });
@@ -53,6 +55,31 @@ async function setup(k: number) {
 }
 
 describe('flat object writes', () => {
+  it('bounds 5000-key replacement work to the changed rows and one atomic send', async () => {
+    const { initial, store, flat, stored, run, stop } = await setup(5000);
+    const before = await firstValueFrom(store.select(flat));
+    const batch = vi.spyOn(SqlJsDriver.prototype, 'batch');
+    try {
+      expect(await run(replaced({ profile: { ...initial } }))).toEqual([]);
+      expect(batch).not.toHaveBeenCalled();
+      expect(await firstValueFrom(store.select(flat))).toBe(before);
+      const profile = { ...initial };
+      const changed = Array.from({ length: 50 }, (_, i) => key(i * 100 + 99));
+      for (const name of changed) profile[name] = 'changed ' + name;
+      expect(await run(replaced({ profile }))).toEqual([COALESCED_NODE_UPDATE]);
+      expect(batch).toHaveBeenCalledTimes(1);
+      const [statements, options] = batch.mock.calls[0];
+      expect(options.transaction).toBe(true);
+      const updates: [string, number | null, string][] = JSON.parse(statements[0].params![0] as string);
+      expect(updates.map(([path]) => path)).toEqual(changed.map(name => 'flat/' + name));
+      expect(await stored()).toEqual(profile);
+      expect(await firstValueFrom(store.select(flat))).toEqual(profile);
+      expect(before).toEqual(initial);
+    } finally {
+      stop();
+    }
+  });
+
   it('persists fifty coalesced scalar changes without mutating the initial object', async () => {
     const { initial, run, stored, stop } = await setup(500);
     const patch = Object.fromEntries(Array.from({ length: 50 }, (_, i) => [key(i), `changed ${i}`]));

@@ -1,0 +1,13 @@
+> Building...
+√ Building...
+Application bundle generation complete. [4.853 seconds] - 2026-12-18T14:29:31.029Z
+
+
+ RUN  v5.0.5 C:/Development/ngrx-sqlite-store
+
+
+ Test Files  45 passed (45)
+      Tests  493 passed (493)
+   Start at  00:29:31
+   Duration  12.43s (environment 50%, tests 38%, setup 5%, transform 4%, import 3%)
+

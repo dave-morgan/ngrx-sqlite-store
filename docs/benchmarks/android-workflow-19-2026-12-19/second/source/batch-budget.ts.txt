@@ -1,0 +1,31 @@
+import { utf8ByteLength } from '../schema/utf8';
+import { serializedStringSize } from '../schema/size';
+import type { SqlValue } from './sql-driver';
+
+/** Soft native executeSet transport limit; a single legal row may exceed it. */
+export const BATCH_BYTE_BUDGET = 256 * 1024;
+
+// RowWriter already sizes the escaped JSON binding while packing each group.
+// Only reuse that calculation for the same statement and unchanged string bindings.
+const packed = new WeakMap<SqlValue[], { sql: string; values: string[]; bytes: number }>();
+
+export function packedBindings(sql: string, values: string[], bytes: number): SqlValue[] {
+  packed.set(values, { sql, values: values.slice(), bytes });
+  return values;
+}
+
+/** Includes native field names, UTF-8 and JSON escaping, excluding outer array. */
+export function statementByteLength(sql: string, params: SqlValue[] = []): number {
+  const group = packed.get(params);
+  if (group && sql === group.sql && params.length === group.values.length &&
+      group.values.every((value, i) => value === params[i])) return group.bytes;
+  let bytes = '{"statement":'.length + serializedStringSize(sql) + ',"values":['.length + ']}'.length;
+  for (const [index, value] of params.entries()) {
+    if (index) bytes++;
+    if (typeof value === 'string') bytes += serializedStringSize(value);
+    else if (typeof value === 'number') bytes += Number.isFinite(value) ? String(value).length : 4;
+    else if (value === null) bytes += 4;
+    else bytes += utf8ByteLength(JSON.stringify(value));
+  }
+  return bytes;
+}

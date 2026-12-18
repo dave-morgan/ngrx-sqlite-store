@@ -1,0 +1,1555 @@
+{
+ "size": 50000,
+ "pkg": "dev.ngrxsqlite.harness.sqlite",
+ "ready": {
+  "total": 50000,
+  "ms": 1263
+ },
+ "calls": [
+  {
+   "transaction": 0,
+   "method": "createConnection",
+   "start": 138.90000000002328,
+   "ms": 35.59999999997672,
+   "bytes": 97,
+   "sql": [
+    ""
+   ]
+  },
+  {
+   "transaction": 0,
+   "method": "open",
+   "start": 139.30000000004657,
+   "ms": 35.29999999993015,
+   "bytes": 44,
+   "sql": [
+    ""
+   ]
+  },
+  {
+   "transaction": 0,
+   "method": "checkConnectionsConsistency",
+   "start": 174.69999999995343,
+   "ms": 5.400000000023283,
+   "bytes": 29,
+   "sql": [
+    ""
+   ]
+  },
+  {
+   "transaction": 0,
+   "method": "createConnection",
+   "start": 174.90000000002328,
+   "ms": 5.400000000023283,
+   "bytes": 97,
+   "sql": [
+    ""
+   ]
+  },
+  {
+   "transaction": 0,
+   "method": "open",
+   "start": 174.90000000002328,
+   "ms": 5.599999999976717,
+   "bytes": 44,
+   "sql": [
+    ""
+   ]
+  },
+  {
+   "transaction": 0,
+   "method": "query",
+   "start": 180.5,
+   "ms": 3.199999999953434,
+   "bytes": 109,
+   "values": [],
+   "sql": [
+    "PRAGMA journal_mode=WAL"
+   ]
+  },
+  {
+   "transaction": 0,
+   "method": "query",
+   "start": 180.59999999997672,
+   "ms": 6.200000000069849,
+   "bytes": 108,
+   "values": [],
+   "sql": [
+    "PRAGMA cache_size=-512"
+   ]
+  },
+  {
+   "transaction": 0,
+   "method": "query",
+   "start": 180.69999999995343,
+   "ms": 6.200000000069849,
+   "bytes": 265,
+   "values": [],
+   "sql": [
+    "SELECT key, value, NULL AS name, NULL AS tbl_name, NULL AS sql FROM nss_meta\n             UNION ALL SELECT NULL, NULL, name, tbl_name, sql FROM sqlite_master WHERE type = 'index'"
+   ]
+  },
+  {
+   "transaction": 1,
+   "method": "executeSet",
+   "start": 187.40000000002328,
+   "ms": 14.599999999976717,
+   "bytes": 665,
+   "values": [
+    [
+     "router"
+    ],
+    [
+     "router/",
+     "router0"
+    ],
+    [
+     "router"
+    ],
+    [
+     "router/",
+     "router0"
+    ],
+    [
+     "router"
+    ],
+    [
+     "router/",
+     "router0"
+    ]
+   ],
+   "sql": [
+    "/*nss*/ DELETE FROM nss_node WHERE path = ?",
+    "/*nss*/ DELETE FROM nss_node WHERE path >= ? AND path < ?",
+    "/*nss*/ DELETE FROM nss_chunk WHERE path = ?",
+    "/*nss*/ DELETE FROM nss_chunk WHERE path >= ? AND path < ?",
+    "/*nss*/ DELETE FROM nss_entity WHERE coll = ?",
+    "/*nss*/ DELETE FROM nss_entity WHERE coll >= ? AND coll < ?"
+   ]
+  },
+  {
+   "transaction": 1,
+   "method": "query",
+   "start": 188.80000000004657,
+   "ms": 14.29999999993015,
+   "bytes": 3010,
+   "values": [
+    "path",
+    "parent",
+    "kind",
+    "pos",
+    "value",
+    "source",
+    "coll",
+    "id",
+    "data",
+    "sortkey",
+    "seq",
+    "ui",
+    "ui/",
+    "ui0",
+    "ui",
+    "ui/",
+    "ui0",
+    "ui",
+    "ui/",
+    "ui0",
+    "path",
+    "parent",
+    "kind",
+    "pos",
+    "value",
+    "source",
+    "coll",
+    "id",
+    "data",
+    "sortkey",
+    "seq",
+    "router",
+    "router/",
+    "router0",
+    "router",
+    "router/",
+    "router0",
+    "router",
+    "router/",
+    "router0"
+   ],
+   "sql": [
+    "SELECT 0 AS slot, CASE WHEN length(CAST(payload AS BLOB)) <= 1048576 THEN payload END AS payload\n            FROM (SELECT json_group_array(json_object(?, \"path\",?, \"parent\",?, \"kind\",?, \"pos\",?, \"valu"
+   ]
+  },
+  {
+   "transaction": 1,
+   "method": "query",
+   "start": 204.30000000004657,
+   "ms": 2.8999999999068677,
+   "bytes": 1239,
+   "values": [
+    0,
+    "todos",
+    "todos"
+   ],
+   "sql": [
+    "SELECT slot, payload FROM (\n              WITH counts AS MATERIALIZED (\n                SELECT COUNT(CASE WHEN ((((COALESCE(json_type(data, '$.done') IN ('true','false'), 0) AND json_extract(data, '$."
+   ]
+  },
+  {
+   "transaction": 1,
+   "method": "query",
+   "start": 241,
+   "ms": 6.400000000023283,
+   "bytes": 1269,
+   "values": [
+    "todos/seedVersion",
+    "todos/seedVersion/",
+    "todos/seedVersion0",
+    "todos/seedVersion",
+    "todos/seedVersion/",
+    "todos/seedVersion0",
+    "todos/seedVersion",
+    "todos/seedVersion/",
+    "todos/seedVersion0"
+   ],
+   "sql": [
+    "SELECT path, parent, kind, pos, value, source, coll, id, data, sortkey, seq FROM (\n      SELECT path, parent, kind, pos, value, 0 AS source,\n        NULL AS coll, NULL AS id, NULL AS data, NULL AS sor"
+   ]
+  },
+  {
+   "transaction": 2,
+   "method": "executeSet",
+   "start": 250.40000000002328,
+   "ms": 39,
+   "bytes": 1634,
+   "values": [
+    [
+     "router"
+    ],
+    [
+     "router/",
+     "router0"
+    ],
+    [
+     "router"
+    ],
+    [
+     "router/",
+     "router0"
+    ],
+    [
+     "router"
+    ],
+    [
+     "router/",
+     "router0"
+    ],
+    [
+     "router",
+     null,
+     5,
+     null,
+     null,
+     "router/state",
+     "router",
+     5,
+     1,
+     null,
+     "router/state/root",
+     "router/state",
+     4,
+     1,
+     "{\"params\":{},\"data\":{},\"url\":[],\"outlet\":\"primary\",\"routeConfig\":null,\"queryParams\":{\"seed\":\"50000\"},\"fragment\":null,\"firstChild\":{\"params\":{},\"data\":{},\"url\":[{\"path\":\"todos\",\"parameters\":{}}],\"outlet\":\"primary\",\"routeConfig\":{\"path\":\"todos\",\"title\":\"Todos\"},\"queryParams\":{\"seed\":\"50000\"},\"fragment\":null,\"children\":[]},\"children\":[{\"params\":{},\"data\":{},\"url\":[{\"path\":\"todos\",\"parameters\":{}}],\"outlet\":\"primary\",\"routeConfig\":{\"path\":\"todos\",\"title\":\"Todos\"},\"queryParams\":{\"seed\":\"50000\"},\"fragment\":null,\"children\":[]}]}",
+     "router/state/url",
+     "router/state",
+     3,
+     2,
+     "\"/todos?seed=50000\"",
+     "router/navigationId",
+     "router",
+     2,
+     2,
+     "1"
+    ]
+   ],
+   "sql": [
+    "/*nss*/ DELETE FROM nss_node WHERE path = ?",
+    "/*nss*/ DELETE FROM nss_node WHERE path >= ? AND path < ?",
+    "/*nss*/ DELETE FROM nss_chunk WHERE path = ?",
+    "/*nss*/ DELETE FROM nss_chunk WHERE path >= ? AND path < ?",
+    "/*nss*/ DELETE FROM nss_entity WHERE coll = ?",
+    "/*nss*/ DELETE FROM nss_entity WHERE coll >= ? AND coll < ?",
+    "INSERT INTO nss_node (path,parent,kind,pos,value) VALUES (?,?,?,?,?),(?,?,?,?,?),(?,?,?,?,?),(?,?,?,?,?),(?,?,?,?,?)"
+   ]
+  },
+  {
+   "transaction": 2,
+   "method": "query",
+   "start": 289.5,
+   "ms": 16.599999999976717,
+   "bytes": 1224,
+   "values": [
+    "todos/filter",
+    "todos/filter/",
+    "todos/filter0",
+    "todos/filter",
+    "todos/filter/",
+    "todos/filter0",
+    "todos/filter",
+    "todos/filter/",
+    "todos/filter0"
+   ],
+   "sql": [
+    "SELECT path, parent, kind, pos, value, source, coll, id, data, sortkey, seq FROM (\n      SELECT path, parent, kind, pos, value, 0 AS source,\n        NULL AS coll, NULL AS id, NULL AS data, NULL AS sor"
+   ]
+  },
+  {
+   "transaction": 2,
+   "method": "query",
+   "start": 306.80000000004657,
+   "ms": 2.599999999976717,
+   "bytes": 1215,
+   "values": [
+    "todos/query",
+    "todos/query/",
+    "todos/query0",
+    "todos/query",
+    "todos/query/",
+    "todos/query0",
+    "todos/query",
+    "todos/query/",
+    "todos/query0"
+   ],
+   "sql": [
+    "SELECT path, parent, kind, pos, value, source, coll, id, data, sortkey, seq FROM (\n      SELECT path, parent, kind, pos, value, 0 AS source,\n        NULL AS coll, NULL AS id, NULL AS data, NULL AS sor"
+   ]
+  },
+  {
+   "transaction": 2,
+   "method": "query",
+   "start": 309.69999999995343,
+   "ms": 10.900000000023283,
+   "bytes": 1224,
+   "values": [
+    "todos/userId",
+    "todos/userId/",
+    "todos/userId0",
+    "todos/userId",
+    "todos/userId/",
+    "todos/userId0",
+    "todos/userId",
+    "todos/userId/",
+    "todos/userId0"
+   ],
+   "sql": [
+    "SELECT path, parent, kind, pos, value, source, coll, id, data, sortkey, seq FROM (\n      SELECT path, parent, kind, pos, value, 0 AS source,\n        NULL AS coll, NULL AS id, NULL AS data, NULL AS sor"
+   ]
+  },
+  {
+   "transaction": 2,
+   "method": "query",
+   "start": 321,
+   "ms": 3.900000000023283,
+   "bytes": 1161,
+   "values": [
+    "users",
+    "users/",
+    "users0",
+    "users",
+    "users/",
+    "users0",
+    "users",
+    "users/",
+    "users0"
+   ],
+   "sql": [
+    "SELECT path, parent, kind, pos, value, source, coll, id, data, sortkey, seq FROM (\n      SELECT path, parent, kind, pos, value, 0 AS source,\n        NULL AS coll, NULL AS id, NULL AS data, NULL AS sor"
+   ]
+  },
+  {
+   "transaction": 2,
+   "method": "query",
+   "start": 325.5999999999767,
+   "ms": 3.200000000069849,
+   "bytes": 982,
+   "values": [
+    "id",
+    "pos",
+    "sortkey",
+    "data",
+    "promoted",
+    "todos",
+    "todos",
+    100,
+    100,
+    0
+   ],
+   "sql": [
+    "SELECT 0 AS slot, CASE WHEN length(CAST(payload AS BLOB)) <= 1048576 THEN payload END AS payload\n            FROM (SELECT json_group_array(json_object(?, \"id\",?, \"pos\",?, \"sortkey\",?, \"data\",?, \"promo"
+   ]
+  },
+  {
+   "transaction": 3,
+   "method": "beginTransaction",
+   "start": 425.30000000004657,
+   "ms": 6.799999999930151,
+   "bytes": 27,
+   "sql": [
+    ""
+   ]
+  },
+  {
+   "transaction": 3,
+   "method": "query",
+   "start": 432.19999999995343,
+   "ms": 54,
+   "bytes": 117,
+   "values": [],
+   "sql": [
+    "PRAGMA wal_autocheckpoint=10000"
+   ]
+  },
+  {
+   "transaction": 3,
+   "method": "query",
+   "start": 432.30000000004657,
+   "ms": 53.89999999990687,
+   "bytes": 109,
+   "values": [],
+   "sql": [
+    "PRAGMA cache_size=-2000"
+   ]
+  },
+  {
+   "transaction": 3,
+   "method": "executeSet",
+   "start": 432.30000000004657,
+   "ms": 54,
+   "bytes": 560,
+   "values": [
+    [],
+    [
+     "todos/~2",
+     "todos/~3"
+    ],
+    [
+     "todos/~2",
+     "todos/~3"
+    ],
+    [
+     "todos/~2",
+     "todos/~3"
+    ],
+    [
+     "todos"
+    ]
+   ],
+   "sql": [
+    "SAVEPOINT nss_replace",
+    "/*nss*/ DELETE FROM nss_node WHERE path >= ? AND path < ?",
+    "/*nss*/ DELETE FROM nss_chunk WHERE path >= ? AND path < ?",
+    "/*nss*/ DELETE FROM nss_entity WHERE coll >= ? AND coll < ?",
+    "/*nss*/ DELETE FROM nss_entity WHERE coll = ?"
+   ]
+  },
+  {
+   "transaction": 3,
+   "method": "executeSet",
+   "start": 452.5999999999767,
+   "ms": 54.20000000006985,
+   "bytes": 262198,
+   "sql": [
+    "INSERT INTO nss_entity (coll,id,pos,data,sortkey) SELECT ?,json_extract(value,'$[0]'),json_extract(value,'$[1]'),COALESCE(value -> '$[2][0]',json_extract(value,'$[2]'),''),json_extract(value,'$[3]') F"
+   ]
+  },
+  {
+   "transaction": 3,
+   "method": "executeSet",
+   "start": 480.5999999999767,
+   "ms": 48.5,
+   "bytes": 262130,
+   "sql": [
+    "INSERT INTO nss_entity (coll,id,pos,data,sortkey) SELECT ?,json_extract(value,'$[0]'),json_extract(value,'$[1]'),COALESCE(value -> '$[2][0]',json_extract(value,'$[2]'),''),json_extract(value,'$[3]') F"
+   ]
+  },
+  {
+   "transaction": 3,
+   "method": "executeSet",
+   "start": 494,
+   "ms": 53.5,
+   "bytes": 262236,
+   "sql": [
+    "INSERT INTO nss_entity (coll,id,pos,data,sortkey) SELECT ?,json_extract(value,'$[0]'),json_extract(value,'$[1]'),COALESCE(value -> '$[2][0]',json_extract(value,'$[2]'),''),json_extract(value,'$[3]') F"
+   ]
+  },
+  {
+   "transaction": 3,
+   "method": "executeSet",
+   "start": 514.4000000000233,
+   "ms": 47.59999999997672,
+   "bytes": 262178,
+   "sql": [
+    "INSERT INTO nss_entity (coll,id,pos,data,sortkey) SELECT ?,json_extract(value,'$[0]'),json_extract(value,'$[1]'),COALESCE(value -> '$[2][0]',json_extract(value,'$[2]'),''),json_extract(value,'$[3]') F"
+   ]
+  },
+  {
+   "transaction": 3,
+   "method": "executeSet",
+   "start": 536.9000000000233,
+   "ms": 41.29999999993015,
+   "bytes": 262234,
+   "sql": [
+    "INSERT INTO nss_entity (coll,id,pos,data,sortkey) SELECT ?,json_extract(value,'$[0]'),json_extract(value,'$[1]'),COALESCE(value -> '$[2][0]',json_extract(value,'$[2]'),''),json_extract(value,'$[3]') F"
+   ]
+  },
+  {
+   "transaction": 3,
+   "method": "executeSet",
+   "start": 554.4000000000233,
+   "ms": 41.699999999953434,
+   "bytes": 262096,
+   "sql": [
+    "INSERT INTO nss_entity (coll,id,pos,data,sortkey) SELECT ?,json_extract(value,'$[0]'),json_extract(value,'$[1]'),COALESCE(value -> '$[2][0]',json_extract(value,'$[2]'),''),json_extract(value,'$[3]') F"
+   ]
+  },
+  {
+   "transaction": 3,
+   "method": "executeSet",
+   "start": 569.1999999999534,
+   "ms": 53.60000000009313,
+   "bytes": 262146,
+   "sql": [
+    "INSERT INTO nss_entity (coll,id,pos,data,sortkey) SELECT ?,json_extract(value,'$[0]'),json_extract(value,'$[1]'),COALESCE(value -> '$[2][0]',json_extract(value,'$[2]'),''),json_extract(value,'$[3]') F"
+   ]
+  },
+  {
+   "transaction": 3,
+   "method": "executeSet",
+   "start": 588.0999999999767,
+   "ms": 63.40000000002328,
+   "bytes": 262105,
+   "sql": [
+    "INSERT INTO nss_entity (coll,id,pos,data,sortkey) SELECT ?,json_extract(value,'$[0]'),json_extract(value,'$[1]'),COALESCE(value -> '$[2][0]',json_extract(value,'$[2]'),''),json_extract(value,'$[3]') F"
+   ]
+  },
+  {
+   "transaction": 3,
+   "method": "executeSet",
+   "start": 603.8000000000466,
+   "ms": 84.89999999990687,
+   "bytes": 262110,
+   "sql": [
+    "INSERT INTO nss_entity (coll,id,pos,data,sortkey) SELECT ?,json_extract(value,'$[0]'),json_extract(value,'$[1]'),COALESCE(value -> '$[2][0]',json_extract(value,'$[2]'),''),json_extract(value,'$[3]') F"
+   ]
+  },
+  {
+   "transaction": 3,
+   "method": "executeSet",
+   "start": 648.0999999999767,
+   "ms": 51.800000000046566,
+   "bytes": 262232,
+   "sql": [
+    "INSERT INTO nss_entity (coll,id,pos,data,sortkey) SELECT ?,json_extract(value,'$[0]'),json_extract(value,'$[1]'),COALESCE(value -> '$[2][0]',json_extract(value,'$[2]'),''),json_extract(value,'$[3]') F"
+   ]
+  },
+  {
+   "transaction": 3,
+   "method": "executeSet",
+   "start": 685.3000000000466,
+   "ms": 46.29999999993015,
+   "bytes": 262110,
+   "sql": [
+    "INSERT INTO nss_entity (coll,id,pos,data,sortkey) SELECT ?,json_extract(value,'$[0]'),json_extract(value,'$[1]'),COALESCE(value -> '$[2][0]',json_extract(value,'$[2]'),''),json_extract(value,'$[3]') F"
+   ]
+  },
+  {
+   "transaction": 3,
+   "method": "executeSet",
+   "start": 697.5,
+   "ms": 46.90000000002328,
+   "bytes": 262138,
+   "sql": [
+    "INSERT INTO nss_entity (coll,id,pos,data,sortkey) SELECT ?,json_extract(value,'$[0]'),json_extract(value,'$[1]'),COALESCE(value -> '$[2][0]',json_extract(value,'$[2]'),''),json_extract(value,'$[3]') F"
+   ]
+  },
+  {
+   "transaction": 3,
+   "method": "executeSet",
+   "start": 708.9000000000233,
+   "ms": 52.199999999953434,
+   "bytes": 262226,
+   "sql": [
+    "INSERT INTO nss_entity (coll,id,pos,data,sortkey) SELECT ?,json_extract(value,'$[0]'),json_extract(value,'$[1]'),COALESCE(value -> '$[2][0]',json_extract(value,'$[2]'),''),json_extract(value,'$[3]') F"
+   ]
+  },
+  {
+   "transaction": 3,
+   "method": "executeSet",
+   "start": 741.1999999999534,
+   "ms": 42.90000000002328,
+   "bytes": 262153,
+   "sql": [
+    "INSERT INTO nss_entity (coll,id,pos,data,sortkey) SELECT ?,json_extract(value,'$[0]'),json_extract(value,'$[1]'),COALESCE(value -> '$[2][0]',json_extract(value,'$[2]'),''),json_extract(value,'$[3]') F"
+   ]
+  },
+  {
+   "transaction": 3,
+   "method": "executeSet",
+   "start": 755.6999999999534,
+   "ms": 43.20000000006985,
+   "bytes": 262134,
+   "sql": [
+    "INSERT INTO nss_entity (coll,id,pos,data,sortkey) SELECT ?,json_extract(value,'$[0]'),json_extract(value,'$[1]'),COALESCE(value -> '$[2][0]',json_extract(value,'$[2]'),''),json_extract(value,'$[3]') F"
+   ]
+  },
+  {
+   "transaction": 3,
+   "method": "executeSet",
+   "start": 763.0999999999767,
+   "ms": 50.5,
+   "bytes": 262118,
+   "sql": [
+    "INSERT INTO nss_entity (coll,id,pos,data,sortkey) SELECT ?,json_extract(value,'$[0]'),json_extract(value,'$[1]'),COALESCE(value -> '$[2][0]',json_extract(value,'$[2]'),''),json_extract(value,'$[3]') F"
+   ]
+  },
+  {
+   "transaction": 3,
+   "method": "executeSet",
+   "start": 791.6999999999534,
+   "ms": 50.10000000009313,
+   "bytes": 262153,
+   "sql": [
+    "INSERT INTO nss_entity (coll,id,pos,data,sortkey) SELECT ?,json_extract(value,'$[0]'),json_extract(value,'$[1]'),COALESCE(value -> '$[2][0]',json_extract(value,'$[2]'),''),json_extract(value,'$[3]') F"
+   ]
+  },
+  {
+   "transaction": 3,
+   "method": "executeSet",
+   "start": 806,
+   "ms": 46.300000000046566,
+   "bytes": 262156,
+   "sql": [
+    "INSERT INTO nss_entity (coll,id,pos,data,sortkey) SELECT ?,json_extract(value,'$[0]'),json_extract(value,'$[1]'),COALESCE(value -> '$[2][0]',json_extract(value,'$[2]'),''),json_extract(value,'$[3]') F"
+   ]
+  },
+  {
+   "transaction": 3,
+   "method": "executeSet",
+   "start": 821,
+   "ms": 47.40000000002328,
+   "bytes": 262069,
+   "sql": [
+    "INSERT INTO nss_entity (coll,id,pos,data,sortkey) SELECT ?,json_extract(value,'$[0]'),json_extract(value,'$[1]'),COALESCE(value -> '$[2][0]',json_extract(value,'$[2]'),''),json_extract(value,'$[3]') F"
+   ]
+  },
+  {
+   "transaction": 3,
+   "method": "executeSet",
+   "start": 849.1999999999534,
+   "ms": 44.20000000006985,
+   "bytes": 262154,
+   "sql": [
+    "INSERT INTO nss_entity (coll,id,pos,data,sortkey) SELECT ?,json_extract(value,'$[0]'),json_extract(value,'$[1]'),COALESCE(value -> '$[2][0]',json_extract(value,'$[2]'),''),json_extract(value,'$[3]') F"
+   ]
+  },
+  {
+   "transaction": 3,
+   "method": "executeSet",
+   "start": 859.6999999999534,
+   "ms": 47.90000000002328,
+   "bytes": 262227,
+   "sql": [
+    "INSERT INTO nss_entity (coll,id,pos,data,sortkey) SELECT ?,json_extract(value,'$[0]'),json_extract(value,'$[1]'),COALESCE(value -> '$[2][0]',json_extract(value,'$[2]'),''),json_extract(value,'$[3]') F"
+   ]
+  },
+  {
+   "transaction": 3,
+   "method": "executeSet",
+   "start": 877.1999999999534,
+   "ms": 57.70000000006985,
+   "bytes": 262088,
+   "sql": [
+    "INSERT INTO nss_entity (coll,id,pos,data,sortkey) SELECT ?,json_extract(value,'$[0]'),json_extract(value,'$[1]'),COALESCE(value -> '$[2][0]',json_extract(value,'$[2]'),''),json_extract(value,'$[3]') F"
+   ]
+  },
+  {
+   "transaction": 3,
+   "method": "executeSet",
+   "start": 903.0999999999767,
+   "ms": 44.90000000002328,
+   "bytes": 262214,
+   "sql": [
+    "INSERT INTO nss_entity (coll,id,pos,data,sortkey) SELECT ?,json_extract(value,'$[0]'),json_extract(value,'$[1]'),COALESCE(value -> '$[2][0]',json_extract(value,'$[2]'),''),json_extract(value,'$[3]') F"
+   ]
+  },
+  {
+   "transaction": 3,
+   "method": "executeSet",
+   "start": 915.5,
+   "ms": 51.300000000046566,
+   "bytes": 262118,
+   "sql": [
+    "INSERT INTO nss_entity (coll,id,pos,data,sortkey) SELECT ?,json_extract(value,'$[0]'),json_extract(value,'$[1]'),COALESCE(value -> '$[2][0]',json_extract(value,'$[2]'),''),json_extract(value,'$[3]') F"
+   ]
+  },
+  {
+   "transaction": 3,
+   "method": "executeSet",
+   "start": 944,
+   "ms": 38,
+   "bytes": 262104,
+   "sql": [
+    "INSERT INTO nss_entity (coll,id,pos,data,sortkey) SELECT ?,json_extract(value,'$[0]'),json_extract(value,'$[1]'),COALESCE(value -> '$[2][0]',json_extract(value,'$[2]'),''),json_extract(value,'$[3]') F"
+   ]
+  },
+  {
+   "transaction": 3,
+   "method": "executeSet",
+   "start": 960.8000000000466,
+   "ms": 43.29999999993015,
+   "bytes": 262184,
+   "sql": [
+    "INSERT INTO nss_entity (coll,id,pos,data,sortkey) SELECT ?,json_extract(value,'$[0]'),json_extract(value,'$[1]'),COALESCE(value -> '$[2][0]',json_extract(value,'$[2]'),''),json_extract(value,'$[3]') F"
+   ]
+  },
+  {
+   "transaction": 3,
+   "method": "executeSet",
+   "start": 974.3000000000466,
+   "ms": 45.09999999997672,
+   "bytes": 262137,
+   "sql": [
+    "INSERT INTO nss_entity (coll,id,pos,data,sortkey) SELECT ?,json_extract(value,'$[0]'),json_extract(value,'$[1]'),COALESCE(value -> '$[2][0]',json_extract(value,'$[2]'),''),json_extract(value,'$[3]') F"
+   ]
+  },
+  {
+   "transaction": 3,
+   "method": "executeSet",
+   "start": 990.4000000000233,
+   "ms": 59.79999999993015,
+   "bytes": 262112,
+   "sql": [
+    "INSERT INTO nss_entity (coll,id,pos,data,sortkey) SELECT ?,json_extract(value,'$[0]'),json_extract(value,'$[1]'),COALESCE(value -> '$[2][0]',json_extract(value,'$[2]'),''),json_extract(value,'$[3]') F"
+   ]
+  },
+  {
+   "transaction": 3,
+   "method": "executeSet",
+   "start": 1012.3000000000466,
+   "ms": 42.89999999990687,
+   "bytes": 262102,
+   "sql": [
+    "INSERT INTO nss_entity (coll,id,pos,data,sortkey) SELECT ?,json_extract(value,'$[0]'),json_extract(value,'$[1]'),COALESCE(value -> '$[2][0]',json_extract(value,'$[2]'),''),json_extract(value,'$[3]') F"
+   ]
+  },
+  {
+   "transaction": 3,
+   "method": "executeSet",
+   "start": 1028.5999999999767,
+   "ms": 43.40000000002328,
+   "bytes": 262234,
+   "sql": [
+    "INSERT INTO nss_entity (coll,id,pos,data,sortkey) SELECT ?,json_extract(value,'$[0]'),json_extract(value,'$[1]'),COALESCE(value -> '$[2][0]',json_extract(value,'$[2]'),''),json_extract(value,'$[3]') F"
+   ]
+  },
+  {
+   "transaction": 3,
+   "method": "executeSet",
+   "start": 1052,
+   "ms": 36.40000000002328,
+   "bytes": 262063,
+   "sql": [
+    "INSERT INTO nss_entity (coll,id,pos,data,sortkey) SELECT ?,json_extract(value,'$[0]'),json_extract(value,'$[1]'),COALESCE(value -> '$[2][0]',json_extract(value,'$[2]'),''),json_extract(value,'$[3]') F"
+   ]
+  },
+  {
+   "transaction": 3,
+   "method": "executeSet",
+   "start": 1062.5999999999767,
+   "ms": 57.5,
+   "bytes": 262107,
+   "sql": [
+    "INSERT INTO nss_entity (coll,id,pos,data,sortkey) SELECT ?,json_extract(value,'$[0]'),json_extract(value,'$[1]'),COALESCE(value -> '$[2][0]',json_extract(value,'$[2]'),''),json_extract(value,'$[3]') F"
+   ]
+  },
+  {
+   "transaction": 3,
+   "method": "executeSet",
+   "start": 1079.1999999999534,
+   "ms": 48.90000000002328,
+   "bytes": 262124,
+   "sql": [
+    "INSERT INTO nss_entity (coll,id,pos,data,sortkey) SELECT ?,json_extract(value,'$[0]'),json_extract(value,'$[1]'),COALESCE(value -> '$[2][0]',json_extract(value,'$[2]'),''),json_extract(value,'$[3]') F"
+   ]
+  },
+  {
+   "transaction": 3,
+   "method": "executeSet",
+   "start": 1096.5,
+   "ms": 47.90000000002328,
+   "bytes": 262181,
+   "sql": [
+    "INSERT INTO nss_entity (coll,id,pos,data,sortkey) SELECT ?,json_extract(value,'$[0]'),json_extract(value,'$[1]'),COALESCE(value -> '$[2][0]',json_extract(value,'$[2]'),''),json_extract(value,'$[3]') F"
+   ]
+  },
+  {
+   "transaction": 3,
+   "method": "executeSet",
+   "start": 1124.0999999999767,
+   "ms": 36.800000000046566,
+   "bytes": 262221,
+   "sql": [
+    "INSERT INTO nss_entity (coll,id,pos,data,sortkey) SELECT ?,json_extract(value,'$[0]'),json_extract(value,'$[1]'),COALESCE(value -> '$[2][0]',json_extract(value,'$[2]'),''),json_extract(value,'$[3]') F"
+   ]
+  },
+  {
+   "transaction": 3,
+   "method": "executeSet",
+   "start": 1129.5,
+   "ms": 42.09999999997672,
+   "bytes": 169579,
+   "sql": [
+    "INSERT INTO nss_entity (coll,id,pos,data,sortkey) SELECT ?,json_extract(value,'$[0]'),json_extract(value,'$[1]'),COALESCE(value -> '$[2][0]',json_extract(value,'$[2]'),''),json_extract(value,'$[3]') F",
+    "RELEASE nss_replace"
+   ]
+  },
+  {
+   "transaction": 3,
+   "method": "query",
+   "start": 1171.8000000000466,
+   "ms": 2.799999999930151,
+   "bytes": 3199,
+   "values": [
+    "path",
+    "parent",
+    "kind",
+    "pos",
+    "value",
+    "source",
+    "coll",
+    "id",
+    "data",
+    "sortkey",
+    "seq",
+    "todos/loaded",
+    "todos/loaded/",
+    "todos/loaded0",
+    "todos/loaded",
+    "todos/loaded/",
+    "todos/loaded0",
+    "todos/loaded",
+    "todos/loaded/",
+    "todos/loaded0",
+    "path",
+    "parent",
+    "kind",
+    "pos",
+    "value",
+    "source",
+    "coll",
+    "id",
+    "data",
+    "sortkey",
+    "seq",
+    "todos/seedVersion",
+    "todos/seedVersion/",
+    "todos/seedVersion0",
+    "todos/seedVersion",
+    "todos/seedVersion/",
+    "todos/seedVersion0",
+    "todos/seedVersion",
+    "todos/seedVersion/",
+    "todos/seedVersion0"
+   ],
+   "sql": [
+    "SELECT 0 AS slot, CASE WHEN length(CAST(payload AS BLOB)) <= 1048576 THEN payload END AS payload\n            FROM (SELECT json_group_array(json_object(?, \"path\",?, \"parent\",?, \"kind\",?, \"pos\",?, \"valu"
+   ]
+  },
+  {
+   "transaction": 3,
+   "method": "executeSet",
+   "start": 1175.3000000000466,
+   "ms": 3.8999999999068677,
+   "bytes": 295,
+   "values": [
+    [
+     "true",
+     "todos/loaded"
+    ],
+    [
+     "1",
+     "todos/seedVersion"
+    ]
+   ],
+   "sql": [
+    "UPDATE nss_node SET value = ? WHERE path = ?",
+    "UPDATE nss_node SET value = ? WHERE path = ?"
+   ]
+  },
+  {
+   "transaction": 3,
+   "method": "query",
+   "start": 1179.3000000000466,
+   "ms": 2.099999999976717,
+   "bytes": 148,
+   "values": [
+    "users"
+   ],
+   "sql": [
+    "DELETE FROM nss_entity WHERE coll = ? RETURNING id,data"
+   ]
+  },
+  {
+   "transaction": 3,
+   "method": "executeSet",
+   "start": 1182.5999999999767,
+   "ms": 3.400000000023283,
+   "bytes": 1799,
+   "values": [
+    [
+     "users",
+     "s:u11",
+     1,
+     "{\"id\":\"u11\",\"name\":\"Ada Hopper\",\"email\":\"ada.hopper@example.dev\",\"hue\":89}",
+     null,
+     "users",
+     "s:u1",
+     2,
+     "{\"id\":\"u1\",\"name\":\"Ada Lovelace\",\"email\":\"ada.lovelace@example.dev\",\"hue\":216}",
+     null,
+     "users",
+     "s:u3",
+     3,
+     "{\"id\":\"u3\",\"name\":\"Alan Hamilton\",\"email\":\"alan.hamilton@example.dev\",\"hue\":306}",
+     null,
+     "users",
+     "s:u5",
+     4,
+     "{\"id\":\"u5\",\"name\":\"Barbara Turing\",\"email\":\"barbara.turing@example.dev\",\"hue\":62}",
+     null,
+     "users",
+     "s:u8",
+     5,
+     "{\"id\":\"u8\",\"name\":\"Dennis Hopper\",\"email\":\"dennis.hopper@example.dev\",\"hue\":224}",
+     null,
+     "users",
+     "s:u10",
+     6,
+     "{\"id\":\"u10\",\"name\":\"Edsger Ritchie\",\"email\":\"edsger.ritchie@example.dev\",\"hue\":170}",
+     null,
+     "users",
+     "s:u12",
+     7,
+     "{\"id\":\"u12\",\"name\":\"Grace Liskov\",\"email\":\"grace.liskov@example.dev\",\"hue\":317}",
+     null,
+     "users",
+     "s:u2",
+     8,
+     "{\"id\":\"u2\",\"name\":\"Grace Torvalds\",\"email\":\"grace.torvalds@example.dev\",\"hue\":161}",
+     null,
+     "users",
+     "s:u6",
+     9,
+     "{\"id\":\"u6\",\"name\":\"Ken Thompson\",\"email\":\"ken.thompson@example.dev\",\"hue\":189}",
+     null,
+     "users",
+     "s:u4",
+     10,
+     "{\"id\":\"u4\",\"name\":\"Linus Dijkstra\",\"email\":\"linus.dijkstra@example.dev\",\"hue\":241}",
+     null,
+     "users",
+     "s:u7",
+     11,
+     "{\"id\":\"u7\",\"name\":\"Margaret Perlman\",\"email\":\"margaret.perlman@example.dev\",\"hue\":98}",
+     null,
+     "users",
+     "s:u9",
+     12,
+     "{\"id\":\"u9\",\"name\":\"Radia Liskov\",\"email\":\"radia.liskov@example.dev\",\"hue\":311}",
+     null
+    ]
+   ],
+   "sql": [
+    "INSERT INTO nss_entity (coll,id,pos,data,sortkey) VALUES (?,?,?,?,?),(?,?,?,?,?),(?,?,?,?,?),(?,?,?,?,?),(?,?,?,?,?),(?,?,?,?,?),(?,?,?,?,?),(?,?,?,?,?),(?,?,?,?,?),(?,?,?,?,?),(?,?,?,?,?),(?,?,?,?,?)"
+   ]
+  },
+  {
+   "transaction": 3,
+   "method": "query",
+   "start": 1186,
+   "ms": 2.099999999976717,
+   "bytes": 1233,
+   "values": [
+    "notes/folders",
+    "notes/folders/",
+    "notes/folders0",
+    "notes/folders",
+    "notes/folders/",
+    "notes/folders0",
+    "notes/folders",
+    "notes/folders/",
+    "notes/folders0"
+   ],
+   "sql": [
+    "SELECT path, parent, kind, pos, value, source, coll, id, data, sortkey, seq FROM (\n      SELECT path, parent, kind, pos, value, 0 AS source,\n        NULL AS coll, NULL AS id, NULL AS data, NULL AS sor"
+   ]
+  },
+  {
+   "transaction": 3,
+   "method": "executeSet",
+   "start": 1188.9000000000233,
+   "ms": 3.699999999953434,
+   "bytes": 3647,
+   "values": [
+    [
+     "notes/folders/#mxtemt9dd20tyrl7m50",
+     "notes/folders",
+     4,
+     1,
+     "{\"id\":\"f1\",\"name\":\"Inbox\",\"notes\":[{\"id\":\"f1n1\",\"title\":\"Inbox note 1\",\"body\":\"Notes about row cap. Notes about row cap. Notes about row cap. \",\"checklist\":[{\"text\":\"Step 1\",\"done\":false},{\"text\":\"Step 2\",\"done\":false},{\"text\":\"Step 3\",\"done\":false}]},{\"id\":\"f1n2\",\"title\":\"Inbox note 2\",\"body\":\"Notes about effect. Notes about effect. Notes about effect. Notes about effect. \",\"checklist\":[{\"text\":\"Step 1\",\"done\":false},{\"text\":\"Step 2\",\"done\":true},{\"text\":\"Step 3\",\"done\":false}]},{\"id\":\"f1n3\",\"title\":\"Inbox note 3\",\"body\":\"Notes about CTE reader. \",\"checklist\":[{\"text\":\"Step 1\",\"done\":true},{\"text\":\"Step 2\",\"done\":true},{\"text\":\"Step 3\",\"done\":true}]},{\"id\":\"f1n4\",\"title\":\"Inbox note 4\",\"body\":\"Notes about CTE reader. Notes about CTE reader. \",\"checklist\":[{\"text\":\"Step 1\",\"done\":false},{\"text\":\"Step 2\",\"done\":true},{\"text\":\"Step 3\",\"done\":false}]}]}",
+     "notes/folders/#mxtemt9dd20tyrl7m51",
+     "notes/folders",
+     4,
+     2,
+     "{\"id\":\"f2\",\"name\":\"Design\",\"notes\":[{\"id\":\"f2n1\",\"title\":\"Design note 1\",\"body\":\"Notes about reducer. Notes about reducer. Notes about reducer. Notes about reducer. \",\"checklist\":[{\"text\":\"Step 1\",\"done\":true},{\"text\":\"Step 2\",\"done\":false},{\"text\":\"Step 3\",\"done\":false}]},{\"id\":\"f2n2\",\"title\":\"Design note 2\",\"body\":\"Notes about entity adapter. Notes about entity adapter. Notes about entity adapter. Notes about entity adapter. Notes about entity adapter. \",\"checklist\":[{\"text\":\"Step 1\",\"done\":true},{\"text\":\"Step 2\",\"done\":false},{\"text\":\"Step 3\",\"done\":false}]},{\"id\":\"f2n3\",\"title\":\"Design note 3\",\"body\":\"Notes about selector. Notes about selector. Notes about selector. \",\"checklist\":[{\"text\":\"Step 1\",\"done\":false},{\"text\":\"Step 2\",\"done\":false},{\"text\":\"Step 3\",\"done\":false}]},{\"id\":\"f2n4\",\"title\":\"Design note 4\",\"body\":\"Notes about router state. Notes about router state. Notes about router state. Notes about router state. \",\"checklist\":[{\"text\":\"Step 1\",\"done\":true},{\"text\":\"Step 2\",\"done\":true},{\"text\":\"Step 3\",\"done\":true}]}]}",
+     "notes/folders/#mxtemt9dd20tyrl7m52",
+     "notes/folders",
+     4,
+     3,
+     "{\"id\":\"f3\",\"name\":\"Research\",\"notes\":[{\"id\":\"f3n1\",\"title\":\"Research note 1\",\"body\":\"Notes about reducer. \",\"checklist\":[{\"text\":\"Step 1\",\"done\":false},{\"text\":\"Step 2\",\"done\":false},{\"text\":\"Step 3\",\"done\":true}]},{\"id\":\"f3n2\",\"title\":\"Research note 2\",\"body\":\"Notes about entity adapter. Notes about entity adapter. Notes about entity adapter. Notes about entity adapter. \",\"checklist\":[{\"text\":\"Step 1\",\"done\":false},{\"text\":\"Step 2\",\"done\":true},{\"text\":\"Step 3\",\"done\":true}]},{\"id\":\"f3n3\",\"title\":\"Research note 3\",\"body\":\"Notes about reducer. Notes about reducer. Notes about reducer. Notes about reducer. Notes about reducer. \",\"checklist\":[{\"text\":\"Step 1\",\"done\":false},{\"text\":\"Step 2\",\"done\":true},{\"text\":\"Step 3\",\"done\":true}]},{\"id\":\"f3n4\",\"title\":\"Research note 4\",\"body\":\"Notes about row cap. \",\"checklist\":[{\"text\":\"Step 1\",\"done\":true},{\"text\":\"Step 2\",\"done\":false},{\"text\":\"Step 3\",\"done\":false}]}]}"
+    ]
+   ],
+   "sql": [
+    "INSERT INTO nss_node (path,parent,kind,pos,value) VALUES (?,?,?,?,?),(?,?,?,?,?),(?,?,?,?,?)"
+   ]
+  },
+  {
+   "transaction": 3,
+   "method": "commitTransaction",
+   "start": 1192.5999999999767,
+   "ms": 8.800000000046566,
+   "bytes": 27,
+   "sql": [
+    ""
+   ]
+  },
+  {
+   "transaction": 4,
+   "method": "query",
+   "start": 1202.1999999999534,
+   "ms": 2.5,
+   "bytes": 1224,
+   "values": [
+    "todos/filter",
+    "todos/filter/",
+    "todos/filter0",
+    "todos/filter",
+    "todos/filter/",
+    "todos/filter0",
+    "todos/filter",
+    "todos/filter/",
+    "todos/filter0"
+   ],
+   "sql": [
+    "SELECT path, parent, kind, pos, value, source, coll, id, data, sortkey, seq FROM (\n      SELECT path, parent, kind, pos, value, 0 AS source,\n        NULL AS coll, NULL AS id, NULL AS data, NULL AS sor"
+   ]
+  },
+  {
+   "transaction": 4,
+   "method": "query",
+   "start": 1204.8000000000466,
+   "ms": 2.099999999976717,
+   "bytes": 1215,
+   "values": [
+    "todos/query",
+    "todos/query/",
+    "todos/query0",
+    "todos/query",
+    "todos/query/",
+    "todos/query0",
+    "todos/query",
+    "todos/query/",
+    "todos/query0"
+   ],
+   "sql": [
+    "SELECT path, parent, kind, pos, value, source, coll, id, data, sortkey, seq FROM (\n      SELECT path, parent, kind, pos, value, 0 AS source,\n        NULL AS coll, NULL AS id, NULL AS data, NULL AS sor"
+   ]
+  },
+  {
+   "transaction": 4,
+   "method": "query",
+   "start": 1206.9000000000233,
+   "ms": 4.099999999976717,
+   "bytes": 1224,
+   "values": [
+    "todos/userId",
+    "todos/userId/",
+    "todos/userId0",
+    "todos/userId",
+    "todos/userId/",
+    "todos/userId0",
+    "todos/userId",
+    "todos/userId/",
+    "todos/userId0"
+   ],
+   "sql": [
+    "SELECT path, parent, kind, pos, value, source, coll, id, data, sortkey, seq FROM (\n      SELECT path, parent, kind, pos, value, 0 AS source,\n        NULL AS coll, NULL AS id, NULL AS data, NULL AS sor"
+   ]
+  },
+  {
+   "transaction": 4,
+   "method": "query",
+   "start": 1230.6999999999534,
+   "ms": 9,
+   "bytes": 982,
+   "values": [
+    "id",
+    "pos",
+    "sortkey",
+    "data",
+    "promoted",
+    "todos",
+    "todos",
+    100,
+    100,
+    0
+   ],
+   "sql": [
+    "SELECT 0 AS slot, CASE WHEN length(CAST(payload AS BLOB)) <= 1048576 THEN payload END AS payload\n            FROM (SELECT json_group_array(json_object(?, \"id\",?, \"pos\",?, \"sortkey\",?, \"data\",?, \"promo"
+   ]
+  },
+  {
+   "transaction": 5,
+   "method": "executeSet",
+   "start": 1241.5999999999767,
+   "ms": 44.20000000006985,
+   "bytes": 275,
+   "values": [
+    [
+     "ui/visited/#mxtemt9dd20tyrl7m53",
+     "ui/visited",
+     3,
+     0,
+     "\"/todos?seed=50000\""
+    ]
+   ],
+   "sql": [
+    "INSERT INTO nss_node (path,parent,kind,pos,value) VALUES (?,?,?,?,?)"
+   ]
+  },
+  {
+   "transaction": 5,
+   "method": "query",
+   "start": 1487.5,
+   "ms": 150.09999999997672,
+   "bytes": 117,
+   "values": [],
+   "sql": [
+    "PRAGMA wal_checkpoint(TRUNCATE)"
+   ]
+  },
+  {
+   "transaction": 5,
+   "method": "query",
+   "start": 1637.6999999999534,
+   "ms": 2.1000000000931323,
+   "bytes": 116,
+   "values": [],
+   "sql": [
+    "PRAGMA wal_autocheckpoint=1000"
+   ]
+  },
+  {
+   "transaction": 5,
+   "method": "query",
+   "start": 1639.9000000000233,
+   "ms": 2.599999999976717,
+   "bytes": 108,
+   "values": [],
+   "sql": [
+    "PRAGMA cache_size=-512"
+   ]
+  },
+  {
+   "transaction": 5,
+   "method": "query",
+   "start": 1642.5,
+   "ms": 3.300000000046566,
+   "bytes": 106,
+   "values": [],
+   "sql": [
+    "PRAGMA shrink_memory"
+   ]
+  }
+ ],
+ "timeline": [
+  {
+   "kind": "raf",
+   "at": 106.632
+  },
+  {
+   "kind": "raf",
+   "at": 106.7
+  },
+  {
+   "kind": "raf",
+   "at": 123.3
+  },
+  {
+   "kind": "raf",
+   "at": 140
+  },
+  {
+   "kind": "raf",
+   "at": 156.6
+  },
+  {
+   "kind": "raf",
+   "at": 173.3
+  },
+  {
+   "kind": "raf",
+   "at": 190
+  },
+  {
+   "kind": "raf",
+   "at": 206.7
+  },
+  {
+   "kind": "raf",
+   "at": 240
+  },
+  {
+   "kind": "raf",
+   "at": 256.7
+  },
+  {
+   "kind": "summary",
+   "at": 299.4000000000233,
+   "text": "0 open · 0 total"
+  },
+  {
+   "kind": "raf",
+   "at": 273.3
+  },
+  {
+   "kind": "raf",
+   "at": 289.9
+  },
+  {
+   "kind": "raf",
+   "at": 306.7
+  },
+  {
+   "kind": "raf",
+   "at": 323.3
+  },
+  {
+   "kind": "summary",
+   "at": 427,
+   "text": "0 open · 0 total"
+  },
+  {
+   "kind": "raf",
+   "at": 340
+  },
+  {
+   "kind": "raf",
+   "at": 423.3
+  },
+  {
+   "kind": "raf",
+   "at": 473.3
+  },
+  {
+   "kind": "raf",
+   "at": 490
+  },
+  {
+   "kind": "raf",
+   "at": 523.3
+  },
+  {
+   "kind": "raf",
+   "at": 539.9
+  },
+  {
+   "kind": "raf",
+   "at": 556.7
+  },
+  {
+   "kind": "raf",
+   "at": 573.3
+  },
+  {
+   "kind": "raf",
+   "at": 590
+  },
+  {
+   "kind": "raf",
+   "at": 606.6
+  },
+  {
+   "kind": "raf",
+   "at": 623.3
+  },
+  {
+   "kind": "raf",
+   "at": 640
+  },
+  {
+   "kind": "raf",
+   "at": 673.4
+  },
+  {
+   "kind": "raf",
+   "at": 690
+  },
+  {
+   "kind": "raf",
+   "at": 706.6
+  },
+  {
+   "kind": "raf",
+   "at": 723.3
+  },
+  {
+   "kind": "raf",
+   "at": 740
+  },
+  {
+   "kind": "raf",
+   "at": 756.7
+  },
+  {
+   "kind": "raf",
+   "at": 773.3
+  },
+  {
+   "kind": "raf",
+   "at": 790
+  },
+  {
+   "kind": "raf",
+   "at": 806.7
+  },
+  {
+   "kind": "raf",
+   "at": 823.3
+  },
+  {
+   "kind": "raf",
+   "at": 839.9
+  },
+  {
+   "kind": "raf",
+   "at": 856.7
+  },
+  {
+   "kind": "raf",
+   "at": 890
+  },
+  {
+   "kind": "raf",
+   "at": 906.6
+  },
+  {
+   "kind": "raf",
+   "at": 923.3
+  },
+  {
+   "kind": "raf",
+   "at": 939.9
+  },
+  {
+   "kind": "raf",
+   "at": 956.7
+  },
+  {
+   "kind": "raf",
+   "at": 973.4
+  },
+  {
+   "kind": "raf",
+   "at": 990
+  },
+  {
+   "kind": "raf",
+   "at": 1006.7
+  },
+  {
+   "kind": "raf",
+   "at": 1023.4
+  },
+  {
+   "kind": "raf",
+   "at": 1040
+  },
+  {
+   "kind": "raf",
+   "at": 1056.7
+  },
+  {
+   "kind": "raf",
+   "at": 1090
+  },
+  {
+   "kind": "raf",
+   "at": 1106.6
+  },
+  {
+   "kind": "raf",
+   "at": 1123.3
+  },
+  {
+   "kind": "raf",
+   "at": 1139.9
+  },
+  {
+   "kind": "raf",
+   "at": 1156.6
+  },
+  {
+   "kind": "raf",
+   "at": 1173.3
+  },
+  {
+   "kind": "raf",
+   "at": 1190
+  },
+  {
+   "kind": "raf",
+   "at": 1206.6
+  },
+  {
+   "kind": "raf",
+   "at": 1223.3
+  },
+  {
+   "kind": "summary",
+   "at": 1263,
+   "text": "32487 open · 50000 total"
+  },
+  {
+   "kind": "raf",
+   "at": 1240
+  },
+  {
+   "kind": "raf",
+   "at": 1273.3
+  },
+  {
+   "kind": "raf",
+   "at": 1290
+  },
+  {
+   "kind": "raf",
+   "at": 1306.6
+  },
+  {
+   "kind": "raf",
+   "at": 1323.4
+  },
+  {
+   "kind": "raf",
+   "at": 1339.9
+  },
+  {
+   "kind": "raf",
+   "at": 1356.6
+  },
+  {
+   "kind": "raf",
+   "at": 1373.3
+  },
+  {
+   "kind": "raf",
+   "at": 1390
+  },
+  {
+   "kind": "raf",
+   "at": 1406.7
+  },
+  {
+   "kind": "raf",
+   "at": 1423.3
+  },
+  {
+   "kind": "raf",
+   "at": 1440
+  },
+  {
+   "kind": "raf",
+   "at": 1456.6
+  },
+  {
+   "kind": "raf",
+   "at": 1473.3
+  },
+  {
+   "kind": "raf",
+   "at": 1490
+  },
+  {
+   "kind": "raf",
+   "at": 1506.6
+  },
+  {
+   "kind": "raf",
+   "at": 1523.3
+  },
+  {
+   "kind": "raf",
+   "at": 1540
+  },
+  {
+   "kind": "raf",
+   "at": 1556.6
+  },
+  {
+   "kind": "raf",
+   "at": 1573.3
+  },
+  {
+   "kind": "raf",
+   "at": 1589.9
+  },
+  {
+   "kind": "raf",
+   "at": 1606.7
+  },
+  {
+   "kind": "raf",
+   "at": 1623.3
+  },
+  {
+   "kind": "raf",
+   "at": 1640
+  }
+ ],
+ "marks": [
+  {
+   "name": "mark_feature_usage",
+   "startTime": 97.30000000004657
+  },
+  {
+   "name": "mark_feature_usage",
+   "startTime": 216
+  },
+  {
+   "name": "mark_feature_usage",
+   "startTime": 281.80000000004657
+  },
+  {
+   "name": "mark_feature_usage",
+   "startTime": 292.80000000004657
+  },
+  {
+   "name": "harness:seed:generation:start",
+   "startTime": 329.5
+  },
+  {
+   "name": "harness:seed:generation:end",
+   "startTime": 407.69999999995343
+  }
+ ]
+}

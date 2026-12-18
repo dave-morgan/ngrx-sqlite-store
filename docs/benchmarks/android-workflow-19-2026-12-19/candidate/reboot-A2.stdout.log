@@ -1,0 +1,3 @@
+Waiting for benchmark boot
+Benchmark booted; settling60s
+EMULATOR_READY serial=emulator-5556 avd=Ngrx_SQLite_Benchmark_API35 boot=e38623dd-02d0-43d5-b9e0-28993213ce7e

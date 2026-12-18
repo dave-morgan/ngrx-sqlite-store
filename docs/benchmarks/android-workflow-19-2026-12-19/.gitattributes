@@ -1,0 +1,11 @@
+*.json -text
+*.jsonl -text
+*.log -text
+*.md -text
+*.ts -text
+*.py -text
+*.mjs -text
+*.cjs -text
+*.txt -text
+.gitattributes -text
+SHA256SUMS -text

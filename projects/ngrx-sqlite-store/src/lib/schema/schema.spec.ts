@@ -17,6 +17,7 @@ import { RowWriter } from './row-writer';
 import { RowCapExceededError } from './errors';
 import { NodeKind } from './kinds';
 import { between, initial, needsRenormalise } from './positions';
+import { matchElements, reorderedPositions } from './ordering';
 
 // Deterministic property generator: failures reproduce without external tooling.
 let seed = 0x12345678;
@@ -47,6 +48,24 @@ function assertKeyOrder(actual: unknown, expected: unknown): void {
 }
 
 describe('serialized sizing', () => {
+  it('preserves strict order through permutations, deletions, inserts and precision loss', () => {
+    const prev = ['a', 'b', 'c', 'd'];
+    function check(next: string[], remaining: string[]) {
+      const matches = matchElements(prev, next);
+      expect(matches).toEqual(next.map((key) => prev.indexOf(key)));
+      for (const positions of [initial(4), [1, 1 + 1e-10, 2, 3]]) {
+        const result = reorderedPositions(matches, positions);
+        expect(result).toHaveLength(next.length);
+        result.forEach((position, i) => {
+          expect(Number.isFinite(position)).toBe(true);
+          if (i) expect(position - result[i - 1]).toBeGreaterThanOrEqual(1e-9);
+        });
+      }
+      for (const key of remaining) check([...next, key], remaining.filter((k) => k !== key));
+    }
+    check([], [...prev, 'new']);
+  });
+
   it('equals JSON UTF-8 bytes for random trees and every UTF-16 code unit', () => {
     for (let i = 0; i < 500; i++) {
       const value = tree();
@@ -97,6 +116,28 @@ describe('schema engine', () => {
   async function read(): Promise<unknown> {
     return engine.read((sql) => store.read(sql, path));
   }
+  it('stores escaped JSON in bounded, independently decodable UTF-8 chunks at every offset', async () => {
+    store = new NodeStore(new StoragePolicy({ rowCap: 32 }));
+    const encoder = new TextEncoder();
+    for (let offset = 0; offset < 32; offset++) {
+      const text = 'x'.repeat(offset) + '\u{1f601}漢é\u0000\ud800"\\\n'.repeat(6);
+      const json = JSON.stringify(text);
+      expect(serializedSize(text)).toBe(encoder.encode(json).length);
+      await write({ text });
+      const rows = await engine.read((sql) =>
+        sql.query<{ data: string }>('SELECT data FROM nss_chunk WHERE path = ? ORDER BY seq', ['feature/text']),
+      );
+      expect(rows.length).toBeGreaterThan(1);
+      for (const { data } of rows) {
+        const bytes = encoder.encode(data);
+        expect(bytes.length).toBeGreaterThan(0);
+        expect(bytes.length).toBeLessThanOrEqual(32);
+        expect(new TextDecoder().decode(bytes)).toBe(data);
+      }
+      expect(rows.map((row) => row.data).join('')).toBe(json);
+      expect(await read()).toEqual({ text });
+    }
+  });
   async function diff(prev: unknown, next: unknown): Promise<string[]> {
     const statements: string[] = [];
     await engine.transaction(async (tx) => {

@@ -1,0 +1,1318 @@
+{
+  "session": "17b2-accept-1797489798",
+  "observations": 10,
+  "pairedTrials": 5,
+  "workloads": 4,
+  "verdicts": 86,
+  "counts": {
+    "PASS": 1,
+    "PLATFORM-BOUND": 50,
+    "CODE-BOUND": 0,
+    "FAIL": 35
+  },
+  "apkHashes": {
+    "classic": "58ad9c2ab62cb9e1ec71004f80bbad22a67edb82b12496698e2ebba5e0526311",
+    "sqlite": "8dbfaf9e9d399cae5b793cc53c09821ec6e8fbb82df8bd93253f29fa634c506a"
+  },
+  "platformSha256": "3ca1f9ec89a57b2526fc3f02ed06a5d3ca44a17e8f31cc73cb2f3d37298ef2a4",
+  "rawSha256": "a513dcf7717800d72406b421fb19b44fad2b7dc46e299a08a8e5fbd9c73d553f",
+  "journalSha256": "121b798336aa3c2e75c8213c24fb459a750915e60d1c11b3fe30bc8651c5a463",
+  "provenanceVerified": true,
+  "summary": [
+    {
+      "group": "flat",
+      "metric": "50.setKey.emitP50",
+      "classic": {
+        "n": 5,
+        "mean": 0.32000000004190954,
+        "sd": 0.08366600263392755
+      },
+      "sqlite": {
+        "n": 5,
+        "mean": 7.980000000004656,
+        "sd": 1.0134100848179428
+      },
+      "status": "FAIL"
+    },
+    {
+      "group": "flat",
+      "metric": "50.setKey.emitP95",
+      "classic": {
+        "n": 5,
+        "mean": 1.0600000000209548,
+        "sd": 0.7127411872582635
+      },
+      "sqlite": {
+        "n": 5,
+        "mean": 21.999999999988358,
+        "sd": 2.4279621084506604
+      },
+      "status": "PLATFORM-BOUND"
+    },
+    {
+      "group": "flat",
+      "metric": "50.setKey.domP50",
+      "classic": {
+        "n": 5,
+        "mean": 3.160000000009313,
+        "sd": 2.0464603587797177
+      },
+      "sqlite": {
+        "n": 5,
+        "mean": 8.700000000023284,
+        "sd": 0.9924716620542833
+      },
+      "status": "PLATFORM-BOUND"
+    },
+    {
+      "group": "flat",
+      "metric": "50.setKey.domP95",
+      "classic": {
+        "n": 5,
+        "mean": 7.199999999976717,
+        "sd": 0.6082762530365204
+      },
+      "sqlite": {
+        "n": 5,
+        "mean": 22.44000000000233,
+        "sd": 2.3954122818665993
+      },
+      "status": "PLATFORM-BOUND"
+    },
+    {
+      "group": "flat",
+      "metric": "50.setKeys.emitP50",
+      "classic": {
+        "n": 5,
+        "mean": 0.38000000002793966,
+        "sd": 0.04472135953958329
+      },
+      "sqlite": {
+        "n": 5,
+        "mean": 8.620000000006986,
+        "sd": 0.9257429448893773
+      },
+      "status": "FAIL"
+    },
+    {
+      "group": "flat",
+      "metric": "50.setKeys.emitP95",
+      "classic": {
+        "n": 5,
+        "mean": 0.8599999999976717,
+        "sd": 0.13416407863827332
+      },
+      "sqlite": {
+        "n": 5,
+        "mean": 21.300000000011643,
+        "sd": 2.8151376520384095
+      },
+      "status": "PLATFORM-BOUND"
+    },
+    {
+      "group": "flat",
+      "metric": "50.setKeys.domP50",
+      "classic": {
+        "n": 5,
+        "mean": 1.9399999999674038,
+        "sd": 1.770028248365707
+      },
+      "sqlite": {
+        "n": 5,
+        "mean": 9.1,
+        "sd": 0.9669539802852681
+      },
+      "status": "PLATFORM-BOUND"
+    },
+    {
+      "group": "flat",
+      "metric": "50.setKeys.domP95",
+      "classic": {
+        "n": 5,
+        "mean": 8.5,
+        "sd": 1.7860571099602558
+      },
+      "sqlite": {
+        "n": 5,
+        "mean": 21.6800000000163,
+        "sd": 2.7833433133258114
+      },
+      "status": "PLATFORM-BOUND"
+    },
+    {
+      "group": "flat",
+      "metric": "50.replace.emitP50",
+      "classic": {
+        "n": 5,
+        "mean": 0.3000000000349246,
+        "sd": 2.6031257322757084e-11
+      },
+      "sqlite": {
+        "n": 5,
+        "mean": 9.160000000009314,
+        "sd": 3.364966567453286
+      },
+      "status": "PLATFORM-BOUND"
+    },
+    {
+      "group": "flat",
+      "metric": "50.replace.emitP95",
+      "classic": {
+        "n": 5,
+        "mean": 1.699999999976717,
+        "sd": 0.9848857802251182
+      },
+      "sqlite": {
+        "n": 5,
+        "mean": 22.579999999993014,
+        "sd": 8.06548200670486
+      },
+      "status": "PLATFORM-BOUND"
+    },
+    {
+      "group": "flat",
+      "metric": "50.replace.domP50",
+      "classic": {
+        "n": 5,
+        "mean": 1.2000000000116415,
+        "sd": 0.41833001324616637
+      },
+      "sqlite": {
+        "n": 5,
+        "mean": 9.519999999995344,
+        "sd": 3.460780258830624
+      },
+      "status": "PLATFORM-BOUND"
+    },
+    {
+      "group": "flat",
+      "metric": "50.replace.domP95",
+      "classic": {
+        "n": 5,
+        "mean": 8.1,
+        "sd": 1.593737745032296
+      },
+      "sqlite": {
+        "n": 5,
+        "mean": 23.799999999953435,
+        "sd": 8.866791979113723
+      },
+      "status": "PLATFORM-BOUND"
+    },
+    {
+      "group": "flat",
+      "metric": "50.burst.lagP50",
+      "classic": {
+        "n": 5,
+        "mean": 0.3200000000069849,
+        "sd": 0.04472135949402859
+      },
+      "sqlite": {
+        "n": 5,
+        "mean": 6.2000000000116415,
+        "sd": 0.5431390245433996
+      },
+      "status": "PLATFORM-BOUND"
+    },
+    {
+      "group": "flat",
+      "metric": "50.burst.lagP95",
+      "classic": {
+        "n": 5,
+        "mean": 0.6400000000139698,
+        "sd": 0.20736441352990875
+      },
+      "sqlite": {
+        "n": 5,
+        "mean": 15.300000000023283,
+        "sd": 3.366749173922218
+      },
+      "status": "PLATFORM-BOUND"
+    },
+    {
+      "group": "flat",
+      "metric": "50.burst.endLag",
+      "classic": {
+        "n": 5,
+        "mean": 0.39999999998835845,
+        "sd": 0.17320508079217425
+      },
+      "sqlite": {
+        "n": 5,
+        "mean": 6.019999999995344,
+        "sd": 1.355359730857213
+      },
+      "status": "PLATFORM-BOUND"
+    },
+    {
+      "group": "flat",
+      "metric": "50.burst.maxBacklog",
+      "classic": {
+        "n": 5,
+        "mean": 0,
+        "sd": 0
+      },
+      "sqlite": {
+        "n": 5,
+        "mean": 2,
+        "sd": 0
+      },
+      "status": "FAIL"
+    },
+    {
+      "group": "flat",
+      "metric": "50.heapMb",
+      "classic": {
+        "n": 5,
+        "mean": 3.691724395751953,
+        "sd": 0.07145332749607623
+      },
+      "sqlite": {
+        "n": 5,
+        "mean": 5.083483123779297,
+        "sd": 0.005096645836289218
+      },
+      "status": "FAIL"
+    },
+    {
+      "group": "flat",
+      "metric": "50.pssTotalMb",
+      "classic": {
+        "n": 5,
+        "mean": 222.210546875,
+        "sd": 1.9516354915996823
+      },
+      "sqlite": {
+        "n": 5,
+        "mean": 233.664453125,
+        "sd": 2.2498978061780113
+      },
+      "status": "FAIL"
+    },
+    {
+      "group": "flat",
+      "metric": "500.setKey.emitP50",
+      "classic": {
+        "n": 5,
+        "mean": 0.4599999999627471,
+        "sd": 0.054772255801527246
+      },
+      "sqlite": {
+        "n": 5,
+        "mean": 8.059999999997672,
+        "sd": 0.6804410334317356
+      },
+      "status": "FAIL"
+    },
+    {
+      "group": "flat",
+      "metric": "500.setKey.emitP95",
+      "classic": {
+        "n": 5,
+        "mean": 1.2800000000046565,
+        "sd": 1.202913130707356
+      },
+      "sqlite": {
+        "n": 5,
+        "mean": 19.480000000016297,
+        "sd": 2.4004166304835213
+      },
+      "status": "PLATFORM-BOUND"
+    },
+    {
+      "group": "flat",
+      "metric": "500.setKey.domP50",
+      "classic": {
+        "n": 5,
+        "mean": 4.460000000009313,
+        "sd": 1.706751299945569
+      },
+      "sqlite": {
+        "n": 5,
+        "mean": 8.739999999990687,
+        "sd": 0.9181503145029609
+      },
+      "status": "PLATFORM-BOUND"
+    },
+    {
+      "group": "flat",
+      "metric": "500.setKey.domP95",
+      "classic": {
+        "n": 5,
+        "mean": 8.1,
+        "sd": 1.780449381514736
+      },
+      "sqlite": {
+        "n": 5,
+        "mean": 20.000000000011642,
+        "sd": 2.526855753650511
+      },
+      "status": "PLATFORM-BOUND"
+    },
+    {
+      "group": "flat",
+      "metric": "500.setKeys.emitP50",
+      "classic": {
+        "n": 5,
+        "mean": 0.5,
+        "sd": 0
+      },
+      "sqlite": {
+        "n": 5,
+        "mean": 8.619999999983701,
+        "sd": 0.7886697661681685
+      },
+      "status": "FAIL"
+    },
+    {
+      "group": "flat",
+      "metric": "500.setKeys.emitP95",
+      "classic": {
+        "n": 5,
+        "mean": 4.259999999997672,
+        "sd": 4.099146252577
+      },
+      "sqlite": {
+        "n": 5,
+        "mean": 25.460000000009313,
+        "sd": 9.08806910184726
+      },
+      "status": "PLATFORM-BOUND"
+    },
+    {
+      "group": "flat",
+      "metric": "500.setKeys.domP50",
+      "classic": {
+        "n": 5,
+        "mean": 3.4999999999650755,
+        "sd": 1.8947295321309021
+      },
+      "sqlite": {
+        "n": 5,
+        "mean": 9.159999999997671,
+        "sd": 0.6877499545715396
+      },
+      "status": "PLATFORM-BOUND"
+    },
+    {
+      "group": "flat",
+      "metric": "500.setKeys.domP95",
+      "classic": {
+        "n": 5,
+        "mean": 11.460000000032597,
+        "sd": 1.3667479650615058
+      },
+      "sqlite": {
+        "n": 5,
+        "mean": 25.980000000016297,
+        "sd": 8.986768050866266
+      },
+      "status": "PLATFORM-BOUND"
+    },
+    {
+      "group": "flat",
+      "metric": "500.replace.emitP50",
+      "classic": {
+        "n": 5,
+        "mean": 0.34000000002561137,
+        "sd": 0.05477225572182313
+      },
+      "sqlite": {
+        "n": 5,
+        "mean": 8.659999999997671,
+        "sd": 0.7861297602467636
+      },
+      "status": "FAIL"
+    },
+    {
+      "group": "flat",
+      "metric": "500.replace.emitP95",
+      "classic": {
+        "n": 5,
+        "mean": 2.840000000002328,
+        "sd": 0.8018728078624999
+      },
+      "sqlite": {
+        "n": 5,
+        "mean": 19.65999999998603,
+        "sd": 2.2221611102765206
+      },
+      "status": "PLATFORM-BOUND"
+    },
+    {
+      "group": "flat",
+      "metric": "500.replace.domP50",
+      "classic": {
+        "n": 5,
+        "mean": 1.4800000000046567,
+        "sd": 0.4549725266523045
+      },
+      "sqlite": {
+        "n": 5,
+        "mean": 9.080000000004656,
+        "sd": 0.7529940238568591
+      },
+      "status": "FAIL"
+    },
+    {
+      "group": "flat",
+      "metric": "500.replace.domP95",
+      "classic": {
+        "n": 5,
+        "mean": 9.119999999983701,
+        "sd": 2.6470738561948757
+      },
+      "sqlite": {
+        "n": 5,
+        "mean": 20.119999999995343,
+        "sd": 2.0474374227019307
+      },
+      "status": "PLATFORM-BOUND"
+    },
+    {
+      "group": "flat",
+      "metric": "500.burst.lagP50",
+      "classic": {
+        "n": 5,
+        "mean": 0.40000000002328306,
+        "sd": 0
+      },
+      "sqlite": {
+        "n": 5,
+        "mean": 5.920000000018627,
+        "sd": 0.2167948339034345
+      },
+      "status": "PLATFORM-BOUND"
+    },
+    {
+      "group": "flat",
+      "metric": "500.burst.lagP95",
+      "classic": {
+        "n": 5,
+        "mean": 0.7400000000256114,
+        "sd": 0.11401754251144534
+      },
+      "sqlite": {
+        "n": 5,
+        "mean": 11.760000000020955,
+        "sd": 2.152440475357648
+      },
+      "status": "PLATFORM-BOUND"
+    },
+    {
+      "group": "flat",
+      "metric": "500.burst.endLag",
+      "classic": {
+        "n": 5,
+        "mean": 0.38000000001629813,
+        "sd": 0.044721359533075475
+      },
+      "sqlite": {
+        "n": 5,
+        "mean": 6.340000000002329,
+        "sd": 1.375863365288401
+      },
+      "status": "PLATFORM-BOUND"
+    },
+    {
+      "group": "flat",
+      "metric": "500.burst.maxBacklog",
+      "classic": {
+        "n": 5,
+        "mean": 0,
+        "sd": 0
+      },
+      "sqlite": {
+        "n": 5,
+        "mean": 2,
+        "sd": 0
+      },
+      "status": "FAIL"
+    },
+    {
+      "group": "flat",
+      "metric": "500.heapMb",
+      "classic": {
+        "n": 5,
+        "mean": 4.1020866394042965,
+        "sd": 0.07116929130496463
+      },
+      "sqlite": {
+        "n": 5,
+        "mean": 5.571094512939453,
+        "sd": 0.0070279168964213715
+      },
+      "status": "FAIL"
+    },
+    {
+      "group": "flat",
+      "metric": "500.pssTotalMb",
+      "classic": {
+        "n": 5,
+        "mean": 225.0888671875,
+        "sd": 1.545419798424699
+      },
+      "sqlite": {
+        "n": 5,
+        "mean": 234.5244140625,
+        "sd": 2.6713592745431574
+      },
+      "status": "FAIL"
+    },
+    {
+      "group": "flat",
+      "metric": "5000.setKey.emitP50",
+      "classic": {
+        "n": 5,
+        "mean": 1.5199999999953433,
+        "sd": 0.192353840632449
+      },
+      "sqlite": {
+        "n": 5,
+        "mean": 9.980000000004656,
+        "sd": 0.4604345773354273
+      },
+      "status": "FAIL"
+    },
+    {
+      "group": "flat",
+      "metric": "5000.setKey.emitP95",
+      "classic": {
+        "n": 5,
+        "mean": 2.960000000044238,
+        "sd": 1.099090533108057
+      },
+      "sqlite": {
+        "n": 5,
+        "mean": 21.479999999981374,
+        "sd": 2.299347733607432
+      },
+      "status": "PLATFORM-BOUND"
+    },
+    {
+      "group": "flat",
+      "metric": "5000.setKey.domP50",
+      "classic": {
+        "n": 5,
+        "mean": 3.9800000000046567,
+        "sd": 1.6392071254222746
+      },
+      "sqlite": {
+        "n": 5,
+        "mean": 10.8,
+        "sd": 0.400000000037835
+      },
+      "status": "PLATFORM-BOUND"
+    },
+    {
+      "group": "flat",
+      "metric": "5000.setKey.domP95",
+      "classic": {
+        "n": 5,
+        "mean": 10.219999999983703,
+        "sd": 1.7922053453601148
+      },
+      "sqlite": {
+        "n": 5,
+        "mean": 21.999999999988358,
+        "sd": 2.171405075044494
+      },
+      "status": "PLATFORM-BOUND"
+    },
+    {
+      "group": "flat",
+      "metric": "5000.setKeys.emitP50",
+      "classic": {
+        "n": 5,
+        "mean": 1.5,
+        "sd": 0.07071067810219114
+      },
+      "sqlite": {
+        "n": 5,
+        "mean": 9.979999999993016,
+        "sd": 0.49699094559238693
+      },
+      "status": "FAIL"
+    },
+    {
+      "group": "flat",
+      "metric": "5000.setKeys.emitP95",
+      "classic": {
+        "n": 5,
+        "mean": 5.2,
+        "sd": 3.0016662039357116
+      },
+      "sqlite": {
+        "n": 5,
+        "mean": 20.919999999995344,
+        "sd": 2.939727878567704
+      },
+      "status": "PLATFORM-BOUND"
+    },
+    {
+      "group": "flat",
+      "metric": "5000.setKeys.domP50",
+      "classic": {
+        "n": 5,
+        "mean": 3.0999999999883583,
+        "sd": 0.31622776602143965
+      },
+      "sqlite": {
+        "n": 5,
+        "mean": 10.779999999993015,
+        "sd": 0.746324326246481
+      },
+      "status": "PLATFORM-BOUND"
+    },
+    {
+      "group": "flat",
+      "metric": "5000.setKeys.domP95",
+      "classic": {
+        "n": 5,
+        "mean": 10.079999999993015,
+        "sd": 1.151954860259429
+      },
+      "sqlite": {
+        "n": 5,
+        "mean": 21.340000000002327,
+        "sd": 3.0599019591980894
+      },
+      "status": "PLATFORM-BOUND"
+    },
+    {
+      "group": "flat",
+      "metric": "5000.replace.emitP50",
+      "classic": {
+        "n": 5,
+        "mean": 0.38000000001629813,
+        "sd": 0.08366600263044897
+      },
+      "sqlite": {
+        "n": 5,
+        "mean": 12.85999999998603,
+        "sd": 0.6465291949974503
+      },
+      "status": "FAIL"
+    },
+    {
+      "group": "flat",
+      "metric": "5000.replace.emitP95",
+      "classic": {
+        "n": 5,
+        "mean": 3.159999999997672,
+        "sd": 2.3351659469345427
+      },
+      "sqlite": {
+        "n": 5,
+        "mean": 21.339999999990688,
+        "sd": 4.06607919253857
+      },
+      "status": "PLATFORM-BOUND"
+    },
+    {
+      "group": "flat",
+      "metric": "5000.replace.domP50",
+      "classic": {
+        "n": 5,
+        "mean": 1.6400000000139698,
+        "sd": 0.23021728866392108
+      },
+      "sqlite": {
+        "n": 5,
+        "mean": 13.619999999995343,
+        "sd": 0.5167204273017659
+      },
+      "status": "FAIL"
+    },
+    {
+      "group": "flat",
+      "metric": "5000.replace.domP95",
+      "classic": {
+        "n": 5,
+        "mean": 7.299999999976717,
+        "sd": 0.8602325267103526
+      },
+      "sqlite": {
+        "n": 5,
+        "mean": 21.979999999993016,
+        "sd": 4.234028814214632
+      },
+      "status": "PLATFORM-BOUND"
+    },
+    {
+      "group": "flat",
+      "metric": "5000.burst.lagP50",
+      "classic": {
+        "n": 5,
+        "mean": 1.3000000000349246,
+        "sd": 0.07071067810219114
+      },
+      "sqlite": {
+        "n": 5,
+        "mean": 7.839999999979045,
+        "sd": 0.20736441352710178
+      },
+      "status": "PLATFORM-BOUND"
+    },
+    {
+      "group": "flat",
+      "metric": "5000.burst.lagP95",
+      "classic": {
+        "n": 5,
+        "mean": 2.1000000000116414,
+        "sd": 0.291547594734279
+      },
+      "sqlite": {
+        "n": 5,
+        "mean": 14.580000000004656,
+        "sd": 2.3424346309073725
+      },
+      "status": "PLATFORM-BOUND"
+    },
+    {
+      "group": "flat",
+      "metric": "5000.burst.endLag",
+      "classic": {
+        "n": 5,
+        "mean": 1.2200000000186264,
+        "sd": 0.13038404812726745
+      },
+      "sqlite": {
+        "n": 5,
+        "mean": 8.960000000020955,
+        "sd": 1.9552493447297519
+      },
+      "status": "PLATFORM-BOUND"
+    },
+    {
+      "group": "flat",
+      "metric": "5000.burst.maxBacklog",
+      "classic": {
+        "n": 5,
+        "mean": 0,
+        "sd": 0
+      },
+      "sqlite": {
+        "n": 5,
+        "mean": 2,
+        "sd": 0
+      },
+      "status": "FAIL"
+    },
+    {
+      "group": "flat",
+      "metric": "5000.heapMb",
+      "classic": {
+        "n": 5,
+        "mean": 8.066455841064453,
+        "sd": 0.07077831192320311
+      },
+      "sqlite": {
+        "n": 5,
+        "mean": 9.951057434082031,
+        "sd": 0.004213918936169669
+      },
+      "status": "FAIL"
+    },
+    {
+      "group": "flat",
+      "metric": "5000.pssTotalMb",
+      "classic": {
+        "n": 5,
+        "mean": 231.2794921875,
+        "sd": 3.2180112268691827
+      },
+      "sqlite": {
+        "n": 5,
+        "mean": 243.2626953125,
+        "sd": 1.2558671586194445
+      },
+      "status": "FAIL"
+    },
+    {
+      "group": "workflow",
+      "metric": "edit_d1.emitP50",
+      "classic": {
+        "n": 5,
+        "mean": 0.33999999999068675,
+        "sd": 0.05477225578027282
+      },
+      "sqlite": {
+        "n": 5,
+        "mean": 8.040000000002328,
+        "sd": 0.8876936408247882
+      },
+      "status": "FAIL"
+    },
+    {
+      "group": "workflow",
+      "metric": "edit_d1.emitP95",
+      "classic": {
+        "n": 5,
+        "mean": 0.9,
+        "sd": 0.23452078802343726
+      },
+      "sqlite": {
+        "n": 5,
+        "mean": 18.939999999979044,
+        "sd": 4.224689337687388
+      },
+      "status": "PLATFORM-BOUND"
+    },
+    {
+      "group": "workflow",
+      "metric": "edit_d1.domP50",
+      "classic": {
+        "n": 5,
+        "mean": 4.0200000000186265,
+        "sd": 2.009228707723653
+      },
+      "sqlite": {
+        "n": 5,
+        "mean": 8.620000000018626,
+        "sd": 0.988433103447532
+      },
+      "status": "PLATFORM-BOUND"
+    },
+    {
+      "group": "workflow",
+      "metric": "edit_d1.domP95",
+      "classic": {
+        "n": 5,
+        "mean": 7.699999999976717,
+        "sd": 1.903943276458334
+      },
+      "sqlite": {
+        "n": 5,
+        "mean": 19.519999999983703,
+        "sd": 4.10329136182953
+      },
+      "status": "PLATFORM-BOUND"
+    },
+    {
+      "group": "workflow",
+      "metric": "edit_d4.emitP50",
+      "classic": {
+        "n": 5,
+        "mean": 0.40000000001164154,
+        "sd": 0.07071067810219114
+      },
+      "sqlite": {
+        "n": 5,
+        "mean": 7.6,
+        "sd": 0.33166247904607016
+      },
+      "status": "FAIL"
+    },
+    {
+      "group": "workflow",
+      "metric": "edit_d4.emitP95",
+      "classic": {
+        "n": 5,
+        "mean": 1.4800000000279396,
+        "sd": 0.9549869108875119
+      },
+      "sqlite": {
+        "n": 5,
+        "mean": 18.000000000011642,
+        "sd": 3.6653785616220125
+      },
+      "status": "PLATFORM-BOUND"
+    },
+    {
+      "group": "workflow",
+      "metric": "edit_d4.domP50",
+      "classic": {
+        "n": 5,
+        "mean": 2.5399999999906866,
+        "sd": 1.9398453546444723
+      },
+      "sqlite": {
+        "n": 5,
+        "mean": 8.119999999995343,
+        "sd": 0.38987177379713617
+      },
+      "status": "PLATFORM-BOUND"
+    },
+    {
+      "group": "workflow",
+      "metric": "edit_d4.domP95",
+      "classic": {
+        "n": 5,
+        "mean": 8.120000000006986,
+        "sd": 1.669431040823617
+      },
+      "sqlite": {
+        "n": 5,
+        "mean": 18.819999999995343,
+        "sd": 3.9175247286871935
+      },
+      "status": "PLATFORM-BOUND"
+    },
+    {
+      "group": "workflow",
+      "metric": "edit_d10.emitP50",
+      "classic": {
+        "n": 5,
+        "mean": 0.4200000000186265,
+        "sd": 0.04472135953958329
+      },
+      "sqlite": {
+        "n": 5,
+        "mean": 7.940000000002328,
+        "sd": 0.5029910535836749
+      },
+      "status": "FAIL"
+    },
+    {
+      "group": "workflow",
+      "metric": "edit_d10.emitP95",
+      "classic": {
+        "n": 5,
+        "mean": 1.1599999999860302,
+        "sd": 0.4219004621887852
+      },
+      "sqlite": {
+        "n": 5,
+        "mean": 16.080000000016298,
+        "sd": 2.803925819291461
+      },
+      "status": "PLATFORM-BOUND"
+    },
+    {
+      "group": "workflow",
+      "metric": "edit_d10.domP50",
+      "classic": {
+        "n": 5,
+        "mean": 2,
+        "sd": 0.7905694149979183
+      },
+      "sqlite": {
+        "n": 5,
+        "mean": 8.520000000006984,
+        "sd": 0.5630275304312533
+      },
+      "status": "PLATFORM-BOUND"
+    },
+    {
+      "group": "workflow",
+      "metric": "edit_d10.domP95",
+      "classic": {
+        "n": 5,
+        "mean": 7.98000000002794,
+        "sd": 1.2153188882319592
+      },
+      "sqlite": {
+        "n": 5,
+        "mean": 16.819999999995343,
+        "sd": 2.810160137754303
+      },
+      "status": "PLATFORM-BOUND"
+    },
+    {
+      "group": "workflow",
+      "metric": "loadCycle.emitP50",
+      "classic": {
+        "n": 5,
+        "mean": 0.4200000000419095,
+        "sd": 0.1303840481138745
+      },
+      "sqlite": {
+        "n": 5,
+        "mean": 17.25999999999767,
+        "sd": 2.8368997162566343
+      },
+      "status": "FAIL"
+    },
+    {
+      "group": "workflow",
+      "metric": "loadCycle.emitP95",
+      "classic": {
+        "n": 5,
+        "mean": 33.46000000003259,
+        "sd": 0.7436396976959271
+      },
+      "sqlite": {
+        "n": 5,
+        "mean": 58.61999999999534,
+        "sd": 3.7545971821152593
+      },
+      "status": "PLATFORM-BOUND"
+    },
+    {
+      "group": "workflow",
+      "metric": "loadCycle.domP50",
+      "classic": {
+        "n": 5,
+        "mean": 0.7800000000162981,
+        "sd": 0.25884358213158426
+      },
+      "sqlite": {
+        "n": 5,
+        "mean": 17.560000000032595,
+        "sd": 2.986302061061999
+      },
+      "status": "FAIL"
+    },
+    {
+      "group": "workflow",
+      "metric": "loadCycle.domP95",
+      "classic": {
+        "n": 5,
+        "mean": 33.960000000020955,
+        "sd": 0.7602631123440332
+      },
+      "sqlite": {
+        "n": 5,
+        "mean": 59.52000000000699,
+        "sd": 3.1148033646023605
+      },
+      "status": "PLATFORM-BOUND"
+    },
+    {
+      "group": "workflow",
+      "metric": "step.emitP50",
+      "classic": {
+        "n": 5,
+        "mean": 0.30000000004656613,
+        "sd": 0
+      },
+      "sqlite": {
+        "n": 5,
+        "mean": 6.760000000009313,
+        "sd": 0.6693280211983883
+      },
+      "status": "PLATFORM-BOUND"
+    },
+    {
+      "group": "workflow",
+      "metric": "step.emitP95",
+      "classic": {
+        "n": 5,
+        "mean": 0.999999999976717,
+        "sd": 0.21213203434773245
+      },
+      "sqlite": {
+        "n": 5,
+        "mean": 17.44000000000233,
+        "sd": 1.868956928362522
+      },
+      "status": "PLATFORM-BOUND"
+    },
+    {
+      "group": "workflow",
+      "metric": "step.domP50",
+      "classic": {
+        "n": 5,
+        "mean": 2.720000000006985,
+        "sd": 1.9917329138363464
+      },
+      "sqlite": {
+        "n": 5,
+        "mean": 7.280000000004657,
+        "sd": 0.7190271204746826
+      },
+      "status": "PLATFORM-BOUND"
+    },
+    {
+      "group": "workflow",
+      "metric": "step.domP95",
+      "classic": {
+        "n": 5,
+        "mean": 9.199999999988359,
+        "sd": 1.573213272267252
+      },
+      "sqlite": {
+        "n": 5,
+        "mean": 18.099999999953432,
+        "sd": 2.3738154940806027
+      },
+      "status": "PLATFORM-BOUND"
+    },
+    {
+      "group": "workflow",
+      "metric": "reset.emitP50",
+      "classic": {
+        "n": 5,
+        "mean": 0.23999999997904525,
+        "sd": 0.05477225573245034
+      },
+      "sqlite": {
+        "n": 5,
+        "mean": 24.419999999995344,
+        "sd": 2.5897876360798553
+      },
+      "status": "FAIL"
+    },
+    {
+      "group": "workflow",
+      "metric": "reset.emitP95",
+      "classic": {
+        "n": 5,
+        "mean": 0.7800000000162981,
+        "sd": 0.44384682043288526
+      },
+      "sqlite": {
+        "n": 5,
+        "mean": 41.099999999988356,
+        "sd": 6.240192304735281
+      },
+      "status": "FAIL"
+    },
+    {
+      "group": "workflow",
+      "metric": "reset.domP50",
+      "classic": {
+        "n": 5,
+        "mean": 0.29999999997671695,
+        "sd": 0.09999999997671694
+      },
+      "sqlite": {
+        "n": 5,
+        "mean": 24.419999999995344,
+        "sd": 2.5897876360798553
+      },
+      "status": "FAIL"
+    },
+    {
+      "group": "workflow",
+      "metric": "reset.domP95",
+      "classic": {
+        "n": 5,
+        "mean": 2.14000000001397,
+        "sd": 1.137101578575372
+      },
+      "sqlite": {
+        "n": 5,
+        "mean": 41.25999999998603,
+        "sd": 5.963052909374116
+      },
+      "status": "FAIL"
+    },
+    {
+      "group": "workflow",
+      "metric": "append100.emitP50",
+      "classic": {
+        "n": 5,
+        "mean": 0.3800000000046566,
+        "sd": 0.04472135952656767
+      },
+      "sqlite": {
+        "n": 5,
+        "mean": 15.100000000011642,
+        "sd": 3.4907019351407453
+      },
+      "status": "FAIL"
+    },
+    {
+      "group": "workflow",
+      "metric": "append100.emitP95",
+      "classic": {
+        "n": 5,
+        "mean": 1.2399999999790452,
+        "sd": 1.0039920317981623
+      },
+      "sqlite": {
+        "n": 5,
+        "mean": 50.47999999999301,
+        "sd": 16.35839234153943
+      },
+      "status": "FAIL"
+    },
+    {
+      "group": "workflow",
+      "metric": "append100.domP50",
+      "classic": {
+        "n": 5,
+        "mean": 1.0000000000232832,
+        "sd": 0.21213203434773245
+      },
+      "sqlite": {
+        "n": 5,
+        "mean": 15.700000000034924,
+        "sd": 3.7769034935933092
+      },
+      "status": "FAIL"
+    },
+    {
+      "group": "workflow",
+      "metric": "append100.domP95",
+      "classic": {
+        "n": 5,
+        "mean": 4.840000000025611,
+        "sd": 1.3903237032985458
+      },
+      "sqlite": {
+        "n": 5,
+        "mean": 50.76000000000931,
+        "sd": 16.408778138511423
+      },
+      "status": "FAIL"
+    },
+    {
+      "group": "workflow",
+      "metric": "heapMb",
+      "classic": {
+        "n": 5,
+        "mean": 3.8720550537109375,
+        "sd": 0.08653205190505343
+      },
+      "sqlite": {
+        "n": 5,
+        "mean": 5.514577484130859,
+        "sd": 0.008918385950510642
+      },
+      "status": "FAIL"
+    },
+    {
+      "group": "workflow",
+      "metric": "pssTotalMb",
+      "classic": {
+        "n": 5,
+        "mean": 224.063671875,
+        "sd": 2.2162428539180277
+      },
+      "sqlite": {
+        "n": 5,
+        "mean": 237.1015625,
+        "sd": 1.2387730918294808
+      },
+      "status": "FAIL"
+    },
+    {
+      "group": "workflow",
+      "metric": "relaunchReadyMs",
+      "classic": {
+        "n": 5,
+        "mean": 1148.8199999999838,
+        "sd": 305.5944812983164
+      },
+      "sqlite": {
+        "n": 5,
+        "mean": 772.9599999999976,
+        "sd": 274.27526866272643
+      },
+      "status": "PASS"
+    },
+    {
+      "group": "workflow",
+      "metric": "relaunchHeapMb",
+      "classic": {
+        "n": 5,
+        "mean": 3.3829994201660156,
+        "sd": 0.07028018126703718
+      },
+      "sqlite": {
+        "n": 5,
+        "mean": 4.372822570800781,
+        "sd": 0.0945411311285845
+      },
+      "status": "FAIL"
+    }
+  ],
+  "limitations": [
+    "Per-action timing arrays are not retained by shapes hook summaries.",
+    "Device/SDK/WebView are recorded in the paired control; shapes manifest verifies session/APK/control file and runner lineage, not a second device-metadata capture.",
+    "Compare with corrected16j3; historical pre-normalization shapes reports have setup confounds."
+  ]
+}

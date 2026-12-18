@@ -1,0 +1,35 @@
+> Building...
+√ Building...
+Initial chunk files | Names               |  Raw size
+chunk-G5H3RKSN.js   | -                   | 991.92 kB | 
+chunk-ZLGD7YYH.js   | -                   | 457.76 kB | 
+chunk-7DJCIE3I.js   | -                   |  18.08 kB | 
+chunk-IX27MML2.js   | -                   |  14.00 kB | 
+main.js             | main                |   6.26 kB | 
+styles.css          | styles              |   4.17 kB | 
+chunk-GOMI4DH3.js   | -                   |   1.42 kB | 
+
+                    | Initial total       |   1.49 MB
+
+Lazy chunk files    | Names               |  Raw size
+chunk-C5LLGEFT.js   | -                   | 164.92 kB | 
+chunk-VNHM72EM.js   | ngrx-store-devtools |  34.57 kB | 
+chunk-GGYPGPWB.js   | todos-page          |  25.20 kB | 
+chunk-2ZEHXQWV.js   | index               |  23.18 kB | 
+chunk-BIX5EZXB.js   | notes-page          |  20.07 kB | 
+chunk-XERLQDFZ.js   | -                   |  17.71 kB | 
+chunk-E7L4LJE3.js   | diagnostics-page    |  16.60 kB | 
+chunk-IDJRL3TA.js   | web                 |  14.40 kB | 
+chunk-7A4WELEZ.js   | app-config          |  11.26 kB | 
+chunk-S6PYQB4K.js   | todo-detail-page    |  11.26 kB | 
+chunk-37524Q52.js   | workflow-page       |  10.67 kB | 
+chunk-QNMSWFQ3.js   | app                 |   9.13 kB | 
+chunk-UPCK56JO.js   | shapes-routes       |   8.68 kB | 
+chunk-IS2XY5HJ.js   | users-page          |   7.99 kB | 
+chunk-UINHMQHA.js   | benchmark-floors    |   7.89 kB | 
+...and 3 more lazy chunks files. Use "--verbose" to show all the files.
+
+Application bundle generation complete. [3.852 seconds] - 2026-12-18T14:30:06.590Z
+
+Output location: C:\Development\ngrx-sqlite-store\.tmp\phase19v2\e2e-dist-classic
+

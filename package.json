@@ -8,6 +8,7 @@
     "watch": "ng build --watch --configuration development",
     "test": "ng test",
     "test:lib": "ng test ngrx-sqlite-store --watch=false",
+    "verify:formal": "node formal/check.mjs && lean -DwarningAsError=true formal/Contracts.lean",
     "spikes": "node projects/ngrx-sqlite-store/spikes/run.mjs",
     "test:harness": "ng test harness --watch=false",
     "build:lib": "ng build ngrx-sqlite-store",

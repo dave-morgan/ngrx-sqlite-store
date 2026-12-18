@@ -1,0 +1,4 @@
+# These original bytes are linked by SHA-256 across the session records.
+*.json -text
+*.jsonl -text
+*.log -text

@@ -1,0 +1,24 @@
+{
+  "root": {
+    "pid": 31604,
+    "code": 0,
+    "start": 1797504863.5194986,
+    "end": 1797505989.1421032,
+    "log": "85099acd90c4f01d4a0f76339fc1099dc86c51f4f9dddd37ab4d8b4d67efa8f8"
+  },
+  "inputs": 664,
+  "samples": 14040,
+  "nodePid": 18244,
+  "excludedDirtyActions": 360,
+  "reported": 13680,
+  "rows": 108,
+  "warnings": 108,
+  "reportSha256": "9a4690614e0cbce82045a112d715bb175bb2d6bea6a319acdf00d61bdb69c4f0",
+  "smoke": {
+    "pid": 10176,
+    "code": 0,
+    "start": 1797504649.6566298,
+    "end": 1797504797.9435217,
+    "log": "530dfc3107230d00d7110d5fe153d8965b8d9006df5aa5db96d3dc60da4c49b2"
+  }
+}

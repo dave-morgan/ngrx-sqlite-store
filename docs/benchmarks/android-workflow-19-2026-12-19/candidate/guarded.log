@@ -1,0 +1,140 @@
+19_STAGE=LIST_GUARD
+19_GUARD=A1
+ready { total: 50000, ms: 1178.0999999999767 } calls 68 -> .tmp/phase19v2/guard-A-1.json
+READY 1178.0999999999767
+19_GUARD=B1
+ready { total: 50000, ms: 1404.5 } calls 73 -> .tmp/phase19v2/guard-B-1.json
+READY 1404.5
+19_GUARD=A2
+ready { total: 50000, ms: 1210.8999999999069 } calls 68 -> .tmp/phase19v2/guard-A-2.json
+READY 1210.8999999999069
+19_GUARD=B2
+ready { total: 50000, ms: 1334.1000000000931 } calls 67 -> .tmp/phase19v2/guard-B-2.json
+READY 1334.1000000000931
+19_GUARD=A3
+ready { total: 50000, ms: 1220.1999999999534 } calls 68 -> .tmp/phase19v2/guard-A-3.json
+READY 1220.1999999999534
+19_GUARD=B3
+ready { total: 50000, ms: 1309.6999999999534 } calls 67 -> .tmp/phase19v2/guard-B-3.json
+READY 1309.6999999999534
+19_STAGE=REVERSED_50K LEG=A1 BOOT=84fee48c-0a4e-489a-9756-9802e371fdd0
+15:14:31 device sdk_gphone64_x86_64 (API 35), WebView com.google.android.webview, 154.0.8037.106
+15:14:31 sqlite · 50000: fresh install state
+15:14:35   wait default seed
+15:14:38   reset
+15:14:38   reboot with seed 50000
+15:14:39   ready 1435 ms
+15:14:45 sqlite · 50000: relaunch
+15:14:53 {"impl":"sqlite","size":50000,"trial":1,"firstReadyMs":1435.1000000000058,"relaunchReadyMs":1513.2999999999884,"heapTodosMb":5.562999725341797,"heapNotesMb":6.280635833740234,"heapRelaunchMb":4.984870910644531,"pssAppMb":135.4775390625,"pssRendererMb":102.748046875,"pssTotalMb":238.2255859375,"pssRelaunchTotalMb":221.2568359375,"toggleP50":13.89999999999418,"toggleP95":51.39999999999418,"emitP50":3.1999999999970896,"emitP95":5.399999999994179,"emission":{"runs":200,"p50":3.1999999999970896,"p95":5.399999999994179,"max":14},"memoryAfterSeed":{"timestamp":1797606880998,"javaHeapMb":11.03515625,"nativeHeapMb":29.05078125,"codeMb":26.44921875,"stackMb":1.6484375,"graphicsMb":0,"privateOtherMb":24.71484375,"systemMb":41.04296875,"totalPssMb":133.94140625,"raw":"Applications Memory Usage (in Kilobytes):\r\nUptime: 99684 Realtime: 99684\r\n\r\n** MEMINFO in pid 3202 [dev.ngrxsqlite.harness.sqlite] **\r\n                   Pss  Private  Private  SwapPss      Rss     Heap     Heap     Heap\r\n                 Total    Dirty    Clean    Dirty    Total     Size    Alloc     Free\r\n                ------   ------   ------   ------   ------   ------   ------   ------\r\n  Native Heap    29756    29748        0       41    30776    39064    28264     6569\r\n  Dalvik Heap     5281     3176        0       20     9220     9051     4526     4525\r\n Dalvik Other     8501     2884        4        0    14492                           \r\n        Stack     1688     1688        0        0     1696                           \r\n       Ashmem      323       40        0        0     1184                           \r\n    Other dev        9        4        4        0      324                           \r\n     .so mmap     6124      252     2868        4    42316                           \r\n    .jar mmap     3987        0     1732        0    45096                           \r\n    .apk mmap    45273     2232    19952        0    72864                           \r\n    .ttf mmap      203        0       28        0      684                           \r\n    .dex mmap       74        4        0        0     1004                           \r\n    .oat mmap       26        0        0        0     1780                           \r\n    .art mmap     9108     8108       16       45    26572                           \r\n   Other mmap     5209      416      492        0    10580                           \r\n      Unknown    21484    21480        0        0    21888                           \r\n        TOTAL   137156    70032    25096      110   280476    48115    32790    11094\r\n \r\n App Summary\r\n                       Pss(KB)                        Rss(KB)\r\n                        ------                         ------\r\n           Java Heap:    11300                          35792\r\n         Native Heap:    29748                          30776\r\n                Code:    27084                         174956\r\n               Stack:     1688                           1696\r\n            Graphics:        0                              0\r\n       Private Other:    25308\r\n              System:    42028\r\n             Unknown:                                   37256\r\n \r\n           TOTAL PSS:   137156            TOTAL RSS:   280476       TOTAL SWAP PSS:      110\r\n \r\n Objects\r\n               Views:        9         ViewRootImpl:        1\r\n         AppContexts:        6           Activities:        1\r\n              Assets:       21        AssetManagers:        0\r\n       Local Binders:       50        Proxy Binders:       70\r\n       Parcel memory:       14         Parcel count:       56\r\n    Death Recipients:        6             WebViews:        1\r\n \r\n SQL\r\n         MEMORY_USED:        0\r\n  PAGECACHE_OVERFLOW:        0          MALLOC_SIZE:        0\r\n \r\n"}}
+15:14:53 wrote C:\Development\ngrx-sqlite-store\.tmp\phase19v2\fresh-A1.md
+| Size | Metric | Classic mean ± SD | SQLite mean ± SD | Verdict | Evidence / arithmetic |
+| --- | --- | --- | --- | --- | --- |
+| 50000 | firstReadyMs | ? | ? | FAIL | Insufficient independent trials or failed measurement |
+| 50000 | relaunchReadyMs | ? | ? | FAIL | Insufficient independent trials or failed measurement |
+| 50000 | heapTodosMb | ? | ? | FAIL | Insufficient independent trials or failed measurement |
+| 50000 | heapNotesMb | ? | ? | FAIL | Insufficient independent trials or failed measurement |
+| 50000 | heapRelaunchMb | ? | ? | FAIL | Insufficient independent trials or failed measurement |
+| 50000 | pssTotalMb | ? | ? | FAIL | Insufficient independent trials or failed measurement |
+| 50000 | pssRelaunchTotalMb | ? | ? | FAIL | Insufficient independent trials or failed measurement |
+| 50000 | toggleP50 | ? | ? | FAIL | Insufficient independent trials or failed measurement |
+| 50000 | toggleP95 | ? | ? | FAIL | Insufficient independent trials or failed measurement |
+| 50000 | emitP50 | ? | ? | FAIL | Insufficient independent trials or failed measurement |
+| 50000 | emitP95 | ? | ? | FAIL | Insufficient independent trials or failed measurement |
+{
+  PASS: 0,
+  'BRIDGE-BOUND': 0,
+  'PLATFORM-BOUND': 0,
+  'CODE-BOUND': 0,
+  FAIL: 11
+}
+19_STAGE=REVERSED_50K LEG=B1 BOOT=cc345503-f0b1-4a84-92af-2cd258483970
+15:16:28 device sdk_gphone64_x86_64 (API 35), WebView com.google.android.webview, 154.0.8037.106
+15:16:29 sqlite · 50000: fresh install state
+15:16:33   wait default seed
+15:16:35   reset
+15:16:35   reboot with seed 50000
+15:16:37   ready 1290 ms
+15:16:43 sqlite · 50000: relaunch
+15:16:51 {"impl":"sqlite","size":50000,"trial":1,"firstReadyMs":1289.7000000000116,"relaunchReadyMs":1841.3999999999942,"heapTodosMb":5.589412689208984,"heapNotesMb":6.2894439697265625,"heapRelaunchMb":4.988735198974609,"pssAppMb":135.95703125,"pssRendererMb":102.896484375,"pssTotalMb":238.853515625,"pssRelaunchTotalMb":223.6357421875,"toggleP50":12.69999999999709,"toggleP95":55,"emitP50":3.2999999999883585,"emitP95":4.600000000005821,"emission":{"runs":200,"p50":3.2999999999883585,"p95":4.600000000005821,"max":23.90000000000873},"memoryAfterSeed":{"timestamp":1797606998230,"javaHeapMb":12.1484375,"nativeHeapMb":27.484375,"codeMb":27.16015625,"stackMb":1.59375,"graphicsMb":0,"privateOtherMb":24.3203125,"systemMb":41.2216796875,"totalPssMb":133.9287109375,"raw":"Applications Memory Usage (in Kilobytes):\r\nUptime: 99523 Realtime: 99523\r\n\r\n** MEMINFO in pid 3206 [dev.ngrxsqlite.harness.sqlite] **\r\n                   Pss  Private  Private  SwapPss      Rss     Heap     Heap     Heap\r\n                 Total    Dirty    Clean    Dirty    Total     Size    Alloc     Free\r\n                ------   ------   ------   ------   ------   ------   ------   ------\r\n  Native Heap    28186    28144       32       42    29144    39064    28242     6486\r\n  Dalvik Heap     5274     3168        0       16     9228     9051     4526     4525\r\n Dalvik Other     8331     2708        4        0    14324                           \r\n        Stack     1632     1632        0        0     1636                           \r\n       Ashmem      331       60        0        0     1180                           \r\n    Other dev       15        4        4        0      324                           \r\n     .so mmap     6435      252     3080        4    42532                           \r\n    .jar mmap     4008        0     1716        0    45148                           \r\n    .apk mmap    45408     2296    20448        0    72816                           \r\n    .ttf mmap      189        0        0        0      684                           \r\n    .dex mmap       47        4        0        0     1000                           \r\n    .oat mmap       26        0        0        0     1780                           \r\n    .art mmap    10674     8108     1164       52    26164                           \r\n   Other mmap     5397      420      616        0    10832                           \r\n      Unknown    21076    21064        8        0    21472                           \r\n        TOTAL   137143    67860    27072      114   278264    48115    32768    11011\r\n \r\n App Summary\r\n                       Pss(KB)                        Rss(KB)\r\n                        ------                         ------\r\n           Java Heap:    12440                          35392\r\n         Native Heap:    28144                          29144\r\n                Code:    27812                         175180\r\n               Stack:     1632                           1636\r\n            Graphics:        0                              0\r\n       Private Other:    24904\r\n              System:    42211\r\n             Unknown:                                   36912\r\n \r\n           TOTAL PSS:   137143            TOTAL RSS:   278264       TOTAL SWAP PSS:      114\r\n \r\n Objects\r\n               Views:        9         ViewRootImpl:        1\r\n         AppContexts:        6           Activities:        1\r\n              Assets:       21        AssetManagers:        0\r\n       Local Binders:       68        Proxy Binders:       70\r\n       Parcel memory:       13         Parcel count:       52\r\n    Death Recipients:        6             WebViews:        1\r\n \r\n SQL\r\n         MEMORY_USED:        0\r\n  PAGECACHE_OVERFLOW:        0          MALLOC_SIZE:        0\r\n \r\n"}}
+15:16:51 wrote C:\Development\ngrx-sqlite-store\.tmp\phase19v2\fresh-B1.md
+| Size | Metric | Classic mean ± SD | SQLite mean ± SD | Verdict | Evidence / arithmetic |
+| --- | --- | --- | --- | --- | --- |
+| 50000 | firstReadyMs | ? | ? | FAIL | Insufficient independent trials or failed measurement |
+| 50000 | relaunchReadyMs | ? | ? | FAIL | Insufficient independent trials or failed measurement |
+| 50000 | heapTodosMb | ? | ? | FAIL | Insufficient independent trials or failed measurement |
+| 50000 | heapNotesMb | ? | ? | FAIL | Insufficient independent trials or failed measurement |
+| 50000 | heapRelaunchMb | ? | ? | FAIL | Insufficient independent trials or failed measurement |
+| 50000 | pssTotalMb | ? | ? | FAIL | Insufficient independent trials or failed measurement |
+| 50000 | pssRelaunchTotalMb | ? | ? | FAIL | Insufficient independent trials or failed measurement |
+| 50000 | toggleP50 | ? | ? | FAIL | Insufficient independent trials or failed measurement |
+| 50000 | toggleP95 | ? | ? | FAIL | Insufficient independent trials or failed measurement |
+| 50000 | emitP50 | ? | ? | FAIL | Insufficient independent trials or failed measurement |
+| 50000 | emitP95 | ? | ? | FAIL | Insufficient independent trials or failed measurement |
+{
+  PASS: 0,
+  'BRIDGE-BOUND': 0,
+  'PLATFORM-BOUND': 0,
+  'CODE-BOUND': 0,
+  FAIL: 11
+}
+19_STAGE=REVERSED_50K LEG=B2 BOOT=40e4b648-ca1e-4a45-b0fa-5f45d9aca011
+15:18:26 device sdk_gphone64_x86_64 (API 35), WebView com.google.android.webview, 154.0.8037.106
+15:18:26 sqlite · 50000: fresh install state
+15:18:31   wait default seed
+15:18:33   reset
+15:18:33   reboot with seed 50000
+15:18:34   ready 1313 ms
+15:18:40 sqlite · 50000: relaunch
+15:18:48 {"impl":"sqlite","size":50000,"trial":1,"firstReadyMs":1313.4000000000087,"relaunchReadyMs":1420.6000000000058,"heapTodosMb":5.588024139404297,"heapNotesMb":6.274070739746094,"heapRelaunchMb":5.04913330078125,"pssAppMb":135.6962890625,"pssRendererMb":102.8623046875,"pssTotalMb":238.55859375,"pssRelaunchTotalMb":223.265625,"toggleP50":12.30000000000291,"toggleP95":47.09999999999127,"emitP50":3.3999999999941792,"emitP95":4.600000000005821,"emission":{"runs":200,"p50":3.3999999999941792,"p95":4.600000000005821,"max":13.5},"memoryAfterSeed":{"timestamp":1797607115738,"javaHeapMb":11.21875,"nativeHeapMb":27.51171875,"codeMb":27.91015625,"stackMb":1.6640625,"graphicsMb":0,"privateOtherMb":24.64453125,"systemMb":40.38671875,"totalPssMb":133.3359375,"raw":"Applications Memory Usage (in Kilobytes):\r\nUptime: 99188 Realtime: 99188\r\n\r\n** MEMINFO in pid 3246 [dev.ngrxsqlite.harness.sqlite] **\r\n                   Pss  Private  Private  SwapPss      Rss     Heap     Heap     Heap\r\n                 Total    Dirty    Clean    Dirty    Total     Size    Alloc     Free\r\n                ------   ------   ------   ------   ------   ------   ------   ------\r\n  Native Heap    28214    28172       32       42    29240    39064    28258     6567\r\n  Dalvik Heap     4672     3176        0       18     9304     9059     4530     4529\r\n Dalvik Other     8499     2868        4        0    14500                           \r\n        Stack     1704     1704        0        0     1708                           \r\n       Ashmem      329       48        0        0     1188                           \r\n    Other dev       23        4       12        0      332                           \r\n     .so mmap     6404      368     2976        5    42552                           \r\n    .jar mmap     4041        0     1812        0    44968                           \r\n    .apk mmap    45864     2308    21104        0    73116                           \r\n    .ttf mmap      189        0        0        0      684                           \r\n    .dex mmap       48        4        0        0     1044                           \r\n    .oat mmap       27        0        0        0     1728                           \r\n    .art mmap     9719     8108      204       53    26228                           \r\n   Other mmap     5313      416      492        0    10748                           \r\n      Unknown    21372    21364        4        0    21776                           \r\n        TOTAL   136536    68540    26640      118   279116    48123    32788    11096\r\n \r\n App Summary\r\n                       Pss(KB)                        Rss(KB)\r\n                        ------                         ------\r\n           Java Heap:    11488                          35532\r\n         Native Heap:    28172                          29240\r\n                Code:    28580                         175320\r\n               Stack:     1704                           1708\r\n            Graphics:        0                              0\r\n       Private Other:    25236\r\n              System:    41356\r\n             Unknown:                                   37316\r\n \r\n           TOTAL PSS:   136536            TOTAL RSS:   279116       TOTAL SWAP PSS:      118\r\n \r\n Objects\r\n               Views:        9         ViewRootImpl:        1\r\n         AppContexts:        6           Activities:        1\r\n              Assets:       24        AssetManagers:        0\r\n       Local Binders:       68        Proxy Binders:       70\r\n       Parcel memory:       13         Parcel count:       54\r\n    Death Recipients:        6             WebViews:        1\r\n \r\n SQL\r\n         MEMORY_USED:        0\r\n  PAGECACHE_OVERFLOW:        0          MALLOC_SIZE:        0\r\n \r\n"}}
+15:18:48 wrote C:\Development\ngrx-sqlite-store\.tmp\phase19v2\fresh-B2.md
+| Size | Metric | Classic mean ± SD | SQLite mean ± SD | Verdict | Evidence / arithmetic |
+| --- | --- | --- | --- | --- | --- |
+| 50000 | firstReadyMs | ? | ? | FAIL | Insufficient independent trials or failed measurement |
+| 50000 | relaunchReadyMs | ? | ? | FAIL | Insufficient independent trials or failed measurement |
+| 50000 | heapTodosMb | ? | ? | FAIL | Insufficient independent trials or failed measurement |
+| 50000 | heapNotesMb | ? | ? | FAIL | Insufficient independent trials or failed measurement |
+| 50000 | heapRelaunchMb | ? | ? | FAIL | Insufficient independent trials or failed measurement |
+| 50000 | pssTotalMb | ? | ? | FAIL | Insufficient independent trials or failed measurement |
+| 50000 | pssRelaunchTotalMb | ? | ? | FAIL | Insufficient independent trials or failed measurement |
+| 50000 | toggleP50 | ? | ? | FAIL | Insufficient independent trials or failed measurement |
+| 50000 | toggleP95 | ? | ? | FAIL | Insufficient independent trials or failed measurement |
+| 50000 | emitP50 | ? | ? | FAIL | Insufficient independent trials or failed measurement |
+| 50000 | emitP95 | ? | ? | FAIL | Insufficient independent trials or failed measurement |
+{
+  PASS: 0,
+  'BRIDGE-BOUND': 0,
+  'PLATFORM-BOUND': 0,
+  'CODE-BOUND': 0,
+  FAIL: 11
+}
+19_STAGE=REVERSED_50K LEG=A2 BOOT=e38623dd-02d0-43d5-b9e0-28993213ce7e
+15:20:17 device sdk_gphone64_x86_64 (API 35), WebView com.google.android.webview, 154.0.8037.106
+15:20:18 sqlite · 50000: fresh install state
+15:20:22   wait default seed
+15:20:24   reset
+15:20:24   reboot with seed 50000
+15:20:25   ready 1280 ms
+15:20:31 sqlite · 50000: relaunch
+15:20:39 {"impl":"sqlite","size":50000,"trial":1,"firstReadyMs":1280.199999999997,"relaunchReadyMs":1473.2999999999884,"heapTodosMb":5.548740386962891,"heapNotesMb":6.280529022216797,"heapRelaunchMb":5.045284271240234,"pssAppMb":139.3505859375,"pssRendererMb":103.515625,"pssTotalMb":242.8662109375,"pssRelaunchTotalMb":224.2724609375,"toggleP50":10.80000000000291,"toggleP95":48.10000000000582,"emitP50":3.1999999999970896,"emitP95":4.80000000000291,"emission":{"runs":200,"p50":3.1999999999970896,"p95":4.80000000000291,"max":9.69999999999709},"memoryAfterSeed":{"timestamp":1797607226896,"javaHeapMb":12.1640625,"nativeHeapMb":30.3046875,"codeMb":27.48046875,"stackMb":1.62109375,"graphicsMb":0,"privateOtherMb":24.453125,"systemMb":41.4755859375,"totalPssMb":137.4990234375,"raw":"Applications Memory Usage (in Kilobytes):\r\nUptime: 93886 Realtime: 93886\r\n\r\n** MEMINFO in pid 3275 [dev.ngrxsqlite.harness.sqlite] **\r\n                   Pss  Private  Private  SwapPss      Rss     Heap     Heap     Heap\r\n                 Total    Dirty    Clean    Dirty    Total     Size    Alloc     Free\r\n                ------   ------   ------   ------   ------   ------   ------   ------\r\n  Native Heap    31072    31032       32       42    32028    39064    28247     6540\r\n  Dalvik Heap     5323     3196        0       18     9240     9051     4526     4525\r\n Dalvik Other     8344     2724        4        0    14328                           \r\n        Stack     1660     1660        0        0     1668                           \r\n       Ashmem      325       44        0        0     1184                           \r\n    Other dev       11        4        4        0      324                           \r\n     .so mmap     6908      252     3432        4    42860                           \r\n    .jar mmap     3994        0     1572        0    45064                           \r\n    .apk mmap    45603     2296    20552        0    73016                           \r\n    .ttf mmap      189        0        0        0      684                           \r\n    .dex mmap       72        4        0        0     1048                           \r\n    .oat mmap       27        0        0        0     1728                           \r\n    .art mmap    10590     8108     1152       47    26576                           \r\n   Other mmap     5078      416      356        0    10444                           \r\n      Unknown    21492    21476       12        0    21876                           \r\n        TOTAL   140799    71212    27116      111   282068    48115    32773    11065\r\n \r\n App Summary\r\n                       Pss(KB)                        Rss(KB)\r\n                        ------                         ------\r\n           Java Heap:    12456                          35816\r\n         Native Heap:    31032                          32028\r\n                Code:    28140                         175628\r\n               Stack:     1660                           1668\r\n            Graphics:        0                              0\r\n       Private Other:    25040\r\n              System:    42471\r\n             Unknown:                                   36928\r\n \r\n           TOTAL PSS:   140799            TOTAL RSS:   282068       TOTAL SWAP PSS:      111\r\n \r\n Objects\r\n               Views:        9         ViewRootImpl:        1\r\n         AppContexts:        6           Activities:        1\r\n              Assets:       21        AssetManagers:        0\r\n       Local Binders:       68        Proxy Binders:       71\r\n       Parcel memory:       13         Parcel count:       52\r\n    Death Recipients:        6             WebViews:        1\r\n \r\n SQL\r\n         MEMORY_USED:        0\r\n  PAGECACHE_OVERFLOW:        0          MALLOC_SIZE:        0\r\n \r\n"}}
+15:20:39 wrote C:\Development\ngrx-sqlite-store\.tmp\phase19v2\fresh-A2.md
+| Size | Metric | Classic mean ± SD | SQLite mean ± SD | Verdict | Evidence / arithmetic |
+| --- | --- | --- | --- | --- | --- |
+| 50000 | firstReadyMs | ? | ? | FAIL | Insufficient independent trials or failed measurement |
+| 50000 | relaunchReadyMs | ? | ? | FAIL | Insufficient independent trials or failed measurement |
+| 50000 | heapTodosMb | ? | ? | FAIL | Insufficient independent trials or failed measurement |
+| 50000 | heapNotesMb | ? | ? | FAIL | Insufficient independent trials or failed measurement |
+| 50000 | heapRelaunchMb | ? | ? | FAIL | Insufficient independent trials or failed measurement |
+| 50000 | pssTotalMb | ? | ? | FAIL | Insufficient independent trials or failed measurement |
+| 50000 | pssRelaunchTotalMb | ? | ? | FAIL | Insufficient independent trials or failed measurement |
+| 50000 | toggleP50 | ? | ? | FAIL | Insufficient independent trials or failed measurement |
+| 50000 | toggleP95 | ? | ? | FAIL | Insufficient independent trials or failed measurement |
+| 50000 | emitP50 | ? | ? | FAIL | Insufficient independent trials or failed measurement |
+| 50000 | emitP95 | ? | ? | FAIL | Insufficient independent trials or failed measurement |
+{
+  PASS: 0,
+  'BRIDGE-BOUND': 0,
+  'PLATFORM-BOUND': 0,
+  'CODE-BOUND': 0,
+  FAIL: 11
+}
+19_DONE

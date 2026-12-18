@@ -1,0 +1,34 @@
+formal PASS
+library PASS
+tools PASS
+harness PASS
+e2e-app-classic PASS
+e2e-app-sqlite PASS
+e2e PASS
+node:internal/assert/utils:146
+  throw error;
+  ^
+
+AssertionError [ERR_ASSERTION]: ngrx-sqlite-store.d.ts
++ actual - expected
+
++ '783db8c87c39b3855dea3659f7b445a35519ba4e8ef882de7453008db67e67af'
+- '0cde76f6d4ceef1392f63619764bbc8e47656189e7a154d2a048ea86c84b722c'
+
+    at Object.<anonymous> (C:\Development\ngrx-sqlite-store\.tmp\phase19v2\validate.cjs:26:146)
+    at Module._compile (node:internal/modules/cjs/loader:1934:14)
+    at Object..js (node:internal/modules/cjs/loader:2074:10)
+    at Module.load (node:internal/modules/cjs/loader:1656:32)
+    at Module._load (node:internal/modules/cjs/loader:1448:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:261:19)
+    at Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:154:5)
+    at node:internal/main/run_main_module:33:47 {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: '783db8c87c39b3855dea3659f7b445a35519ba4e8ef882de7453008db67e67af',
+  expected: '0cde76f6d4ceef1392f63619764bbc8e47656189e7a154d2a048ea86c84b722c',
+  operator: 'strictEqual',
+  diff: 'simple'
+}
+
+Node.js v26.5.1

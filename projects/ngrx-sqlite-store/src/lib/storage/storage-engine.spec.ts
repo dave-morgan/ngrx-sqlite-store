@@ -114,6 +114,36 @@ describe('StorageEngine', () => {
     },
   );
 
+  it.each(['batch', 'explicit'])('keeps the constraint error after auto-rollback (%s)', async (mode) => {
+    await engine.open();
+    const notify = vi.fn();
+    const callback = vi.fn();
+    const subscription = engine.changes$.subscribe(notify);
+    try {
+      await expect(
+        engine.transaction(async (tx) => {
+          tx.changes.add('test');
+          tx.afterCommit(callback);
+          const insert = mode === 'batch' ? tx.write! : tx.run;
+          await insert('INSERT INTO test(id) VALUES (?)', [1]);
+          await insert('INSERT OR ROLLBACK INTO test(id) VALUES (?)', [1]);
+        }),
+      ).rejects.toThrow('UNIQUE constraint failed: test.id');
+      expect(notify).not.toHaveBeenCalled();
+      expect(callback).not.toHaveBeenCalled();
+      expect(await engine.read((sql) => sql.query('SELECT id FROM test'))).toEqual([]);
+      await engine.transaction(async (tx) => {
+        await tx.write!('INSERT INTO test(id) VALUES (?)', [1]);
+        tx.changes.add('test');
+        tx.afterCommit(callback);
+      });
+      expect(notify).toHaveBeenCalledOnce();
+      expect(callback).toHaveBeenCalledOnce();
+    } finally {
+      subscription.unsubscribe();
+    }
+  });
+
   it('discards unflushed writes on handler failure and rolls back an atomic batch failure', async () => {
     await engine.open();
     const batch = vi.spyOn(driver, 'batch');

@@ -217,3 +217,4 @@ Rule for every decision: add an ADR (context, decision, consequences) and a row 
 | [0158](0158-workflow-read-and-append.md) | Reduce transaction root transport and immutable array append work | Agent | 2026-12-19 | Both candidates rejected, behavior tests and TLC isolation retained |
 | [0159](0159-setup-command.md) | Setup command that installs the packed store and edits imports; classic handlers keep working through `onState as on`; resolves Q15 | Agent | 2026-12-20 | Accepted |
 | [0160](0160-phone-baseline.md) | Physical-phone baseline: one unattended script, cool-downs instead of reboots, only the app's own renderer counted as memory | Agent | 2026-12-20 | Accepted |
+| [0161](0161-sql-relative-limits.md) | Judge saved changes at 1.25× hand-written SQL and 16 ms, and memory at classic + 5%, instead of one standard deviation from classic | User | 2026-12-20 | Accepted |

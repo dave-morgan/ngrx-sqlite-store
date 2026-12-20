@@ -774,3 +774,5 @@ Finalcandidate16an2 supersedesUNMEASUREDfirst16anAPK/source. ProxyownKeysorderre
 - 16bx NOT STARTED: the bounded size estimator is unsafe. serializedSize also validates non-serializable state (functions, Dates, cycles), so an early exit skips validation of new elements. The real append cost is the size memo (SIZE_CACHE_LIMIT 1024, cleared when full): with more than 1024 events every append re-measures all of them. Raising the limit trades JS heap (the ADR-0150 gate). No change made. Both goals met; no further safe measurable candidate identified this round.
 
 - 2026-11-05: Phase16 committed/pushed (phase16-wip 6b88d43, main merge 2986aef, repo private). Loop task phase16-until-parity-20261026 DELETED per user.
+
+- 2026-12-21 USER: saving is judged against hand-written SQL, not classic (ADR-0161). Seven-variant comparison on Pixel 6 + emulator DONE, 1,120/1,120 cases: 24/37 phone, 28/37 emulator; docs/benchmarks/variants-2026-12-20/. Rerun in one command: `node benchmarks/variants/run.mjs --phone S --emulator` (benchmarks/variants/README.md). Next targets: form reset, counter on the phone, multi-key changes.

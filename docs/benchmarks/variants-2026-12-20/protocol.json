@@ -1,0 +1,76 @@
+{
+  "build": {
+    "commit": "9373f92210c0f2a135c91c447d2cafb4d3240367",
+    "built": "2026-12-20T08:54:25.427Z",
+    "apkHashes": {
+      "classic": "ec252a948de6b55a171b6bd45814f5728bbfc391f54739a86405c03bb8f0bdd3",
+      "sqlite": "52c5807c319464a82d38e2708d67aba40ff09ba7bfc8c6190dc3b8205744ecc0"
+    }
+  },
+  "trials": 10,
+  "smoke": false,
+  "inputs": {
+    "projects/ngrx-sqlite-store/src/lib/storage/path.ts": "ee9c3010b5ba2339c6d171fdf61cf2a952a8dbc3a042c734a40dc372d523ea59",
+    "projects/ngrx-sqlite-store/src/lib/schema/entity-brand.ts": "f44923ac9d5d9c5027024c86a76e021312d9cc5d5cdb5104f15803cc4eb5927d",
+    "projects/ngrx-sqlite-store/src/lib/schema/entity-order.ts": "c3e4d4acbdfec7c3dbb462fcaf8582fca0177e933aa3b418ae07eab75a78269b",
+    "projects/ngrx-sqlite-store/src/lib/schema/entity-positions.ts": "2215b15ca3f41ebb99b70e125bed40cde84791350c911b330baae31122db786b",
+    "projects/ngrx-sqlite-store/src/lib/schema/ids.ts": "937f3ad4f977566557fff543d963708d4096d6af1983b9e3feed67f54653c8e1",
+    "projects/ngrx-sqlite-store/src/lib/schema/kinds.ts": "2d79942040cb2d7749b528cf4d31d3ad4594e0bfe5c1a888775ee37ad682e9d9",
+    "projects/ngrx-sqlite-store/src/lib/schema/meta.ts": "b10a9ab3443669758edcd733327760eae2522e1c0e1ee75537237c1c9584d075",
+    "projects/ngrx-sqlite-store/src/lib/schema/node-reader.ts": "ba24dd4a3e4aab391d436723fd6ef8481cc984ff77e50f42db5d467c5a5ad40a",
+    "projects/harness/src/app/state/shapes.ts": "ed21e17eb84693271500695414c6e673409a2d0823e06e5fa14ae154f0ccdabc",
+    "benchmarks/variants/adapters/none.mjs": "e141c96ad0a758f634968fa29bb8d6638b45962c526858d37cafb342498e6bc8",
+    "benchmarks/variants/adapters/common.mjs": "c19df7876ce1e59732bc67c1c44902c40ac7d9a9cd56ea6695802813512cee40",
+    "benchmarks/variants/native.mjs": "2c0ff713894e6c8ef53479c5a0fb24a708f55e0f3dec8a5b84ed84b58be37bf5",
+    "benchmarks/variants/changes.mjs": "5cf9427b0cc216b28ff09d59cd3c89d19f348efe067c14f0e29eba1ca5c3485b",
+    "projects/harness/src/app/state/seed.ts": "a47ad38907bc65dc7eb4cbf06451c09f819d27924c4f948c9f4e40e863e4b7d6",
+    "benchmarks/variants/list.mjs": "570f76ed9565ff4b0e9dfe6a452eba1817f7e66bd55898e9b6b0231546c57145",
+    "benchmarks/variants/adapters/direct.mjs": "9e1e6d07e087af3252465193e10ef27950faf39818edd461f11275823b6505c8",
+    "benchmarks/variants/adapters/drizzle.mjs": "6215081c7481c0e754f799858b159b920887f54ca3d94bef10fc55e4dc1bb37f",
+    "benchmarks/variants/adapters/typeorm.mjs": "cf76cb442c106556b2c9afad48ee6ab55b42e1ff1586650b667c6e989c0c1ad1",
+    "benchmarks/variants/generated/internal/query_compiler_fast_bg.js": "cf2013cb782b3c608234acfb2901b4ced2bc662fe7b4b7d11d23c9ed93ffd5b4",
+    "benchmarks/variants/generated/internal/class.ts": "15e182bda87cc05d918d5cef02fe8c8c4a38a9fb20ba69d107d37285fb806283",
+    "benchmarks/variants/generated/internal/prismaNamespace.ts": "25172fe2880d0cf2a6d9c97f81d96abbc13803d6b2fa3835590bef8b93bf0208",
+    "benchmarks/variants/generated/enums.ts": "ebbdce75bbdd503c5172913fdc7b0523216ce8a6e6ed3ee4611ab10bea9c1e20",
+    "benchmarks/variants/generated/client.ts": "94b4af792f9c7e62d94037704d27e3afb34d7a4334fb630448474bf530a92280",
+    "benchmarks/variants/adapters/prisma.mjs": "15168d2e635c08667f9a6d94f7d408e630d9ef6f0d4ba6667241074770661280",
+    "benchmarks/variants/adapters/ionic.mjs": "051603c9991425150566fc383e924be014f2a69749dcca4f38799e3b90b7282a"
+  },
+  "bundles": {
+    "classic": {
+      "changes": "f58de31e351d504179cbf5ef2341e66ba12660c65eaaaa7594b706ddb02f98e7",
+      "list": "7fd445cd9ff1a65311f4e76465797f2a2e34011cd3cdca428209353a0c87629e",
+      "listKb": 18
+    },
+    "sqlite": {
+      "changes": "da84a3162256d24ccb0d3b76e9902909298d66bc4594c8961037e9f33656017c",
+      "list": "7440f29c8bd089e4e3c5232a199fd0e8015aa744ac729ad8f7fe782e14b048ed",
+      "listKb": 18
+    },
+    "direct": {
+      "changes": "e3235a5b1f6ab8c5311b26ba556e9a2ccfab7ec2c73a792e766c1b831b54d141",
+      "list": "c9234a43e1c8ac59fa1c34b6207c25db03b98af8cb1bef6a007e86f6be056e96",
+      "listKb": 20
+    },
+    "drizzle": {
+      "changes": "54eeae4d429fc2e036012017eac5e54a53b09f5b9a69ec529454a149f4ef1a65",
+      "list": "23148e759995ff4a9da0dba15963ea92e5c8f4dc2953787d362e4ec83f057cb5",
+      "listKb": 89
+    },
+    "typeorm": {
+      "changes": "1ccbb482e78e9356d3b432174252de7f427b90d0c94fb250208fe7986526b69a",
+      "list": "d374119e0043975ecebfb13ea5cc2fdc1363015b3026c252c47bf6832f9425ad",
+      "listKb": 763
+    },
+    "prisma": {
+      "changes": "2a38a04a00fd1e3cd4975075471fdd2ec5d05d14d1d1926f7779eff20e6490a3",
+      "list": "d5f3d76255517d1f51802321b55076f7c17e9e439c76dce5b6730f3c5866c9d0",
+      "listKb": 4588
+    },
+    "ionic": {
+      "changes": "93667ca7c3dcc5db6b2ef5b5d143b65d0eba34d996420cb5d26d876d31a561dc",
+      "list": "4e8c9b927a2cb8476d1fb32ebce594613c9806b73fd6d842b9696dffcf54daa8",
+      "listKb": 50
+    }
+  }
+}

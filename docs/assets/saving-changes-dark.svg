@@ -1,71 +1,92 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 452" width="840" height="452" role="img" aria-labelledby="t d" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif">
-<title id="t">Time to save a change</title><desc id="d">Median time for nine operations with NgRx SQLite, hand-written SQLite and in-memory NgRx. The same values are in the README table.</desc>
-<rect width="840" height="452" rx="12" fill="#191919"/>
-<text x="28" y="38" fill="#efefef" font-size="20" font-weight="600" text-anchor="start">Saving changes: close to hand-written SQLite</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 548" width="840" height="548" role="img" aria-labelledby="t d" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif">
+<title id="t">Time to save a change</title><desc id="d">Median time for twelve changes on a Pixel 6 with NgRx SQLite, hand-written SQLite and in-memory NgRx. The same values are in the README table.</desc>
+<rect width="840" height="548" rx="12" fill="#191919"/>
+<text x="28" y="38" fill="#efefef" font-size="20" font-weight="600" text-anchor="start">Saving changes on a Pixel 6</text>
 <circle cx="33" cy="63" r="5" fill="#338ced"/>
 <text x="46" y="68" fill="#efefef" font-size="14" font-weight="400" text-anchor="start">NgRx SQLite</text>
 <circle cx="158.4" cy="63" r="5" fill="#00a888"/>
 <text x="171.4" y="68" fill="#efefef" font-size="14" font-weight="400" text-anchor="start">Hand-written SQLite</text>
 <circle cx="343" cy="63" r="5" fill="#e76624"/>
 <text x="356" y="68" fill="#efefef" font-size="14" font-weight="400" text-anchor="start">Classic NgRx (memory only)</text>
-<path d="M236 92V392" stroke="#333333"/>
-<text x="236" y="412" fill="#9c9c9c" font-size="12" font-weight="400" text-anchor="middle">0</text>
-<path d="M331 92V392" stroke="#333333"/>
-<text x="331" y="412" fill="#9c9c9c" font-size="12" font-weight="400" text-anchor="middle">5</text>
-<path d="M426 92V392" stroke="#333333"/>
-<text x="426" y="412" fill="#9c9c9c" font-size="12" font-weight="400" text-anchor="middle">10</text>
-<path d="M521 92V392" stroke="#333333"/>
-<text x="521" y="412" fill="#9c9c9c" font-size="12" font-weight="400" text-anchor="middle">15</text>
-<path d="M616 92V392" stroke="#333333"/>
-<text x="616" y="412" fill="#9c9c9c" font-size="12" font-weight="400" text-anchor="middle">20</text>
-<path d="M711 92V392" stroke="#333333"/>
-<text x="711" y="412" fill="#9c9c9c" font-size="12" font-weight="400" text-anchor="middle">25</text>
-<path d="M806 92V392" stroke="#333333"/>
-<text x="806" y="412" fill="#9c9c9c" font-size="12" font-weight="400" text-anchor="middle">30</text>
+<path d="M236 92V488" stroke="#333333"/>
+<text x="236" y="508" fill="#9c9c9c" font-size="12" font-weight="400" text-anchor="middle">0</text>
+<path d="M299.3333333333333 92V488" stroke="#333333"/>
+<text x="299.3333333333333" y="508" fill="#9c9c9c" font-size="12" font-weight="400" text-anchor="middle">5</text>
+<path d="M362.66666666666663 92V488" stroke="#333333"/>
+<text x="362.66666666666663" y="508" fill="#9c9c9c" font-size="12" font-weight="400" text-anchor="middle">10</text>
+<path d="M426 92V488" stroke="#333333"/>
+<text x="426" y="508" fill="#9c9c9c" font-size="12" font-weight="400" text-anchor="middle">15</text>
+<path d="M489.3333333333333 92V488" stroke="#333333"/>
+<text x="489.3333333333333" y="508" fill="#9c9c9c" font-size="12" font-weight="400" text-anchor="middle">20</text>
+<path d="M552.6666666666667 92V488" stroke="#333333"/>
+<text x="552.6666666666667" y="508" fill="#9c9c9c" font-size="12" font-weight="400" text-anchor="middle">25</text>
+<path d="M616 92V488" stroke="#333333"/>
+<text x="616" y="508" fill="#9c9c9c" font-size="12" font-weight="400" text-anchor="middle">30</text>
+<path d="M679.3333333333333 92V488" stroke="#333333"/>
+<text x="679.3333333333333" y="508" fill="#9c9c9c" font-size="12" font-weight="400" text-anchor="middle">35</text>
+<path d="M742.6666666666666 92V488" stroke="#333333"/>
+<text x="742.6666666666666" y="508" fill="#9c9c9c" font-size="12" font-weight="400" text-anchor="middle">40</text>
+<path d="M806 92V488" stroke="#333333"/>
+<text x="806" y="508" fill="#9c9c9c" font-size="12" font-weight="400" text-anchor="middle">45</text>
 <text x="218" y="121" fill="#efefef" font-size="14" font-weight="400" text-anchor="end">Change one key</text>
-<path d="M296.79999999469146 116H461.1500000017695" stroke="#333333" stroke-width="3"/>
-<circle cx="296.8" cy="116" r="6" fill="#e76624" stroke="#191919" stroke-width="2"/>
-<circle cx="461.2" cy="116" r="6" fill="#00a888" stroke="#191919" stroke-width="2"/>
-<circle cx="455.4" cy="116" r="6" fill="#338ced" stroke="#191919" stroke-width="2"/>
+<path d="M262.9166664779186 116H369.6333332955837" stroke="#333333" stroke-width="3"/>
+<circle cx="262.9" cy="116" r="6" fill="#e76624" stroke="#191919" stroke-width="2"/>
+<circle cx="360.8" cy="116" r="6" fill="#00a888" stroke="#191919" stroke-width="2"/>
+<circle cx="369.6" cy="116" r="6" fill="#338ced" stroke="#191919" stroke-width="2"/>
 <text x="218" y="153" fill="#efefef" font-size="14" font-weight="400" text-anchor="end">Change ten keys</text>
-<path d="M286.3499999893829 148H448.800000003539" stroke="#333333" stroke-width="3"/>
-<circle cx="286.3" cy="148" r="6" fill="#e76624" stroke="#191919" stroke-width="2"/>
-<circle cx="448.8" cy="148" r="6" fill="#00a888" stroke="#191919" stroke-width="2"/>
-<circle cx="443.1" cy="148" r="6" fill="#338ced" stroke="#191919" stroke-width="2"/>
-<text x="218" y="185" fill="#efefef" font-size="14" font-weight="400" text-anchor="end">Replace a large object</text>
-<path d="M265.449999996461 180H491.54999999469146" stroke="#333333" stroke-width="3"/>
-<circle cx="265.4" cy="180" r="6" fill="#e76624" stroke="#191919" stroke-width="2"/>
-<circle cx="447.9" cy="180" r="6" fill="#00a888" stroke="#191919" stroke-width="2"/>
-<circle cx="491.5" cy="180" r="6" fill="#338ced" stroke="#191919" stroke-width="2"/>
+<path d="M262.9166668554147 148H405.4166668554147" stroke="#333333" stroke-width="3"/>
+<circle cx="262.9" cy="148" r="6" fill="#e76624" stroke="#191919" stroke-width="2"/>
+<circle cx="364.9" cy="148" r="6" fill="#00a888" stroke="#191919" stroke-width="2"/>
+<circle cx="405.4" cy="148" r="6" fill="#338ced" stroke="#191919" stroke-width="2"/>
+<text x="218" y="185" fill="#efefef" font-size="14" font-weight="400" text-anchor="end">Replace an object</text>
+<path d="M249.61666651566824 180H402.5666667421659" stroke="#333333" stroke-width="3"/>
+<circle cx="249.6" cy="180" r="6" fill="#e76624" stroke="#191919" stroke-width="2"/>
+<circle cx="346.2" cy="180" r="6" fill="#00a888" stroke="#191919" stroke-width="2"/>
+<circle cx="402.6" cy="180" r="6" fill="#338ced" stroke="#191919" stroke-width="2"/>
 <text x="218" y="217" fill="#efefef" font-size="14" font-weight="400" text-anchor="end">Edit a form field</text>
-<path d="M272.0999999982305 212H414.5999999982305" stroke="#333333" stroke-width="3"/>
-<circle cx="272.1" cy="212" r="6" fill="#e76624" stroke="#191919" stroke-width="2"/>
-<circle cx="387.1" cy="212" r="6" fill="#00a888" stroke="#191919" stroke-width="2"/>
-<circle cx="414.6" cy="212" r="6" fill="#338ced" stroke="#191919" stroke-width="2"/>
+<path d="M252.4666668176651 212H375.01666677991545" stroke="#333333" stroke-width="3"/>
+<circle cx="252.5" cy="212" r="6" fill="#e76624" stroke="#191919" stroke-width="2"/>
+<circle cx="349.7" cy="212" r="6" fill="#00a888" stroke="#191919" stroke-width="2"/>
+<circle cx="375.0" cy="212" r="6" fill="#338ced" stroke="#191919" stroke-width="2"/>
 <text x="218" y="249" fill="#efefef" font-size="14" font-weight="400" text-anchor="end">Edit a field 4 levels deep</text>
-<path d="M329.0999999982305 244H402.24999999115244" stroke="#333333" stroke-width="3"/>
-<circle cx="329.1" cy="244" r="6" fill="#e76624" stroke="#191919" stroke-width="2"/>
-<circle cx="396.5" cy="244" r="6" fill="#00a888" stroke="#191919" stroke-width="2"/>
-<circle cx="402.2" cy="244" r="6" fill="#338ced" stroke="#191919" stroke-width="2"/>
+<path d="M251.83333352208138 244H369.63333348433173" stroke="#333333" stroke-width="3"/>
+<circle cx="251.8" cy="244" r="6" fill="#e76624" stroke="#191919" stroke-width="2"/>
+<circle cx="357.0" cy="244" r="6" fill="#00a888" stroke="#191919" stroke-width="2"/>
+<circle cx="369.6" cy="244" r="6" fill="#338ced" stroke="#191919" stroke-width="2"/>
 <text x="218" y="281" fill="#efefef" font-size="14" font-weight="400" text-anchor="end">Edit a field 10 levels deep</text>
-<path d="M293.949999996461 276H408.89999999292195" stroke="#333333" stroke-width="3"/>
-<circle cx="293.9" cy="276" r="6" fill="#e76624" stroke="#191919" stroke-width="2"/>
-<circle cx="389.9" cy="276" r="6" fill="#00a888" stroke="#191919" stroke-width="2"/>
-<circle cx="408.9" cy="276" r="6" fill="#338ced" stroke="#191919" stroke-width="2"/>
-<text x="218" y="313" fill="#efefef" font-size="14" font-weight="400" text-anchor="end">Reset a form</text>
-<path d="M334.79999999469146 308H741.4000000017695" stroke="#333333" stroke-width="3"/>
-<circle cx="334.8" cy="308" r="6" fill="#e76624" stroke="#191919" stroke-width="2"/>
-<circle cx="427.9" cy="308" r="6" fill="#00a888" stroke="#191919" stroke-width="2"/>
-<circle cx="741.4" cy="308" r="6" fill="#338ced" stroke="#191919" stroke-width="2"/>
-<text x="218" y="345" fill="#efefef" font-size="14" font-weight="400" text-anchor="end">Append 100 events</text>
-<path d="M320.550000003539 340H577.0499999946915" stroke="#333333" stroke-width="3"/>
-<circle cx="320.6" cy="340" r="6" fill="#e76624" stroke="#191919" stroke-width="2"/>
-<circle cx="484.0" cy="340" r="6" fill="#00a888" stroke="#191919" stroke-width="2"/>
-<circle cx="577.0" cy="340" r="6" fill="#338ced" stroke="#191919" stroke-width="2"/>
-<text x="218" y="377" fill="#efefef" font-size="14" font-weight="400" text-anchor="end">Change a counter</text>
-<path d="M237.89999999292195 372H306.300000003539" stroke="#333333" stroke-width="3"/>
-<circle cx="237.9" cy="372" r="6" fill="#e76624" stroke="#191919" stroke-width="2"/>
-<circle cx="299.7" cy="372" r="6" fill="#00a888" stroke="#191919" stroke-width="2"/>
-<circle cx="306.3" cy="372" r="6" fill="#338ced" stroke="#191919" stroke-width="2"/>
-<text x="521" y="436" fill="#9c9c9c" font-size="13" font-weight="400" text-anchor="middle">Typical time until the screen updates (ms). Lower is faster.</text>
+<path d="M254.68333344658217 276H377.55000015099847" stroke="#333333" stroke-width="3"/>
+<circle cx="254.7" cy="276" r="6" fill="#e76624" stroke="#191919" stroke-width="2"/>
+<circle cx="353.8" cy="276" r="6" fill="#00a888" stroke="#191919" stroke-width="2"/>
+<circle cx="377.6" cy="276" r="6" fill="#338ced" stroke="#191919" stroke-width="2"/>
+<text x="218" y="313" fill="#efefef" font-size="14" font-weight="400" text-anchor="end">Next wizard step</text>
+<path d="M248.66666666666666 308H354.43333325783414" stroke="#333333" stroke-width="3"/>
+<circle cx="248.7" cy="308" r="6" fill="#e76624" stroke="#191919" stroke-width="2"/>
+<circle cx="345.6" cy="308" r="6" fill="#00a888" stroke="#191919" stroke-width="2"/>
+<circle cx="354.4" cy="308" r="6" fill="#338ced" stroke="#191919" stroke-width="2"/>
+<text x="218" y="345" fill="#efefef" font-size="14" font-weight="400" text-anchor="end">Reset a form</text>
+<path d="M259.1166667044163 340H509.9166668554147" stroke="#333333" stroke-width="3"/>
+<circle cx="259.1" cy="340" r="6" fill="#e76624" stroke="#191919" stroke-width="2"/>
+<circle cx="356.0" cy="340" r="6" fill="#00a888" stroke="#191919" stroke-width="2"/>
+<circle cx="509.9" cy="340" r="6" fill="#338ced" stroke="#191919" stroke-width="2"/>
+<text x="218" y="377" fill="#efefef" font-size="14" font-weight="400" text-anchor="end">Append 100 events</text>
+<path d="M250.88333348433176 372H439.6166667044163" stroke="#333333" stroke-width="3"/>
+<circle cx="250.9" cy="372" r="6" fill="#e76624" stroke="#191919" stroke-width="2"/>
+<circle cx="428.5" cy="372" r="6" fill="#00a888" stroke="#191919" stroke-width="2"/>
+<circle cx="439.6" cy="372" r="6" fill="#338ced" stroke="#191919" stroke-width="2"/>
+<text x="218" y="409" fill="#efefef" font-size="14" font-weight="400" text-anchor="end">Change a counter</text>
+<path d="M238.5333331823349 404H429.79999996225035" stroke="#333333" stroke-width="3"/>
+<circle cx="238.5" cy="404" r="6" fill="#e76624" stroke="#191919" stroke-width="2"/>
+<circle cx="318.3" cy="404" r="6" fill="#00a888" stroke="#191919" stroke-width="2"/>
+<circle cx="429.8" cy="404" r="6" fill="#338ced" stroke="#191919" stroke-width="2"/>
+<text x="218" y="441" fill="#efefef" font-size="14" font-weight="400" text-anchor="end">Tick one of 1,000 items</text>
+<path d="M280.01666659116745 436H358.5500001509984" stroke="#333333" stroke-width="3"/>
+<circle cx="280.0" cy="436" r="6" fill="#e76624" stroke="#191919" stroke-width="2"/>
+<circle cx="347.2" cy="436" r="6" fill="#00a888" stroke="#191919" stroke-width="2"/>
+<circle cx="358.6" cy="436" r="6" fill="#338ced" stroke="#191919" stroke-width="2"/>
+<text x="218" y="473" fill="#efefef" font-size="14" font-weight="400" text-anchor="end">Tick one of 50,000 items</text>
+<path d="M360.13333348433173 468H753.4333332578341" stroke="#333333" stroke-width="3"/>
+<circle cx="672.7" cy="468" r="6" fill="#e76624" stroke="#191919" stroke-width="2"/>
+<circle cx="753.4" cy="468" r="6" fill="#00a888" stroke="#191919" stroke-width="2"/>
+<circle cx="360.1" cy="468" r="6" fill="#338ced" stroke="#191919" stroke-width="2"/>
+<text x="521" y="532" fill="#9c9c9c" font-size="13" font-weight="400" text-anchor="middle">Typical time until the screen updates (ms). Lower is faster.</text>
 </svg>

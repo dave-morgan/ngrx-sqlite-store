@@ -1,0 +1,24 @@
+generator client {
+  provider = "prisma-client"
+  output   = "./generated"
+  runtime  = "workerd"
+}
+
+datasource db {
+  provider = "sqlite"
+}
+
+model entries {
+  k String @id
+  v String
+}
+
+model todos {
+  id        String  @id
+  title     String
+  done      Boolean
+  userId    String
+  tags      String
+  priority  Int
+  createdAt Float
+}

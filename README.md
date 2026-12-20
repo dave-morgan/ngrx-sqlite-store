@@ -117,33 +117,48 @@ Each value is the mean of five runs, SQLite / classic.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/assets/saving-changes-dark.svg">
-  <img alt="Typical time to save nine kinds of change. Values are in the table below." src="docs/assets/saving-changes-light.svg">
+  <img alt="Typical time to save twelve kinds of change on a Pixel 6. Values are in the table below." src="docs/assets/saving-changes-light.svg">
 </picture>
 
-Most changes took about as long as hand-written SQLite. Resetting a form and adding 100 events at once were clearly slower.
+On a Pixel 6, single edits took up to about a fifth longer than hand-written SQL, and ticking an item in a 50,000-item list was four times faster. Form resets and counters took more than twice as long. Classic NgRx is faster for small state because it saves nothing.
 
 <details>
-<summary>Compare with Drizzle, TypeORM and Ionic Storage</summary>
+<summary>Compare with Drizzle, TypeORM, Prisma and Ionic Storage</summary>
 
-Typical time until the screen updates, in milliseconds. Each value is the median of six rounds.
+Typical time until the screen updates, in milliseconds. Each value is the median of ten trials. The first three rows use a 500-key object.
 
-| Change | NgRx SQLite | Hand-written SQLite | Drizzle | TypeORM | Ionic Storage | Classic NgRx (not saved) |
-|---|---:|---:|---:|---:|---:|---:|
-| Change one key | 11.55 | 11.85 | 12.85 | 12.75 | 20.65 | 3.20 |
-| Change ten keys | 10.90 | 11.20 | 12.70 | 11.90 | 20.35 | 2.65 |
-| Replace a large object | 13.45 | 11.15 | 12.70 | 11.60 | 18.55 | 1.55 |
-| Edit a form field | 9.40 | 7.95 | 9.40 | 9.20 | 8.70 | 1.90 |
-| Edit a field 4 levels deep | 8.75 | 8.45 | 8.40 | 7.60 | 8.60 | 4.90 |
-| Edit a field 10 levels deep | 9.10 | 8.10 | 8.75 | 9.15 | 9.55 | 3.05 |
-| Reset a form | 26.60 | 10.10 | 9.15 | 10.25 | 8.25 | 5.20 |
-| Append 100 events | 17.95 | 13.05 | 14.55 | 14.55 | 14.85 | 4.45 |
-| Change a counter | 3.70 | 3.35 | 3.50 | 3.60 | 3.50 | 0.10 |
-
-[Method and raw data](docs/benchmarks/android-persistence-18-2026-12-17/README.md)
+| Change | This store | Hand-written SQL | Drizzle | TypeORM | Prisma | Ionic Storage | Classic NgRx (not saved) |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Change one key | 10.5 | 9.9 | 10.7 | 11.4 | 7.0 | 11.1 | 2.1 |
+| Change ten keys | 13.4 | 10.2 | 11.7 | 11.1 | 35.5 | 10.4 | 2.1 |
+| Replace an object | 13.2 | 8.7 | 9.3 | 10.6 | 20.8 | 9.6 | 1.1 |
+| Edit a form field | 11.0 | 9.0 | 10.2 | 10.2 | 7.9 | 9.5 | 1.3 |
+| Edit a field 4 levels deep | 10.6 | 9.6 | 9.5 | 9.9 | 8.3 | 8.7 | 1.3 |
+| Edit a field 10 levels deep | 11.2 | 9.3 | 9.9 | 9.7 | 9.1 | 9.2 | 1.5 |
+| Next wizard step | 9.3 | 8.7 | 9.5 | 10.0 | 7.1 | 8.5 | 1.0 |
+| Reset a form | 21.6 | 9.5 | 10.3 | 10.7 | 15.7 | 8.7 | 1.8 |
+| Append 100 events | 16.1 | 15.2 | 17.7 | 17.7 | 21.7 | 13.1 | 1.2 |
+| Change a counter | 15.3 | 6.5 | 7.9 | 8.4 | 7.7 | 7.0 | 0.2 |
+| Tick one of 1,000 items | 9.7 | 8.8 | 8.9 | 8.8 | 8.1 | 16.0 | 3.5 |
+| Tick one of 50,000 items | 9.8 | 40.8 | 41.1 | 40.4 | 40.2 | 48.2 | 34.5 |
 
 </details>
 
-### Latest phase: faster resets and bulk adds
+### Saving and reopening a list
+
+With 50,000 items on the same phone:
+
+| | This store | Hand-written SQL | Drizzle | TypeORM | Prisma | Ionic Storage |
+|---|---:|---:|---:|---:|---:|---:|
+| Save and show the list | 0.9 s | 1.2 s | 4.5 s | 4.3 s | 7.2 s | 2.7 s |
+| Reopen the app | 0.4 s | 1.5 s | 2.7 s | 2.7 s | 3.2 s | 2.6 s |
+| JavaScript memory, list open | 5.7 MiB | 16.7 MiB | 17.0 MiB | 18.6 MiB | 76.5 MiB | 16.9 MiB |
+
+This store reopens faster because it reads only the rows on screen. The others load the whole list into NgRx. With 1,000 items, hand-written SQL saved the list faster: 0.15 s against 0.25 s.
+
+[Full results for the phone and the emulator](docs/benchmarks/variants-2026-12-20/README.md) · [Run it yourself](benchmarks/variants/README.md)
+
+### Tried and rejected: faster resets and bulk adds
 
 Phase 19 (19 December 2026) tried two ways to speed up the slowest changes. **Neither is in the store**, because both slowed the first load of 50,000 items by more than the project allows. The second attempt came closest:
 
@@ -157,13 +172,15 @@ The phase did add seven regression tests. [Phase 19 results](docs/benchmarks/and
 
 ### How it scores
 
-The project checks 119 measurements against classic NgRx. In the [last full run](docs/benchmarks/android-17a-comparison.md) (17 December 2026):
+Saving is judged against hand-written SQL: a change may take up to 1.25× as long and at most 16 ms, and memory may be up to 5% above classic NgRx ([why](docs/decisions/0161-sql-relative-limits.md)). On that rule this store passes **24 of 37** checks on the Pixel 6 and **28 of 37** on the emulator. Form resets, some multi-key changes, saving short lists and memory with little data still miss it.
+
+An older, stricter suite checks 119 measurements against classic NgRx. In the [last full run](docs/benchmarks/android-17a-comparison.md) (17 December 2026):
 
 - **16** matched or beat classic NgRx.
 - **70** were slower or larger, within the measured cost of saving to SQLite or loading the store's own code.
 - **33** were over that limit. Most are small changes, form resets, bulk adds and memory use with little data.
 
-The charts above come from an Android 15 (API 35) emulator running production web builds.
+These figures and the large-list chart come from an Android 15 (API 35) emulator running production web builds.
 
 ### On a Pixel 6
 

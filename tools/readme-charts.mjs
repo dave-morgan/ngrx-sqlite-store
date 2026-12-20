@@ -2,6 +2,7 @@
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { median } from '../benchmarks/variants/protocol.mjs';
 
 const root = dirname(dirname(fileURLToPath(import.meta.url)));
 const benchmark = (path) => readFileSync(join(root, 'docs/benchmarks', path), 'utf8');
@@ -14,17 +15,16 @@ for (const [, impl, size, metric, mean] of benchmark('android-parity-17L1-2026-1
 ))
   ((lists[impl] ??= {})[size] ??= {})[metric] = Number(mean);
 
-const median = (values) => {
-  const sorted = [...values].sort((a, b) => a - b);
-  const middle = sorted.length >> 1;
-  return sorted.length % 2 ? sorted[middle] : (sorted[middle - 1] + sorted[middle]) / 2;
-};
-const report = JSON.parse(benchmark('android-persistence-18-2026-12-17/report.json'));
-const NAMES = {
-  single: 'Change one key', ten: 'Change ten keys', replace: 'Replace a large object',
-  d1: 'Edit a form field', d4: 'Edit a field 4 levels deep', d10: 'Edit a field 10 levels deep',
-  reset: 'Reset a form', append100: 'Append 100 events', tick: 'Change a counter',
-};
+const changes = JSON.parse(benchmark('variants-2026-12-20/summary.json')).phone.results;
+const ROWS = [
+  ['flat', 500, 'single', 'Change one key'], ['flat', 500, 'ten', 'Change ten keys'], ['flat', 500, 'replace', 'Replace an object'],
+  ['workflow', 50, 'd1', 'Edit a form field'], ['workflow', 50, 'd4', 'Edit a field 4 levels deep'], ['workflow', 50, 'd10', 'Edit a field 10 levels deep'],
+  ['workflow', 50, 'step', 'Next wizard step'], ['workflow', 50, 'reset', 'Reset a form'], ['workflow', 50, 'append100', 'Append 100 events'],
+  ['ui', 10000, 'tick', 'Change a counter'], ['list', 1000, 'toggle', 'Tick one of 1,000 items'], ['list', 50000, 'toggle', 'Tick one of 50,000 items'],
+].map(([scope, size, metric, name]) => {
+  const { values } = changes.find((r) => r.scope === scope && r.size === size && r.metric === metric);
+  return { name, value: Object.fromEntries(Object.entries(values).map(([arm, trials]) => [arm, median(trials)])) };
+});
 
 const THEMES = {
   light: { surface: '#ffffff', text: '#191919', muted: '#666666', grid: '#e6e6e6', panel: '#f5f7fa', sqlite: '#257de0', classic: '#f47230', direct: '#00b894' },
@@ -78,28 +78,25 @@ function listChart(theme) {
 
 function writeChart(theme) {
   const left = 236;
-  const scale = (value) => left + (value / 30) * 570;
-  const bottom = 104 + report.results.length * 32;
+  const scale = (value) => left + (value / 45) * 570;
+  const bottom = 104 + ROWS.length * 32;
   const body = [
-    text(28, 38, 'Saving changes: close to hand-written SQLite', theme.text, { size: 20, weight: 600 }),
+    text(28, 38, 'Saving changes on a Pixel 6', theme.text, { size: 20, weight: 600 }),
     ...legend(['sqlite', 'direct', 'classic'], 28, 68, theme),
   ];
-  for (let tick = 0; tick <= 30; tick += 5)
+  for (let tick = 0; tick <= 45; tick += 5)
     body.push(`<path d="M${scale(tick)} 92V${bottom}" stroke="${theme.grid}"/>`, text(scale(tick), bottom + 20, tick, theme.muted, { size: 12, anchor: 'middle' }));
-  report.results.forEach((result, index) => {
-    if (!NAMES[result.op]) throw new Error(`No label for operation ${result.op}`);
+  ROWS.forEach(({ name: label, value }, index) => {
     const y = 116 + index * 32;
-    const value = Object.fromEntries(['classic', 'direct', 'sqlite'].map((name) => [name, p50(result, name)]));
-    const all = Object.values(value);
-    body.push(text(left - 18, y + 5, NAMES[result.op], theme.text, { anchor: 'end' }));
+    const all = ['classic', 'direct', 'sqlite'].map((name) => value[name]);
+    body.push(text(left - 18, y + 5, label, theme.text, { anchor: 'end' }));
     body.push(`<path d="M${scale(Math.min(...all))} ${y}H${scale(Math.max(...all))}" stroke="${theme.grid}" stroke-width="3"/>`);
     for (const name of ['classic', 'direct', 'sqlite'])
       body.push(`<circle cx="${scale(value[name]).toFixed(1)}" cy="${y}" r="6" fill="${theme[name]}" stroke="${theme.surface}" stroke-width="2"/>`);
   });
-  body.push(text(scale(15), bottom + 44, 'Typical time until the screen updates (ms). Lower is faster.', theme.muted, { size: 13, anchor: 'middle' }));
-  return svg(840, bottom + 60, 'Time to save a change', 'Median time for nine operations with NgRx SQLite, hand-written SQLite and in-memory NgRx. The same values are in the README table.', theme, body);
+  body.push(text(scale(22.5), bottom + 44, 'Typical time until the screen updates (ms). Lower is faster.', theme.muted, { size: 13, anchor: 'middle' }));
+  return svg(840, bottom + 60, 'Time to save a change', 'Median time for twelve changes on a Pixel 6 with NgRx SQLite, hand-written SQLite and in-memory NgRx. The same values are in the README table.', theme, body);
 }
-const p50 = (result, name) => median(result.runs[name].map((run) => run.p50));
 
 function flow(theme) {
   const steps = [['Dispatch', 'Your component', 'sends an action'], ['Reduce', 'One action at a time,', 'in a transaction'], ['Commit', 'SQLite saves it', 'on the device'], ['Update', 'Selectors and effects', 'see the saved state']];
@@ -121,6 +118,6 @@ for (const [mode, theme] of Object.entries(THEMES))
     writeFileSync(join(out, `${name}-${mode}.svg`), draw(theme));
 
 if (process.argv.includes('--print')) {
-  for (const result of report.results)
-    console.log(result.op, ...['classic', 'direct', 'drizzle', 'typeorm', 'ionic', 'sqlite'].map((name) => p50(result, name).toFixed(2)));
+  for (const { name, value } of ROWS)
+    console.log(`| ${[name, ...['sqlite', 'direct', 'drizzle', 'typeorm', 'prisma', 'ionic', 'classic'].map((arm) => value[arm].toFixed(1))].join(' | ')} |`);
 }

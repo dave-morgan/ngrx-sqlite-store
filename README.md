@@ -9,7 +9,7 @@ Keep writing NgRx. Your state lives in SQLite on the device, so it survives a re
 
 Built for Angular 22, NgRx 22 and Capacitor 8 apps, mainly on Android. `Store`, effects, router-store and devtools keep working as they do today.
 
-> **Early release.** Version 0.0.1 is not on npm yet. It has been measured on an Android emulator, not on physical phones or iOS.
+> **Early release.** Version 0.0.1 is not on npm yet. It has been measured on an Android emulator and one phone (a Pixel 6), not on iOS.
 
 ## Quick start
 
@@ -163,7 +163,22 @@ The project checks 119 measurements against classic NgRx. In the [last full run]
 - **70** were slower or larger, within the measured cost of saving to SQLite or loading the store's own code.
 - **33** were over that limit. Most are small changes, form resets, bulk adds and memory use with little data.
 
-All results come from an Android 15 (API 35) emulator with release builds, so expect different times on a phone.
+The charts above come from an Android 15 (API 35) emulator running production web builds.
+
+### On a Pixel 6
+
+The same builds on a physical Pixel 6 (Android 16, averages of five runs):
+
+| With 50,000 items | Classic NgRx | This store |
+| --- | ---: | ---: |
+| Change one item, typical time to screen | 35 ms | 11 ms |
+| JavaScript memory, list open | 18.5 MiB | 5.6 MiB |
+| First start, including creating the data | 0.33 s | 1.15 s |
+| Reopen the app | 0.44 s | 0.46 s |
+
+With 1,000 items, classic NgRx is faster: 4 ms against 11 ms to change one item, because this store saves each change before showing it. [Full Pixel 6 results](docs/benchmarks/pixel-6-baseline-2026-12-20/README.md), including the checks it missed.
+
+To measure your own phone, connect it with USB debugging on and run `node tools/android-device-baseline.mjs --serial <serial> --apks <folder with classic.apk and sqlite.apk>`. It takes about 90 minutes.
 
 ## Testing
 

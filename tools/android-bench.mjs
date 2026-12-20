@@ -1,5 +1,6 @@
 #!/usr/bin/env node
 import { benchmarkSerial, benchmarkPort } from './android-benchmark-target.mjs';
+import { coolDown, rendererPids } from './android-physical.mjs';
 import { measureOnce } from './benchmark-execution.mjs';
 // Phase 9 benchmark: classic @ngrx/store vs ngrx-sqlite-store on a real Android WebView.
 //
@@ -159,10 +160,7 @@ function appMemory() {
  */
 function pssMb() {
   const app = pssOf(PKG);
-  const renderer = adb('shell', 'ps', '-A')
-    .split(/\r?\n/)
-    .filter((l) => /sandboxed_process/.test(l))
-    .map((l) => l.trim().split(/\s+/)[1])
+  const renderer = rendererPids(adb, PKG)
     .reduce((sum, pid) => sum + pssOf(pid), 0);
   return { app, renderer, total: app + renderer };
 }
@@ -303,6 +301,7 @@ for (const { impl, trial } of replay ? [] : trialOrder(impls, trials)) {
   previousTrial = trial;
   for (const pkg of [BASE_PKG, `${BASE_PKG}.classic`, `${BASE_PKG}.sqlite`]) adb('shell', 'am', 'force-stop', pkg);
   PKG = `${BASE_PKG}.${impl}`;
+  await coolDown(adb, `lists ${impl} t${trial}`);
   for (const size of sizes) {
     const result = await measureOnce(() => measure(impl, size, trial), error => {
       log(`FAILED ${impl} ${size}: ${error.message}; stopping without retry`);

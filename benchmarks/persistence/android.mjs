@@ -6,6 +6,7 @@ import { join,relative } from 'node:path';
 import { setTimeout as wait } from 'node:timers/promises';
 import { chromium } from '@playwright/test';
 import { boundedShapesStep, prepareShapesDocument, settleShapes, waitForHarnessReady } from '../../tools/shapes-lifecycle.mjs';
+import { coolDown } from '../../tools/android-physical.mjs';
 import { bundle } from './bundle.mjs';
 import { arms, cases, order, validate } from './protocol.mjs';
 
@@ -18,8 +19,9 @@ const save = (file,data) => writeFileSync(join(dir,file),typeof data==='string'?
 const log = data => appendFileSync(join(dir,'samples.jsonl'),JSON.stringify(data)+'\n');
 const sha = f => createHash('sha256').update(readFileSync(f)).digest('hex');
 const read = f => JSON.parse(readFileSync(f,'utf8'));
-const config = read('.tmp/benchmark-device.json');
-assert(config.userAuthorizedIsolation && config.serial==='emulator-5556' && config.avd==='Ngrx_SQLite_Benchmark_API35'
+const configFile = process.env.BENCH_DEVICE_CONFIG ?? '.tmp/benchmark-device.json';
+const config = read(configFile);
+assert(config.physical ? config.userAuthorizedIsolation && !config.serial.startsWith('emulator-') : config.userAuthorizedIsolation && config.serial==='emulator-5556' && config.avd==='Ngrx_SQLite_Benchmark_API35'
   && config.dataPartitionBytes===17179869184 && config.webviewVersion==='154.0.8037.106');
 const port=19387;
 const adb = (...args) => execFileSync(join(process.env.ANDROID_HOME,'platform-tools/adb.exe'),['-s',config.serial,...args],
@@ -27,8 +29,9 @@ const adb = (...args) => execFileSync(join(process.env.ANDROID_HOME,'platform-to
 const base='dev.ngrxsqlite.harness';
 const hashes=read('.tmp/phase17/accept-provenance.json').apkHashes;
 function verify() {
-  assert.equal(adb('emu','avd','name').split(/\r+\n/)[0],config.avd);
-  assert.equal(adb('shell','getprop','ro.build.version.sdk'),'35');
+  if(config.physical) assert.equal(adb('shell','getprop','ro.product.model'),config.model);
+  else assert.equal(adb('emu','avd','name').split(/\r+\n/)[0],config.avd);
+  assert.equal(adb('shell','getprop','ro.build.version.sdk'),config.physical?config.sdk:'35');
   assert(adb('shell','dumpsys','webviewupdate').split('\n').find(l=>l.includes('Current WebView package')).includes(config.webviewVersion));
   for(const impl of ['classic','sqlite']) {
     const apk='.tmp/phase17/apks/'+impl+'.apk';
@@ -45,10 +48,11 @@ const {source,inputs}=await bundle();
 save('probe.js',source);
 const files=[...new Set([...inputs.map(f=>relative('.',f).replaceAll('\\','/')),
   ...readdirSync('benchmarks/persistence',{withFileTypes:true}).filter(f=>f.isFile()).map(f=>'benchmarks/persistence/'+f.name),
-  'tools/shapes-lifecycle.mjs','.tmp/benchmark-device.json','package-lock.json',dir+'/probe.js'])];
+  'tools/shapes-lifecycle.mjs','tools/android-physical.mjs',...(config.physical?[]:[configFile]),'package-lock.json',dir+'/probe.js'])];
 const manifest=()=>Object.fromEntries(files.map(f=>[f,sha(f)]));
 const before=manifest();
-save('start.json',{session,mode,boot,hashes,config,pid:process.pid,time:new Date(),files:before});
+// A phone's serial identifies its owner, so it is not recorded.
+save('start.json',{session,mode,boot,hashes,config:config.physical?{...config,serial:undefined}:config,pid:process.pid,time:new Date(),files:before});
 for (const f of files.filter(f=>!f.includes('node_modules/')&&!f.startsWith(dir+'/'))) {
   const file='source/'+f;
   mkdirSync(join(dir,file,'..'),{recursive:true});
@@ -138,7 +142,10 @@ async function trial(trial,arm,{scope,size}) {
   }
 }
 for(let i=0;i<(smoke?1:arms.length);i++) {
-  for(const arm of order(i)) for(const group of cases) await trial(i+1,arm,group);
+  for(const arm of order(i)) {
+    await coolDown(adb,`persistence ${arm} t${i+1}`);
+    for(const group of cases) await trial(i+1,arm,group);
+  }
 }
 assert.equal(verify(),boot);
 assert.deepEqual(manifest(),before);

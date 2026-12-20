@@ -1,5 +1,6 @@
 #!/usr/bin/env node
 import { benchmarkSerial, benchmarkPort } from './android-benchmark-target.mjs';
+import { coolDown, rendererPids } from './android-physical.mjs';
 // Phase 16: large flat objects + hybrid workflow, classic vs sqlite. Run alone on the bench
 // emulator (never alongside another device runner). ADR-0038 statistics, ADR-0051 commit floor.
 //
@@ -138,10 +139,7 @@ function pssSplit(pkg) {
     const m = adb('shell', 'dumpsys', 'meminfo', target).match(/TOTAL PSS:\s+(\d+)/);
     return m ? Number(m[1]) / 1024 : 0;
   };
-  const renderers = adb('shell', 'ps', '-A')
-    .split(/\r?\n/)
-    .filter((l) => /sandboxed_process/.test(l))
-    .map((l) => l.trim().split(/\s+/)[1]);
+  const renderers = rendererPids(adb, pkg);
   const app = pssOf(pkg);
   const renderer = renderers.reduce((s, pid) => s + pssOf(pid), 0);
   return { total: app + renderer, app, renderer };
@@ -183,6 +181,7 @@ async function trial(impl, t) {
   const row = { impl, trial: t, flat: {}, workflow: {} };
   const browsers = new Set();
   try {
+  await coolDown(adb, `shapes ${impl} t${t}`);
   for (const k of KEYS) {
     await waitQuiet();
     adb('shell', 'pm', 'clear', pkg);

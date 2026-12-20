@@ -1,9 +1,10 @@
 import { readFileSync } from 'node:fs';
 import { dirname, resolve, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-function configuredDevice() {
-  try { return JSON.parse(readFileSync(join(resolve(dirname(fileURLToPath(import.meta.url)), '..'), '.tmp/benchmark-device.json'), 'utf8').replace(/^\uFEFF/, '')); }
-  catch (error) { if (error.code === 'ENOENT') return null; throw error; }
+/** BENCH_DEVICE_CONFIG selects another device manifest; its serial is guarded the same way. */
+export function configuredDevice(env = process.env) {
+  try { return JSON.parse(readFileSync(join(resolve(dirname(fileURLToPath(import.meta.url)), '..'), env.BENCH_DEVICE_CONFIG ?? '.tmp/benchmark-device.json'), 'utf8').replace(/^\uFEFF/, '')); }
+  catch (error) { if (error.code === 'ENOENT' && !env.BENCH_DEVICE_CONFIG) return null; throw error; }
 }
 /** Prevent an explicit legacy serial or environment override from targeting other work. */
 export function benchmarkSerial(explicit, config = configuredDevice(), env = process.env) {

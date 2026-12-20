@@ -1,0 +1,86 @@
+{"apk":"classic","mode":"classic","trial":1,"kind":"empty-plugin","heapMb":1.9013404846191406,"pssTotalMb":215.154296875,"timing":{"mode":"classic","ms":0.09999996423721313,"openMs":0}}
+{"apk":"classic","mode":"sqlite","trial":1,"kind":"empty-plugin","heapMb":1.8999214172363281,"pssTotalMb":218.1884765625,"timing":{"mode":"sqlite","ms":68.89999997615814,"openMs":5}}
+{"apk":"classic","mode":"sqlite","trial":2,"kind":"empty-plugin","heapMb":1.8999214172363281,"pssTotalMb":217.302734375,"timing":{"mode":"sqlite","ms":57.19999998807907,"openMs":6.5}}
+{"apk":"classic","mode":"classic","trial":2,"kind":"empty-plugin","heapMb":1.9013404846191406,"pssTotalMb":217.5751953125,"timing":{"mode":"classic","ms":0.19999998807907104,"openMs":0}}
+{"apk":"classic","mode":"classic","trial":3,"kind":"empty-plugin","heapMb":1.9013404846191406,"pssTotalMb":215.4462890625,"timing":{"mode":"classic","ms":0.19999998807907104,"openMs":0}}
+{"apk":"classic","mode":"sqlite","trial":3,"kind":"empty-plugin","heapMb":1.8999214172363281,"pssTotalMb":217.5595703125,"timing":{"mode":"sqlite","ms":75.10000002384186,"openMs":7.199999988079071}}
+{"apk":"classic","mode":"sqlite","trial":4,"kind":"empty-plugin","heapMb":1.8998603820800781,"pssTotalMb":217.9873046875,"timing":{"mode":"sqlite","ms":28.099999964237213,"openMs":4.5}}
+{"apk":"classic","mode":"classic","trial":4,"kind":"empty-plugin","heapMb":1.9013404846191406,"pssTotalMb":215.5322265625,"timing":{"mode":"classic","ms":0.19999998807907104,"openMs":0}}
+{"apk":"classic","mode":"classic","trial":5,"kind":"empty-plugin","heapMb":1.9013404846191406,"pssTotalMb":215.05859375,"timing":{"mode":"classic","ms":0.19999998807907104,"openMs":0}}
+{"apk":"classic","mode":"sqlite","trial":5,"kind":"empty-plugin","heapMb":1.8999214172363281,"pssTotalMb":218.234375,"timing":{"mode":"sqlite","ms":54.69999998807907,"openMs":5.299999952316284}}
+{"apk":"sqlite","mode":"classic","trial":1,"kind":"empty-plugin","heapMb":2.055217742919922,"pssTotalMb":215.8662109375,"timing":{"mode":"classic","ms":0.10000002384185791,"openMs":0}}
+{"apk":"sqlite","mode":"sqlite","trial":1,"kind":"empty-plugin","heapMb":2.0666770935058594,"pssTotalMb":219.0556640625,"timing":{"mode":"sqlite","ms":66.90000003576279,"openMs":6.699999988079071}}
+{"apk":"sqlite","mode":"sqlite","trial":2,"kind":"empty-plugin","heapMb":2.0666770935058594,"pssTotalMb":218.978515625,"timing":{"mode":"sqlite","ms":48.59999996423721,"openMs":6.399999976158142}}
+{"apk":"sqlite","mode":"classic","trial":2,"kind":"empty-plugin","heapMb":2.055217742919922,"pssTotalMb":216.2744140625,"timing":{"mode":"classic","ms":0.20000004768371582,"openMs":0}}
+{"apk":"sqlite","mode":"classic","trial":3,"kind":"empty-plugin","heapMb":2.056243896484375,"pssTotalMb":215.9677734375,"timing":{"mode":"classic","ms":0.09999996423721313,"openMs":0}}
+{"apk":"sqlite","mode":"sqlite","trial":3,"kind":"empty-plugin","heapMb":2.0666770935058594,"pssTotalMb":218.5458984375,"timing":{"mode":"sqlite","ms":36,"openMs":4.600000023841858}}
+{"apk":"sqlite","mode":"sqlite","trial":4,"kind":"empty-plugin","heapMb":2.066638946533203,"pssTotalMb":219.6826171875,"timing":{"mode":"sqlite","ms":40.700000047683716,"openMs":7.099999964237213}}
+{"apk":"sqlite","mode":"classic","trial":4,"kind":"empty-plugin","heapMb":2.055278778076172,"pssTotalMb":215.8173828125,"timing":{"mode":"classic","ms":0.3999999761581421,"openMs":0}}
+{"apk":"sqlite","mode":"classic","trial":5,"kind":"empty-plugin","heapMb":2.055217742919922,"pssTotalMb":216.4560546875,"timing":{"mode":"classic","ms":0.10000002384185791,"openMs":0}}
+{"apk":"sqlite","mode":"sqlite","trial":5,"kind":"empty-plugin","heapMb":2.0666770935058594,"pssTotalMb":218.580078125,"timing":{"mode":"sqlite","ms":72.39999997615814,"openMs":6.199999988079071}}
+docs/benchmarks/pixel-6-baseline-2026-12-20/empty-shapes.json [
+  {
+    apk: 'classic',
+    mode: 'classic',
+    metric: 'heapMb',
+    n: 5,
+    mean: 1.9013404846191406,
+    sd: 0
+  },
+  {
+    apk: 'classic',
+    mode: 'classic',
+    metric: 'pssTotalMb',
+    n: 5,
+    mean: 215.7533203125,
+    sd: 1.0372865112527985
+  },
+  {
+    apk: 'classic',
+    mode: 'sqlite',
+    metric: 'heapMb',
+    n: 5,
+    mean: 1.899909210205078,
+    sd: 0.00002729575167846423
+  },
+  {
+    apk: 'classic',
+    mode: 'sqlite',
+    metric: 'pssTotalMb',
+    n: 5,
+    mean: 217.8544921875,
+    sd: 0.40771045796668054
+  },
+  {
+    apk: 'sqlite',
+    mode: 'classic',
+    metric: 'heapMb',
+    n: 5,
+    mean: 2.0554351806640625,
+    sd: 0.000452857749534414
+  },
+  {
+    apk: 'sqlite',
+    mode: 'classic',
+    metric: 'pssTotalMb',
+    n: 5,
+    mean: 216.0763671875,
+    sd: 0.2767744211450822
+  },
+  {
+    apk: 'sqlite',
+    mode: 'sqlite',
+    metric: 'heapMb',
+    n: 5,
+    mean: 2.066669464111328,
+    sd: 0.000017059844799040144
+  },
+  {
+    apk: 'sqlite',
+    mode: 'sqlite',
+    metric: 'pssTotalMb',
+    n: 5,
+    mean: 218.9685546875,
+    sd: 0.4601969313975536
+  }
+]

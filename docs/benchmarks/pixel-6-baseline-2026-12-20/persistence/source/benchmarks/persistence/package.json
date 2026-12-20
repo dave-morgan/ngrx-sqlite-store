@@ -1,0 +1,12 @@
+{
+  "name": "capacitor-persistence-comparison",
+  "private": true,
+  "type": "module",
+  "scripts": { "test": "node --test *.test.mjs" },
+  "dependencies": {
+    "@ionic/storage": "4.0.0",
+    "drizzle-orm": "0.45.4",
+    "typeorm": "1.1.4",
+    "reflect-metadata": "0.2.2"
+  }
+}

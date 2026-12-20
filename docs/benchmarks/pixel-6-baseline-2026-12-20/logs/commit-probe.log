@@ -1,0 +1,97 @@
+C:\Development\ngrx-sqlite-store\docs\benchmarks\android-commit-probe-2026-12-20.json
+[
+  {
+    "requested": {
+      "journal": "DELETE",
+      "synchronous": "FULL"
+    },
+    "mean": 1.771000000834465,
+    "p50": 1.800000011920929,
+    "p95": 2.299999952316284,
+    "sd": 0.3819923846298976
+  },
+  {
+    "requested": {
+      "journal": "WAL",
+      "synchronous": "FULL"
+    },
+    "mean": 3.1150000005960465,
+    "p50": 3.199999988079071,
+    "p95": 5.5,
+    "sd": 1.33608617379731
+  },
+  {
+    "requested": {
+      "journal": "WAL",
+      "synchronous": "NORMAL"
+    },
+    "mean": 7.933999999761581,
+    "p50": 7.599999964237213,
+    "p95": 12.300000011920929,
+    "sd": 2.3801884315459527
+  }
+]
+[
+  {
+    "variant": "scalar-values",
+    "rows": 5000,
+    "rowsPerCall": 199,
+    "calls": 26,
+    "maxParameters": 995,
+    "executeSetPayloadBytes": 884965,
+    "elapsedMs": 782.8999999761581,
+    "check": {
+      "values": [
+        {
+          "count": 5000,
+          "dataBytes": 680000
+        }
+      ]
+    },
+    "journalMode": {
+      "values": [
+        {
+          "journal_mode": "wal"
+        }
+      ]
+    },
+    "synchronous": {
+      "values": [
+        {
+          "synchronous": 1
+        }
+      ]
+    }
+  },
+  {
+    "variant": "json1",
+    "rows": 5000,
+    "rowsPerCall": 199,
+    "calls": 26,
+    "maxParameters": 1,
+    "executeSetPayloadBytes": 879047,
+    "elapsedMs": 540.8000000119209,
+    "check": {
+      "values": [
+        {
+          "count": 5000,
+          "dataBytes": 680000
+        }
+      ]
+    },
+    "journalMode": {
+      "values": [
+        {
+          "journal_mode": "wal"
+        }
+      ]
+    },
+    "synchronous": {
+      "values": [
+        {
+          "synchronous": 1
+        }
+      ]
+    }
+  }
+]

@@ -1,5 +1,6 @@
 #!/usr/bin/env node
 import { benchmarkSerial, benchmarkPort } from './android-benchmark-target.mjs';
+import { rendererPids } from './android-physical.mjs';
 // Diagnostic only. Never run alongside android-bench.mjs.
 // --empty: five paired empty-plugin controls per APK; --startup: persisted boot trace.
 import { createHash } from 'node:crypto';
@@ -54,8 +55,7 @@ function pss(pkg) {
     return { mb: Number(match[1]) / 1024, raw };
   };
   const app = read(pkg);
-  const renderers = adb('shell', 'ps', '-A').split(/\r?\n/)
-    .filter((line) => /sandboxed_process/.test(line)).map((line) => read(line.trim().split(/\s+/)[1]));
+  const renderers = rendererPids(adb, pkg).map(read);
   return { app, renderers, totalMb: app.mb + renderers.reduce((sum, row) => sum + row.mb, 0) };
 }
 

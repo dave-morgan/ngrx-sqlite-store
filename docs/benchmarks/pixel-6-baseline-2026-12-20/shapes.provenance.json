@@ -1,0 +1,19 @@
+{
+  "date": "2026-12-20",
+  "session": "pixel-6-1797744503",
+  "apkHashes": {
+    "classic": "58ad9c2ab62cb9e1ec71004f80bbad22a67edb82b12496698e2ebba5e0526311",
+    "sqlite": "5e44087e80a2d4b6cf329a85547c30d977591144a0aa167d536ccf8c26a26289"
+  },
+  "keys": [
+    50,
+    500,
+    5000
+  ],
+  "trials": 5,
+  "startupBarrier": "__harness hook followed by settle() (route independent)",
+  "backgroundSeed": 50,
+  "backgroundNormalization": "benchSeed(50) before flat/workflow setup navigation",
+  "platformFile": "docs/benchmarks/pixel-6-baseline-2026-12-20/empty-shapes.json",
+  "platformSha256": "4d1732826f2d07ec7c87e6a72052765f06f983ae24269844548a2c050828b85a"
+}

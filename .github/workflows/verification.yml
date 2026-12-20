@@ -28,6 +28,8 @@ jobs:
           echo "$RUNNER_TEMP/lean-$version-linux/bin" >> "$GITHUB_PATH"
       - run: npm run verify:formal
       - run: npm run test:lib
+      - name: Install Chromium for the tooling tests
+        run: npx playwright install --with-deps chromium
       - run: node --test tools/*.test.mjs
       - run: npm run test:harness
       - run: npm run build:lib

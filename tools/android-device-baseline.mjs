@@ -1,7 +1,8 @@
 #!/usr/bin/env node
 // One command for a real-phone baseline: every Android benchmark, in order, unattended.
 //
-//   node tools/android-device-baseline.mjs --serial SERIAL [--apks .tmp/phase17/apks]
+//   node tools/android-build-apks.mjs
+//   node tools/android-device-baseline.mjs --serial SERIAL [--apks .tmp/main-apks]
 //     [--output docs/benchmarks/<model>-baseline-<date>] [--only smoke,shapes,...] [--plan]
 //
 // Differences from the emulator protocol (a phone cannot be cold-booted unattended if it has a
@@ -12,6 +13,7 @@ import { execFileSync, spawnSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
 import { closeSync, copyFileSync, cpSync, existsSync, mkdirSync, openSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
+import { setTimeout as wait } from 'node:timers/promises';
 import { fileURLToPath } from 'node:url';
 import { parseThermal } from './android-physical.mjs';
 
@@ -33,7 +35,7 @@ const date = stamp.slice(0, 10);
 const slug = model.toLowerCase().replace(/[^a-z0-9]+/g, '-');
 const id = `${slug}-${Math.floor(Date.now() / 1000)}`;
 const out = opt('output', `docs/benchmarks/${slug}-baseline-${date}`).replaceAll('\\', '/');
-const apks = opt('apks', '.tmp/phase17/apks');
+const apks = opt('apks', '.tmp/main-apks');
 const f = (name) => `${out}/${name}`;
 const tool = (name, ...args) => [`tools/${name}.mjs`, ...args];
 const persistence = (mode) => `p18-${id}-${mode}`;
@@ -70,6 +72,8 @@ const webview = adb('shell', 'dumpsys', 'webviewupdate').match(/Current WebView 
 const config = { serial, physical: true, userAuthorizedIsolation: true, model, sdk: prop('ro.build.version.sdk'), webviewVersion: webview.split(', ')[1], skinTargetC: Number(opt('skin', '37')) };
 writeFileSync(configFile, JSON.stringify(config, null, 2) + '\n');
 const env = { ...process.env, BENCH_DEVICE_CONFIG: configFile, BENCH_THERMAL_LOG: join(ROOT, f('thermal.jsonl')), NO_COLOR: '1' };
+const build = existsSync(join(apks, 'build.json')) ? JSON.parse(readFileSync(join(apks, 'build.json'), 'utf8')) : undefined;
+if (build) env.BENCH_APK_DIR = apks;
 delete env.BENCH_SERIAL;
 
 const thermal = () => parseThermal(adb('shell', 'dumpsys', 'thermalservice'));
@@ -80,7 +84,7 @@ const record = {
   // The serial number identifies the owner's phone, so it stays out of the published record.
   device: { model, android: prop('ro.build.version.release'), sdk: config.sdk, build: prop('ro.build.id'), abi: prop('ro.product.cpu.abi'), webview, refreshHz: adb('shell', 'dumpsys', 'display').match(/renderFrameRate ([\d.]+)/)?.[1] },
   protocol: { reboots: false, skinTargetC: config.skinTargetC, usbPowered: true },
-  apkHashes: {}, boot: boot(), start: { thermal: thermal(), battery: battery() }, stages: [],
+  build, apkHashes: {}, boot: boot(), start: { thermal: thermal(), battery: battery() }, stages: [],
 };
 const save = () => writeFileSync(f('run.json'), JSON.stringify(record, null, 2) + '\n');
 const stayOn = adb('shell', 'settings', 'get', 'global', 'stay_on_while_plugged_in');
@@ -96,10 +100,15 @@ try {
     if (existsSync(join(cache, `${impl}.apk`))) copyFileSync(join(cache, `${impl}.apk`), join(backup, `${impl}.apk`));
     copyFileSync(apk, join(cache, `${impl}.apk`));
     record.apkHashes[impl] = sha(apk);
+    if (build && build.apkHashes[impl] !== record.apkHashes[impl]) throw new Error(`${apk} does not match build.json`);
     adb('install', '-r', apk);
   }
   adb('shell', 'svc', 'power', 'stayon', 'true');
   adb('shell', 'input', 'keyevent', 'KEYCODE_WAKEUP');
+  // Android pauses WebViews behind the lock screen. This dismisses a swipe screen, never a PIN.
+  adb('shell', 'wm', 'dismiss-keyguard');
+  await wait(2000);
+  if (/isKeyguardShowing=true/.test(adb('shell', 'dumpsys', 'window'))) throw new Error('Unlock the phone, then run this again');
   save();
   for (const stage of plan) {
     const missing = (stage.needs ?? []).filter((n) => failed.has(n));

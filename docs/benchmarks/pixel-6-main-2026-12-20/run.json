@@ -1,0 +1,270 @@
+{
+  "id": "pixel-6-1797757122",
+  "started": "2026-12-20T08:58:42.523Z",
+  "complete": true,
+  "device": {
+    "model": "Pixel 6",
+    "android": "16",
+    "sdk": "36",
+    "build": "BP3A.250905.014",
+    "abi": "arm64-v8a",
+    "webview": "com.google.android.webview, 159.0.8154.107",
+    "refreshHz": "90.0"
+  },
+  "protocol": {
+    "reboots": false,
+    "skinTargetC": 37,
+    "usbPowered": true
+  },
+  "build": {
+    "commit": "9373f92210c0f2a135c91c447d2cafb4d3240367",
+    "built": "2026-12-20T08:54:25.427Z",
+    "apkHashes": {
+      "classic": "ec252a948de6b55a171b6bd45814f5728bbfc391f54739a86405c03bb8f0bdd3",
+      "sqlite": "52c5807c319464a82d38e2708d67aba40ff09ba7bfc8c6190dc3b8205744ecc0"
+    }
+  },
+  "apkHashes": {
+    "classic": "ec252a948de6b55a171b6bd45814f5728bbfc391f54739a86405c03bb8f0bdd3",
+    "sqlite": "52c5807c319464a82d38e2708d67aba40ff09ba7bfc8c6190dc3b8205744ecc0"
+  },
+  "boot": "f16e94e4-6a76-4dc9-bcb0-085662cf0ba6",
+  "start": {
+    "thermal": {
+      "status": 0,
+      "skinC": 32.00104
+    },
+    "battery": {
+      "level": 100,
+      "tempC": 29.7
+    }
+  },
+  "stages": [
+    {
+      "name": "smoke",
+      "started": "2026-12-20T08:58:52.504Z",
+      "status": "done",
+      "exit": 0,
+      "minutes": 1.4,
+      "thermal": {
+        "status": 0,
+        "skinC": 34.0055
+      },
+      "battery": {
+        "level": 100,
+        "tempC": 30
+      }
+    },
+    {
+      "name": "empty-shapes",
+      "started": "2026-12-20T09:00:15.322Z",
+      "status": "done",
+      "exit": 0,
+      "minutes": 3.6,
+      "thermal": {
+        "status": 0,
+        "skinC": 34.42424
+      },
+      "battery": {
+        "level": 100,
+        "tempC": 31.8
+      }
+    },
+    {
+      "name": "shapes",
+      "started": "2026-12-20T09:03:52.076Z",
+      "status": "done",
+      "exit": 0,
+      "minutes": 10.7,
+      "thermal": {
+        "status": 0,
+        "skinC": 36.94148
+      },
+      "battery": {
+        "level": 100,
+        "tempC": 35.6
+      }
+    },
+    {
+      "name": "code-control",
+      "started": "2026-12-20T09:14:33.130Z",
+      "status": "done",
+      "exit": 0,
+      "minutes": 1.5,
+      "thermal": {
+        "status": 0,
+        "skinC": 38.69675
+      },
+      "battery": {
+        "level": 100,
+        "tempC": 35.7
+      }
+    },
+    {
+      "name": "floors",
+      "started": "2026-12-20T09:16:02.089Z",
+      "status": "done",
+      "exit": 0,
+      "minutes": 2.4,
+      "thermal": {
+        "status": 1,
+        "skinC": 38.53376
+      },
+      "battery": {
+        "level": 100,
+        "tempC": 36.7
+      }
+    },
+    {
+      "name": "empty-lists",
+      "started": "2026-12-20T09:18:23.336Z",
+      "status": "done",
+      "exit": 0,
+      "minutes": 3.7,
+      "thermal": {
+        "status": 1,
+        "skinC": 37.904964
+      },
+      "battery": {
+        "level": 100,
+        "tempC": 36.8
+      }
+    },
+    {
+      "name": "render-commit",
+      "started": "2026-12-20T09:22:03.430Z",
+      "status": "done",
+      "exit": 0,
+      "minutes": 0.7,
+      "thermal": {
+        "status": 1,
+        "skinC": 38.199
+      },
+      "battery": {
+        "level": 100,
+        "tempC": 37.2
+      }
+    },
+    {
+      "name": "lists",
+      "started": "2026-12-20T09:22:42.876Z",
+      "status": "done",
+      "exit": 0,
+      "minutes": 15.9,
+      "thermal": {
+        "status": 0,
+        "skinC": 36.945004
+      },
+      "battery": {
+        "level": 100,
+        "tempC": 36.1
+      }
+    },
+    {
+      "name": "persistence",
+      "started": "2026-12-20T09:38:36.285Z",
+      "status": "done",
+      "exit": 0,
+      "minutes": 29.7,
+      "thermal": {
+        "status": 0,
+        "skinC": 36.928642
+      },
+      "battery": {
+        "level": 100,
+        "tempC": 35.6
+      }
+    },
+    {
+      "name": "persistence-report",
+      "started": "2026-12-20T10:08:19.648Z",
+      "status": "done",
+      "exit": 0,
+      "minutes": 0,
+      "thermal": {
+        "status": 0,
+        "skinC": 36.928642
+      },
+      "battery": {
+        "level": 100,
+        "tempC": 35.6
+      }
+    },
+    {
+      "name": "commit-probe",
+      "started": "2026-12-20T10:08:20.094Z",
+      "status": "done",
+      "exit": 0,
+      "minutes": 0.1,
+      "thermal": {
+        "status": 0,
+        "skinC": 37.00056
+      },
+      "battery": {
+        "level": 100,
+        "tempC": 35.6
+      }
+    },
+    {
+      "name": "commit-ladder",
+      "started": "2026-12-20T10:08:24.687Z",
+      "status": "done",
+      "exit": 0,
+      "minutes": 0.2,
+      "thermal": {
+        "status": 0,
+        "skinC": 37.004242
+      },
+      "battery": {
+        "level": 100,
+        "tempC": 35.6
+      }
+    },
+    {
+      "name": "render-bridge",
+      "started": "2026-12-20T10:08:35.551Z",
+      "status": "done",
+      "exit": 0,
+      "minutes": 0.1,
+      "thermal": {
+        "status": 0,
+        "skinC": 37.02976
+      },
+      "battery": {
+        "level": 100,
+        "tempC": 35.6
+      }
+    },
+    {
+      "name": "seed-ladder",
+      "started": "2026-12-20T10:08:43.258Z",
+      "status": "done",
+      "exit": 0,
+      "minutes": 2.8,
+      "thermal": {
+        "status": 0,
+        "skinC": 36.788284
+      },
+      "battery": {
+        "level": 100,
+        "tempC": 35.6
+      }
+    },
+    {
+      "name": "pss-timeline",
+      "started": "2026-12-20T10:11:31.862Z",
+      "status": "done",
+      "exit": 0,
+      "minutes": 0.3,
+      "thermal": {
+        "status": 0,
+        "skinC": 36.74696
+      },
+      "battery": {
+        "level": 100,
+        "tempC": 35.4
+      }
+    }
+  ],
+  "finished": "2026-12-20T10:11:54.255Z"
+}

@@ -1,0 +1,14 @@
+2026-12-20T08:55:34.820Z 1 classic flat 5000
+node:internal/modules/run_main:111
+    triggerUncaughtException(
+    ^
+
+page.waitForFunction: Timeout 120000ms exceeded.
+    at waitForHarnessReady (C:\Development\ngrx-sqlite-store-main\tools\shapes-lifecycle.mjs:20:14)
+    at trial (C:\Development\ngrx-sqlite-store-main\benchmarks\persistence\android.mjs:98:11)
+    at async file:///C:/Development/ngrx-sqlite-store-main/benchmarks/persistence/android.mjs:149:31 {
+  log: [],
+  name: 'TimeoutError'
+}
+
+Node.js v26.15.1

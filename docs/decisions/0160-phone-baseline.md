@@ -18,3 +18,12 @@ Every earlier result came from a dedicated emulator that is cold-booted between 
 ## Outcome
 
 The Pixel 6 run completed all 15 stages: [results](../benchmarks/pixel-6-baseline-2026-12-20/README.md). Lists: 12 PASS, 14 PLATFORM-BOUND, 3 CODE-BOUND, 4 FAIL. Flat objects and workflow: 55 PLATFORM-BOUND, 31 FAIL. The emulator limits accepted in earlier ADRs were not extended to the phone. The phone also has a newer Android and WebView, so differences are not due to hardware alone.
+
+## Repeat run from `main`
+
+`tools/android-build-apks.mjs` now builds both apps from the current commit, and the phone script uses that build by default. Built from `9373f92`, every executable file matched the first run's apps; only line endings in two text files differed.
+
+- The first attempt stopped in its first stage because the phone was on its lock screen, where Android pauses WebViews: [partial data](../benchmarks/pixel-6-main-2026-12-20-locked/README.md). The script now dismisses a swipe screen and stops if the phone is still locked.
+- The [second attempt](../benchmarks/pixel-6-main-2026-12-20/README.md) completed all 15 stages. Lists: 11 PASS, 14 PLATFORM-BOUND, 3 CODE-BOUND, 5 FAIL. Flat objects and workflow: 54 PLATFORM-BOUND, 32 FAIL.
+- The two complete runs agree on 108 of 119 verdicts. The other 11 moved in both directions with the same app code, so treat a single changed verdict as run-to-run variation.
+- `.gitattributes` keeps the phone data's exact bytes, because the report checks it by hash.

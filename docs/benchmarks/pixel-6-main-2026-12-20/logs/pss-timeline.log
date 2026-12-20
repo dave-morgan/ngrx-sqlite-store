@@ -1,0 +1,7 @@
+sqlite t+ 1122ms Java Heap=24.1 Native Heap=38.8 Code=33.6 Stack=2.1 Graphics=78.8 Private Other=12.9 System=38.4 TOTAL PSS=228.7
+sqlite t+ 1237ms Java Heap=11.8 Native Heap=39.6 Code=33.4 Stack=2.1 Graphics=77.6 Private Other=14.5 System=38.2 TOTAL PSS=217.2
+sqlite t+ 1341ms Java Heap=11.5 Native Heap=39.6 Code=33.4 Stack=2.1 Graphics=77.6 Private Other=14.5 System=38.2 TOTAL PSS=216.9
+sqlite t+ 2154ms Java Heap=11.5 Native Heap=39.6 Code=33.4 Stack=2.1 Graphics=71.8 Private Other=14.3 System=38.2 TOTAL PSS=210.9
+sqlite t+ 4186ms Java Heap=11.5 Native Heap=39.5 Code=33.4 Stack=2.1 Graphics=71.6 Private Other=14.4 System=38.2 TOTAL PSS=210.7
+sqlite t+ 8191ms Java Heap=11.5 Native Heap=39.5 Code=33.4 Stack=2.1 Graphics=71.6 Private Other=14.2 System=38.2 TOTAL PSS=210.5
+sqlite t+15223ms Java Heap=11.5 Native Heap=39.5 Code=33.3 Stack=2.0 Graphics=71.6 Private Other=14.2 System=38.3 TOTAL PSS=210.4

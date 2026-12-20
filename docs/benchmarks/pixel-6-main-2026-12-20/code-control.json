@@ -1,0 +1,319 @@
+{
+  "workload": {
+    "togglesBeforeNotes": 30,
+    "toggleGapMs": 20
+  },
+  "date": "2026-12-20",
+  "session": "pixel-6-1797757122",
+  "device": "Pixel 6",
+  "sdkLevel": "36",
+  "webview": "com.google.android.webview, 159.0.8154.107",
+  "apkHashes": {
+    "classic": "ec252a948de6b55a171b6bd45814f5728bbfc391f54739a86405c03bb8f0bdd3",
+    "sqlite": "52c5807c319464a82d38e2708d67aba40ff09ba7bfc8c6190dc3b8205744ecc0"
+  },
+  "size": 1000,
+  "trials": 5,
+  "results": [
+    {
+      "kind": "workload-code",
+      "impl": "classic",
+      "size": 1000,
+      "trial": 1,
+      "point": "todos",
+      "heapMb": 4.619548797607422,
+      "codeMb": 1.9227867126464844,
+      "dataMb": 2.2284889221191406
+    },
+    {
+      "kind": "workload-code",
+      "impl": "classic",
+      "size": 1000,
+      "trial": 1,
+      "point": "notes",
+      "heapMb": 5.166481018066406,
+      "codeMb": 2.3937034606933594,
+      "dataMb": 2.2496871948242188
+    },
+    {
+      "kind": "workload-code",
+      "impl": "classic",
+      "size": 1000,
+      "trial": 1,
+      "point": "relaunch",
+      "heapMb": 4.573337554931641,
+      "codeMb": 1.8875579833984375,
+      "dataMb": 2.223339080810547
+    },
+    {
+      "kind": "workload-code",
+      "impl": "sqlite",
+      "size": 1000,
+      "trial": 1,
+      "point": "todos",
+      "heapMb": 5.490482330322266,
+      "codeMb": 2.860523223876953,
+      "dataMb": 2.1076011657714844
+    },
+    {
+      "kind": "workload-code",
+      "impl": "sqlite",
+      "size": 1000,
+      "trial": 1,
+      "point": "notes",
+      "heapMb": 6.202877044677734,
+      "codeMb": 3.482769012451172,
+      "dataMb": 2.1367950439453125
+    },
+    {
+      "kind": "workload-code",
+      "impl": "sqlite",
+      "size": 1000,
+      "trial": 1,
+      "point": "relaunch",
+      "heapMb": 5.031593322753906,
+      "codeMb": 2.4658584594726562,
+      "dataMb": 2.0897216796875
+    },
+    {
+      "kind": "workload-code",
+      "impl": "sqlite",
+      "size": 1000,
+      "trial": 2,
+      "point": "todos",
+      "heapMb": 5.459785461425781,
+      "codeMb": 2.8355865478515625,
+      "dataMb": 2.1020660400390625
+    },
+    {
+      "kind": "workload-code",
+      "impl": "sqlite",
+      "size": 1000,
+      "trial": 2,
+      "point": "notes",
+      "heapMb": 6.206653594970703,
+      "codeMb": 3.4778404235839844,
+      "dataMb": 2.141571044921875
+    },
+    {
+      "kind": "workload-code",
+      "impl": "sqlite",
+      "size": 1000,
+      "trial": 2,
+      "point": "relaunch",
+      "heapMb": 5.031414031982422,
+      "codeMb": 2.4656753540039062,
+      "dataMb": 2.0897254943847656
+    },
+    {
+      "kind": "workload-code",
+      "impl": "classic",
+      "size": 1000,
+      "trial": 2,
+      "point": "todos",
+      "heapMb": 4.625560760498047,
+      "codeMb": 1.9278335571289062,
+      "dataMb": 2.229480743408203
+    },
+    {
+      "kind": "workload-code",
+      "impl": "classic",
+      "size": 1000,
+      "trial": 2,
+      "point": "notes",
+      "heapMb": 5.169410705566406,
+      "codeMb": 2.3959083557128906,
+      "dataMb": 2.2506790161132812
+    },
+    {
+      "kind": "workload-code",
+      "impl": "classic",
+      "size": 1000,
+      "trial": 2,
+      "point": "relaunch",
+      "heapMb": 4.573299407958984,
+      "codeMb": 1.8876266479492188,
+      "dataMb": 2.223339080810547
+    },
+    {
+      "kind": "workload-code",
+      "impl": "classic",
+      "size": 1000,
+      "trial": 3,
+      "point": "todos",
+      "heapMb": 4.618682861328125,
+      "codeMb": 1.9221382141113281,
+      "dataMb": 2.2284889221191406
+    },
+    {
+      "kind": "workload-code",
+      "impl": "classic",
+      "size": 1000,
+      "trial": 3,
+      "point": "notes",
+      "heapMb": 5.164714813232422,
+      "codeMb": 2.392314910888672,
+      "dataMb": 2.2496871948242188
+    },
+    {
+      "kind": "workload-code",
+      "impl": "classic",
+      "size": 1000,
+      "trial": 3,
+      "point": "relaunch",
+      "heapMb": 4.574192047119141,
+      "codeMb": 1.8877105712890625,
+      "dataMb": 2.223926544189453
+    },
+    {
+      "kind": "workload-code",
+      "impl": "sqlite",
+      "size": 1000,
+      "trial": 3,
+      "point": "todos",
+      "heapMb": 5.4955902099609375,
+      "codeMb": 2.8660812377929688,
+      "dataMb": 2.1071434020996094
+    },
+    {
+      "kind": "workload-code",
+      "impl": "sqlite",
+      "size": 1000,
+      "trial": 3,
+      "point": "notes",
+      "heapMb": 6.222412109375,
+      "codeMb": 3.4996109008789062,
+      "dataMb": 2.1393165588378906
+    },
+    {
+      "kind": "workload-code",
+      "impl": "sqlite",
+      "size": 1000,
+      "trial": 3,
+      "point": "relaunch",
+      "heapMb": 5.031524658203125,
+      "codeMb": 2.465789794921875,
+      "dataMb": 2.0897216796875
+    },
+    {
+      "kind": "workload-code",
+      "impl": "sqlite",
+      "size": 1000,
+      "trial": 4,
+      "point": "todos",
+      "heapMb": 5.466846466064453,
+      "codeMb": 2.841114044189453,
+      "dataMb": 2.1011619567871094
+    },
+    {
+      "kind": "workload-code",
+      "impl": "sqlite",
+      "size": 1000,
+      "trial": 4,
+      "point": "notes",
+      "heapMb": 6.215049743652344,
+      "codeMb": 3.4884719848632812,
+      "dataMb": 2.1387367248535156
+    },
+    {
+      "kind": "workload-code",
+      "impl": "sqlite",
+      "size": 1000,
+      "trial": 4,
+      "point": "relaunch",
+      "heapMb": 5.031620025634766,
+      "codeMb": 2.46588134765625,
+      "dataMb": 2.0897254943847656
+    },
+    {
+      "kind": "workload-code",
+      "impl": "classic",
+      "size": 1000,
+      "trial": 4,
+      "point": "todos",
+      "heapMb": 4.61865234375,
+      "codeMb": 1.9221076965332031,
+      "dataMb": 2.2284889221191406
+    },
+    {
+      "kind": "workload-code",
+      "impl": "classic",
+      "size": 1000,
+      "trial": 4,
+      "point": "notes",
+      "heapMb": 5.164745330810547,
+      "codeMb": 2.392314910888672,
+      "dataMb": 2.2497177124023438
+    },
+    {
+      "kind": "workload-code",
+      "impl": "classic",
+      "size": 1000,
+      "trial": 4,
+      "point": "relaunch",
+      "heapMb": 4.573268890380859,
+      "codeMb": 1.8874893188476562,
+      "dataMb": 2.223339080810547
+    },
+    {
+      "kind": "workload-code",
+      "impl": "classic",
+      "size": 1000,
+      "trial": 5,
+      "point": "todos",
+      "heapMb": 4.619503021240234,
+      "codeMb": 1.9221076965332031,
+      "dataMb": 2.229480743408203
+    },
+    {
+      "kind": "workload-code",
+      "impl": "classic",
+      "size": 1000,
+      "trial": 5,
+      "point": "notes",
+      "heapMb": 5.165447235107422,
+      "codeMb": 2.392253875732422,
+      "dataMb": 2.2506790161132812
+    },
+    {
+      "kind": "workload-code",
+      "impl": "classic",
+      "size": 1000,
+      "trial": 5,
+      "point": "relaunch",
+      "heapMb": 4.573368072509766,
+      "codeMb": 1.887603759765625,
+      "dataMb": 2.223339080810547
+    },
+    {
+      "kind": "workload-code",
+      "impl": "sqlite",
+      "size": 1000,
+      "trial": 5,
+      "point": "todos",
+      "heapMb": 5.496349334716797,
+      "codeMb": 2.8661727905273438,
+      "dataMb": 2.107208251953125
+    },
+    {
+      "kind": "workload-code",
+      "impl": "sqlite",
+      "size": 1000,
+      "trial": 5,
+      "point": "notes",
+      "heapMb": 6.2192535400390625,
+      "codeMb": 3.499134063720703,
+      "dataMb": 2.136402130126953
+    },
+    {
+      "kind": "workload-code",
+      "impl": "sqlite",
+      "size": 1000,
+      "trial": 5,
+      "point": "relaunch",
+      "heapMb": 4.970073699951172,
+      "codeMb": 2.4658584594726562,
+      "dataMb": 2.0282020568847656
+    }
+  ]
+}

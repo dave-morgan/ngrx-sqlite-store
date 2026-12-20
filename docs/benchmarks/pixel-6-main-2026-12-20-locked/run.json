@@ -1,0 +1,175 @@
+{
+  "id": "pixel-6-1797756924",
+  "started": "2026-12-20T08:55:24.126Z",
+  "complete": false,
+  "device": {
+    "model": "Pixel 6",
+    "android": "16",
+    "sdk": "36",
+    "build": "BP3A.250905.014",
+    "abi": "arm64-v8a",
+    "webview": "com.google.android.webview, 159.0.8154.107",
+    "refreshHz": "90.0"
+  },
+  "protocol": {
+    "reboots": false,
+    "skinTargetC": 37,
+    "usbPowered": true
+  },
+  "build": {
+    "commit": "9373f92210c0f2a135c91c447d2cafb4d3240367",
+    "built": "2026-12-20T08:54:25.427Z",
+    "apkHashes": {
+      "classic": "ec252a948de6b55a171b6bd45814f5728bbfc391f54739a86405c03bb8f0bdd3",
+      "sqlite": "52c5807c319464a82d38e2708d67aba40ff09ba7bfc8c6190dc3b8205744ecc0"
+    }
+  },
+  "apkHashes": {
+    "classic": "ec252a948de6b55a171b6bd45814f5728bbfc391f54739a86405c03bb8f0bdd3",
+    "sqlite": "52c5807c319464a82d38e2708d67aba40ff09ba7bfc8c6190dc3b8205744ecc0"
+  },
+  "boot": "f16e94e4-6a76-4dc9-bcb0-085662cf0ba6",
+  "start": {
+    "thermal": {
+      "status": 0,
+      "skinC": 31.387201
+    },
+    "battery": {
+      "level": 100,
+      "tempC": 29.3
+    }
+  },
+  "stages": [
+    {
+      "name": "smoke",
+      "started": "2026-12-20T08:55:31.771Z",
+      "status": "failed",
+      "exit": 1,
+      "minutes": 2.1,
+      "thermal": {
+        "status": 0,
+        "skinC": 32.101322
+      },
+      "battery": {
+        "level": 100,
+        "tempC": 29.5
+      }
+    },
+    {
+      "name": "empty-shapes",
+      "started": "2026-12-20T08:57:37.677Z",
+      "status": "skipped",
+      "because": [
+        "smoke"
+      ]
+    },
+    {
+      "name": "shapes",
+      "started": "2026-12-20T08:57:37.677Z",
+      "status": "skipped",
+      "because": [
+        "empty-shapes"
+      ]
+    },
+    {
+      "name": "code-control",
+      "started": "2026-12-20T08:57:37.678Z",
+      "status": "skipped",
+      "because": [
+        "smoke"
+      ]
+    },
+    {
+      "name": "floors",
+      "started": "2026-12-20T08:57:37.684Z",
+      "status": "skipped",
+      "because": [
+        "smoke"
+      ]
+    },
+    {
+      "name": "empty-lists",
+      "started": "2026-12-20T08:57:37.685Z",
+      "status": "skipped",
+      "because": [
+        "smoke"
+      ]
+    },
+    {
+      "name": "render-commit",
+      "started": "2026-12-20T08:57:37.685Z",
+      "status": "skipped",
+      "because": [
+        "smoke"
+      ]
+    },
+    {
+      "name": "lists",
+      "started": "2026-12-20T08:57:37.685Z",
+      "status": "skipped",
+      "because": [
+        "code-control",
+        "floors",
+        "empty-lists",
+        "render-commit"
+      ]
+    },
+    {
+      "name": "persistence",
+      "started": "2026-12-20T08:57:37.686Z",
+      "status": "skipped",
+      "because": [
+        "smoke"
+      ]
+    },
+    {
+      "name": "persistence-report",
+      "started": "2026-12-20T08:57:37.686Z",
+      "status": "skipped",
+      "because": [
+        "persistence"
+      ]
+    },
+    {
+      "name": "commit-probe",
+      "started": "2026-12-20T08:57:37.693Z",
+      "status": "skipped",
+      "because": [
+        "smoke"
+      ]
+    },
+    {
+      "name": "commit-ladder",
+      "started": "2026-12-20T08:57:37.701Z",
+      "status": "skipped",
+      "because": [
+        "smoke"
+      ]
+    },
+    {
+      "name": "render-bridge",
+      "started": "2026-12-20T08:57:37.707Z",
+      "status": "skipped",
+      "because": [
+        "smoke"
+      ]
+    },
+    {
+      "name": "seed-ladder",
+      "started": "2026-12-20T08:57:37.708Z",
+      "status": "skipped",
+      "because": [
+        "smoke"
+      ]
+    },
+    {
+      "name": "pss-timeline",
+      "started": "2026-12-20T08:57:37.708Z",
+      "status": "skipped",
+      "because": [
+        "smoke"
+      ]
+    }
+  ],
+  "finished": "2026-12-20T08:57:40.528Z"
+}

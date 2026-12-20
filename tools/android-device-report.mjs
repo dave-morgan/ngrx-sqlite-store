@@ -29,7 +29,8 @@ assert.equal(persistence.rows, 108);
 const complete = json(`${dir}/persistence/complete.json`);
 assert.equal(complete.samples, sha(`${dir}/persistence/samples.jsonl`));
 assert.equal(complete.start, sha(`${dir}/persistence/start.json`));
-for (const source of [lists.apkHashes, emuLists.apkHashes, persistence.hashes, emuPersistence.hashes, json(`${dir}/shapes.provenance.json`).apkHashes])
+// A run of a fresh build (build.json) has its own hashes; otherwise the builds must match the emulator's.
+for (const source of [lists.apkHashes, persistence.hashes, json(`${dir}/shapes.provenance.json`).apkHashes, ...(run.build ? [run.build.apkHashes] : [emuLists.apkHashes, emuPersistence.hashes])])
   for (const impl of ['classic', 'sqlite']) assert.equal(source[impl], run.apkHashes[impl]);
 for (const c of ['code-control', 'floors', 'empty-lists', 'render-commit']) assert.equal(json(`${dir}/${c}.json`).session, run.id);
 // Means recomputed from the raw rows.
@@ -60,7 +61,7 @@ const md = `# ${run.device.model} baseline (${run.started.slice(0, 10)})
 
 Every stage of \`tools/android-device-baseline.mjs\` completed in ${n(minutes, 0)} minutes on a physical
 ${run.device.model}: Android ${run.device.android}, WebView ${run.device.webview.split(', ')[1]}, ${n(+run.device.refreshHz, 0)} Hz screen, USB power.
-The app builds are byte-identical to the last emulator runs, which are shown beside it.
+${run.build ? `The apps were built from commit \`${run.build.commit.slice(0, 7)}\`. The last emulator results, from earlier builds, are shown beside it.` : 'The app builds are byte-identical to the last emulator runs, which are shown beside it.'}
 
 | Verdicts | ${run.device.model} | Emulator |
 | --- | --- | --- |

@@ -27,14 +27,16 @@ const port=19387;
 const adb = (...args) => execFileSync(join(process.env.ANDROID_HOME,'platform-tools/adb.exe'),['-s',config.serial,...args],
   {encoding:'utf8',timeout:60000,windowsHide:true}).trim();
 const base='dev.ngrxsqlite.harness';
-const hashes=read('.tmp/phase17/accept-provenance.json').apkHashes;
+// BENCH_APK_DIR: a folder made by tools/android-build-apks.mjs, instead of the frozen phase 17 builds.
+const apkDir = process.env.BENCH_APK_DIR ?? '.tmp/phase17/apks';
+const hashes=read(process.env.BENCH_APK_DIR ? join(apkDir,'build.json') : '.tmp/phase17/accept-provenance.json').apkHashes;
 function verify() {
   if(config.physical) assert.equal(adb('shell','getprop','ro.product.model'),config.model);
   else assert.equal(adb('emu','avd','name').split(/\r+\n/)[0],config.avd);
   assert.equal(adb('shell','getprop','ro.build.version.sdk'),config.physical?config.sdk:'35');
   assert(adb('shell','dumpsys','webviewupdate').split('\n').find(l=>l.includes('Current WebView package')).includes(config.webviewVersion));
   for(const impl of ['classic','sqlite']) {
-    const apk='.tmp/phase17/apks/'+impl+'.apk';
+    const apk=join(apkDir,impl+'.apk');
     assert.equal(sha(apk),hashes[impl]);
     const installed=adb('shell','pm','path',base+'.'+impl);
     assert(/^package:\/data\/app\/[^\s]+\/base.apk$/.test(installed));

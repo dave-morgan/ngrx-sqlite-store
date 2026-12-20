@@ -1,0 +1,2 @@
+# Raw results are checked by hash, so keep their exact bytes.
+docs/benchmarks/pixel-6-*/** -text

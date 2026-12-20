@@ -1,0 +1,11 @@
+{"sqliteVersion":"3.53.3","coll":"todos","rows":50000,"scratch":{"journal":{"journal_mode":"wal"},"synchronous":{"synchronous":1},"cache":{"cache_size":-2000},"page":{"page_size":4096}},"store":{"journal":{"journal_mode":"wal"},"synchronous":{"synchronous":1},"cache":{"cache_size":-512},"page":{"page_size":4096}}}
+floor                      mean   2940.3 sd   263.3 calls 43 wire 10.60MB encode 360ms
+int-embed                  mean   2008.5 sd   118.2 calls 34 wire 8.29MB encode 208ms
+ent-string                 mean   2664.3 sd    86.8 calls 46 wire 11.21MB encode 288ms
+ent-embed                  mean   2279.9 sd   162.3 calls 36 wire 8.90MB encode 225ms
+ent-embed-order            mean   2258.6 sd    88.5 calls 36 wire 8.90MB encode 235ms
+production                 mean   2734.7 sd   110.3 calls 36 wire 8.90MB encode 253ms
+ent-string-order-expr      mean   3055.4 sd    72.7 calls 46 wire 11.21MB encode 275ms
+ent-string-order-cols      mean   3149.2 sd    81.0 calls 48 wire 11.82MB encode 373ms
+ent-embed-order-cols       mean   2693.8 sd   119.0 calls 39 wire 9.51MB encode 355ms
+entrow-embed-order-expr    mean   2614.8 sd   118.8 calls 36 wire 8.90MB encode 236ms

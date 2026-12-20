@@ -167,18 +167,18 @@ The charts above come from an Android 15 (API 35) emulator running production we
 
 ### On a Pixel 6
 
-The same builds on a physical Pixel 6 (Android 16, averages of five runs):
+The `main` branch built and run on a physical Pixel 6 (Android 16, averages of five runs, 20 December 2026):
 
 | With 50,000 items | Classic NgRx | This store |
 | --- | ---: | ---: |
-| Change one item, typical time to screen | 35 ms | 11 ms |
-| JavaScript memory, list open | 18.5 MiB | 5.6 MiB |
-| First start, including creating the data | 0.33 s | 1.15 s |
-| Reopen the app | 0.44 s | 0.46 s |
+| Change one item, typical time to screen | 35 ms | 10 ms |
+| JavaScript memory, list open | 18.5 MiB | 5.5 MiB |
+| First start, including creating the data | 0.30 s | 1.13 s |
+| Reopen the app | 0.41 s | 0.46 s |
 
-With 1,000 items, classic NgRx is faster: 4 ms against 11 ms to change one item, because this store saves each change before showing it. [Full Pixel 6 results](docs/benchmarks/pixel-6-baseline-2026-12-20/README.md), including the checks it missed.
+With 1,000 items, classic NgRx is faster: 4 ms against 10 ms to change one item, because this store saves each change before showing it. [Full Pixel 6 results](docs/benchmarks/pixel-6-main-2026-12-20/README.md), including the 37 of 119 checks it missed. An [earlier run](docs/benchmarks/pixel-6-baseline-2026-12-20/README.md) of the same app code the same day missed 35 and agreed on 108 of the 119.
 
-To measure your own phone, connect it with USB debugging on and run `node tools/android-device-baseline.mjs --serial <serial> --apks <folder with classic.apk and sqlite.apk>`. It takes about 90 minutes.
+To measure your own phone, connect it with USB debugging on, unlock it, then run `npm ci` here and in `benchmarks/persistence`, `node tools/android-build-apks.mjs`, and `node tools/android-device-baseline.mjs --serial <serial>`. The last step takes about 90 minutes.
 
 ## Testing
 

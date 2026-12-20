@@ -1,0 +1,4 @@
+commit, no DOM change      p50   12.3 p95   22.0 mean   11.9
+commit after DOM change    p50    9.0 p95   13.6 mean    8.6
+echo, no DOM change        p50    8.8 p95   12.0 mean    8.5
+echo after DOM change      p50    3.9 p95    7.0 mean    4.2

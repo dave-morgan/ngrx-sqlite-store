@@ -215,3 +215,4 @@ Rule for every decision: add an ADR (context, decision, consequences) and a row 
 | [0156](0156-phase17b-resource-work.md) | Reduce bridge, selector, flat-object and scheduling work and verify the resource contracts | Agent | 2026-12-17 | Four candidates rejected, resource checks adopted |
 | [0157](0157-persistence-comparison.md) | Compare classic, SQL, ORM, key/value and hybrid writes through the same Android UI | Agent | 2026-12-17 | Diagnostic |
 | [0158](0158-workflow-read-and-append.md) | Reduce transaction root transport and immutable array append work | Agent | 2026-12-19 | Both candidates rejected, behavior tests and TLC isolation retained |
+| [0159](0159-setup-command.md) | Setup command that installs the packed store and edits imports; classic handlers keep working through `onState as on`; resolves Q15 | Agent | 2026-12-20 | Accepted |

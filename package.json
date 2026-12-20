@@ -1,6 +1,7 @@
 {
   "name": "ngrx-sqlite-store",
   "version": "0.0.0",
+  "license": "MIT",
   "scripts": {
     "ng": "ng",
     "start": "ng serve",
@@ -11,6 +12,8 @@
     "verify:formal": "node formal/check.mjs && lean -DwarningAsError=true formal/Contracts.lean",
     "spikes": "node projects/ngrx-sqlite-store/spikes/run.mjs",
     "test:harness": "ng test harness --watch=false",
+    "setup": "node tools/setup.mjs",
+    "docs:charts": "node tools/readme-charts.mjs",
     "build:lib": "ng build ngrx-sqlite-store",
     "harness:classic": "ng serve harness -c classic --port 4301",
     "harness:sqlite": "ng serve harness -c sqlite --port 4302",

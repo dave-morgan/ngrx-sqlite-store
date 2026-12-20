@@ -61,10 +61,11 @@ Can small UI slices stay fully in memory with classic sync reducers?
 - Proposed targets (to confirm on a mid-range Android device): dispatch â†’ selector emission p95 < 16 ms for a single-row change; JS heap with 50k entities and one visible list of 50 < 20% of classic; cold start to first eager emission < 300 ms.
 - Resolves when: the phase 9 benchmark harness runs on a real device.
 
-### Q15. Path alias `@ngrx/store` â†’ this package. Status: **Open**
-- Our library imports the real `@ngrx/store` for tokens (ADR-0010). A global alias could redirect those imports to us.
-- Options: (a) verify that esbuild's tsconfig `paths` don't apply inside `node_modules` (likely) and ship the library prebuilt in `node_modules`; (b) ship an internal re-export of the needed tokens via a separate specifier; (c) recommend changing imports only.
-- Resolves when: tested in a sample app with a published (packed) build of the library.
+### Q15. Path alias `@ngrx/store` → this package. Status: **Resolved → ADR-0159**
+Change imports, with the setup command doing the work. A packed build was tested in a
+separate Angular 22 app. A global path alias stays unsupported and untested, because the
+library imports the real `@ngrx/store` for its tokens (ADR-0010).
+See [ADR-0159](decisions/0159-setup-command.md).
 
 ### Q16. Aggregates over large collections. Status: **Resolved â†’ ADR-0027**
 Selectors derived from `selectAll` materialize and pin the whole collection (found while designing the phase 9 benchmark). Counts, pages and filters move into SQL as query selectors.

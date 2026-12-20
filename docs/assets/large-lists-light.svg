@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 344" width="840" height="344" role="img" aria-labelledby="t d" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif">
+<title id="t">Large lists</title><desc id="d">Memory and tap time for lists of 1,000, 10,000 and 50,000 items. The same values are in the README table.</desc>
+<rect width="840" height="344" rx="12" fill="#ffffff"/>
+<text x="28" y="38" fill="#191919" font-size="20" font-weight="600" text-anchor="start">Large lists: flat memory, steady taps</text>
+<circle cx="33" cy="63" r="5" fill="#257de0"/>
+<text x="46" y="68" fill="#191919" font-size="14" font-weight="400" text-anchor="start">NgRx SQLite</text>
+<circle cx="158.4" cy="63" r="5" fill="#f47230"/>
+<text x="171.4" y="68" fill="#191919" font-size="14" font-weight="400" text-anchor="start">Classic NgRx (memory only)</text>
+<text x="28" y="106" fill="#191919" font-size="14" font-weight="600" text-anchor="start">JavaScript memory after loading (MiB)</text>
+<path d="M58 300H392" stroke="#e6e6e6"/>
+<text x="50" y="304" fill="#666666" font-size="12" font-weight="400" text-anchor="end">0</text>
+<path d="M58 260H392" stroke="#e6e6e6"/>
+<text x="50" y="264" fill="#666666" font-size="12" font-weight="400" text-anchor="end">5</text>
+<path d="M58 220H392" stroke="#e6e6e6"/>
+<text x="50" y="224" fill="#666666" font-size="12" font-weight="400" text-anchor="end">10</text>
+<path d="M58 180H392" stroke="#e6e6e6"/>
+<text x="50" y="184" fill="#666666" font-size="12" font-weight="400" text-anchor="end">15</text>
+<path d="M58 140H392" stroke="#e6e6e6"/>
+<text x="50" y="144" fill="#666666" font-size="12" font-weight="400" text-anchor="end">20</text>
+<path d="M87 300v-39.952q0 -4 4 -4h16q4 0 4 4v39.952z" fill="#257de0"/>
+<text x="99" y="249.048" fill="#191919" font-size="13" font-weight="400" text-anchor="middle">5.5</text>
+<path d="M117 300v-33.128q0 -4 4 -4h16q4 0 4 4v33.128z" fill="#f47230"/>
+<text x="129" y="255.872" fill="#191919" font-size="13" font-weight="400" text-anchor="middle">4.6</text>
+<text x="114" y="322" fill="#666666" font-size="13" font-weight="400" text-anchor="middle">1,000 items</text>
+<path d="M198 300v-40.208q0 -4 4 -4h16q4 0 4 4v40.208z" fill="#257de0"/>
+<text x="210" y="248.792" fill="#191919" font-size="13" font-weight="400" text-anchor="middle">5.5</text>
+<path d="M228 300v-52.42400000000001q0 -4 4 -4h16q4 0 4 4v52.42400000000001z" fill="#f47230"/>
+<text x="240" y="236.576" fill="#191919" font-size="13" font-weight="400" text-anchor="middle">7.1</text>
+<text x="225" y="322" fill="#666666" font-size="13" font-weight="400" text-anchor="middle">10,000 items</text>
+<path d="M309 300v-40.384q0 -4 4 -4h16q4 0 4 4v40.384z" fill="#257de0"/>
+<text x="321" y="248.61599999999999" fill="#191919" font-size="13" font-weight="400" text-anchor="middle">5.5</text>
+<path d="M339 300v-143.976q0 -4 4 -4h16q4 0 4 4v143.976z" fill="#f47230"/>
+<text x="351" y="145.024" fill="#191919" font-size="13" font-weight="400" text-anchor="middle">18.5</text>
+<text x="336" y="322" fill="#666666" font-size="13" font-weight="400" text-anchor="middle">50,000 items</text>
+<text x="448" y="106" fill="#191919" font-size="14" font-weight="600" text-anchor="start">Tap a to-do, typical time to update (ms)</text>
+<path d="M478 300H812" stroke="#e6e6e6"/>
+<text x="470" y="304" fill="#666666" font-size="12" font-weight="400" text-anchor="end">0</text>
+<path d="M478 246.66666666666669H812" stroke="#e6e6e6"/>
+<text x="470" y="250.66666666666669" fill="#666666" font-size="12" font-weight="400" text-anchor="end">10</text>
+<path d="M478 193.33333333333334H812" stroke="#e6e6e6"/>
+<text x="470" y="197.33333333333334" fill="#666666" font-size="12" font-weight="400" text-anchor="end">20</text>
+<path d="M478 140H812" stroke="#e6e6e6"/>
+<text x="470" y="144" fill="#666666" font-size="12" font-weight="400" text-anchor="end">30</text>
+<path d="M507 300v-74.61333333333333q0 -4 4 -4h16q4 0 4 4v74.61333333333333z" fill="#257de0"/>
+<text x="519" y="214.38666666666666" fill="#191919" font-size="13" font-weight="400" text-anchor="middle">14.7</text>
+<path d="M537 300v-10.400000000000002q0 -4 4 -4h16q4 0 4 4v10.400000000000002z" fill="#f47230"/>
+<text x="549" y="278.6" fill="#191919" font-size="13" font-weight="400" text-anchor="middle">2.7</text>
+<text x="534" y="322" fill="#666666" font-size="13" font-weight="400" text-anchor="middle">1,000 items</text>
+<path d="M618 300v-76.74666666666667q0 -4 4 -4h16q4 0 4 4v76.74666666666667z" fill="#257de0"/>
+<text x="630" y="212.25333333333333" fill="#191919" font-size="13" font-weight="400" text-anchor="middle">15.1</text>
+<path d="M648 300v-29.6q0 -4 4 -4h16q4 0 4 4v29.6z" fill="#f47230"/>
+<text x="660" y="259.4" fill="#191919" font-size="13" font-weight="400" text-anchor="middle">6.3</text>
+<text x="645" y="322" fill="#666666" font-size="13" font-weight="400" text-anchor="middle">10,000 items</text>
+<path d="M729 300v-66.82666666666667q0 -4 4 -4h16q4 0 4 4v66.82666666666667z" fill="#257de0"/>
+<text x="741" y="222.17333333333335" fill="#191919" font-size="13" font-weight="400" text-anchor="middle">13.3</text>
+<path d="M759 300v-143.41333333333333q0 -4 4 -4h16q4 0 4 4v143.41333333333333z" fill="#f47230"/>
+<text x="771" y="145.58666666666667" fill="#191919" font-size="13" font-weight="400" text-anchor="middle">27.6</text>
+<text x="756" y="322" fill="#666666" font-size="13" font-weight="400" text-anchor="middle">50,000 items</text>
+</svg>

@@ -1,156 +1,217 @@
-# NgrxSqliteStore
+# ngrx-sqlite-store
 
-Native apps can start SQLite recovery and schema checks before Angular bootstrap
-with `prewarmSqliteStore`; see the [startup API and adoption rules](projects/ngrx-sqlite-store/README.md#early-native-startup).
+Keep writing NgRx. Your state lives in SQLite on the device, so it survives a restart and large lists stay out of memory.
 
-## Performance (Phase 16)
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/flow-dark.svg">
+  <img alt="Dispatch an action, reduce it in a transaction, commit it to SQLite, then update selectors and effects." src="docs/assets/flow-light.svg">
+</picture>
 
-Latest verified acceptance: **16av (shapes) / 16L20 (lists)**, 2026-10-29. Full data is in [android-acceptance-16av-2026-10-29.json](docs/benchmarks/android-acceptance-16av-2026-10-29.json) and the decision is [ADR-0129](docs/decisions/0129-fresh-process-pipelined-open.md).
+Built for Angular 22, NgRx 22 and Capacitor 8 apps, mainly on Android. `Store`, effects, router-store and devtools keep working as they do today.
 
-### Method
-- **Device:** isolated Android 35 emulator (`emulator-5556`, WebView 154), release APKs.
-- **Pairing:** classic `@ngrx/store` and `ngrx-sqlite-store` run the same harness app. There are 5 paired, alternating trials per metric, with fresh matched controls in each session (ADR-0038, ADR-0128).
-- **Values:** each cell is a mean of trial medians/percentiles. Latency is in ms and memory in MB.
+> **Early release.** Version 0.0.1 is not on npm yet. It has been measured on an Android emulator, not on physical phones or iOS.
 
-Verdicts:
-- **PASS:** sqlite is within classic's mean + 1 SD.
-- **PLATFORM-BOUND (PB):** the extra cost fits within a measured store-free platform floor, such as the Capacitor bridge round trip plus repaint, or a SQLite commit (ADR-0084 / ADR-0093).
-- **CODE-BOUND (CB):** heap only; the extra is the library's own compiled code, measured with an empty-store control (ADR-0062).
-- **FAIL:** none of the above.
+## Quick start
 
-### Large entity lists (todos), classic vs sqlite
+You need an Angular 22 app that already uses `@ngrx/store` 22, with its changes committed.
 
-| Metric | 1k classic | 1k sqlite | 10k classic | 10k sqlite | 50k classic | 50k sqlite |
+```bash
+git clone https://github.com/dave-morgan/ngrx-sqlite-store.git
+cd ngrx-sqlite-store
+npm run setup -- ../my-app
+```
+
+That builds the store, installs it in your app and connects it. Your existing reducers keep their `(state, action)` form. Add `--dry-run` to see the changes first.
+
+Setup makes these changes, which you can review with `git diff`:
+
+| Change | Why |
+|---|---|
+| Installs the store, Capacitor, the SQLite plugin and browser support | The store needs them to run |
+| Moves some imports from `@ngrx/store` and `@ngrx/entity` | Reducers, selectors and entity adapters must work with SQLite |
+| Adds `sqlite-driver.ts` and passes it to your root store | Opens the database |
+| Copies `sql-wasm.wasm` to your app's assets | Runs SQLite in the browser during development |
+
+Setup lists anything it could not update. Tests that start the real store need a [test driver](#testing). Tests that use `provideMockStore` do not change.
+
+For Android, build your app and run `npx cap sync android`. If the app has no Android project yet, [add Capacitor](https://capacitorjs.com/docs/getting-started) first.
+
+### Just want to try it?
+
+```bash
+npm ci
+npm run harness:sqlite
+```
+
+Open <http://localhost:4302>, change something and reload. For the same app on classic NgRx, run `npm run harness:classic` and open <http://localhost:4301>.
+
+## Using it
+
+Components do not change:
+
+```ts
+todos = this.store.selectSignal(selectVisibleTodos);
+this.store.dispatch(TodoActions.toggle({ id }));
+```
+
+### Make large lists cheap
+
+Setup keeps your current selectors, and `selectAll` still loads the whole list. To get the memory savings shown below, ask SQLite for only the rows on screen:
+
+```ts
+const adapter = createEntityAdapter<Todo>({ query: { index: ['done'] } });
+const todos = adapter.query(todosFeature.selectTodosState);
+
+export const selectOpenCount = todos.count({ done: false });
+export const selectFirstPage = todos.page({ where: { done: false }, offset: 0, limit: 50 });
+```
+
+If your adapter is declared as `adapter: EntityAdapter<Todo>`, remove that type so TypeScript can see `query` and the transaction methods below.
+
+### Make large updates cheap
+
+A classic reducer loads its whole feature first. For a large feature, change the handler to read and write only what it needs. Import the store's own `on` for this:
+
+```ts
+import { on } from 'ngrx-sqlite-store';
+
+on(TodoActions.toggle, (tx, { id }) =>
+  adapter.mapOne(tx, { id, map: (todo) => ({ ...todo, done: !todo.done }) }),
+)
+```
+
+In a file that setup changed, `on` is an alias for `onState`, which is the classic form. You can use both in one reducer. The [memory guide](docs/guides/ram.md) has more.
+
+## Performance
+
+**It suits large lists and state that must survive a restart. It costs time on every change.** Classic NgRx only updates memory, so it is faster for small state.
+
+### Large lists
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/large-lists-dark.svg">
+  <img alt="Memory and tap time for 1,000, 10,000 and 50,000 items. Values are in the table below." src="docs/assets/large-lists-light.svg">
+</picture>
+
+With 50,000 items, the store used 70% less JavaScript memory than classic NgRx and updated a tapped item in about half the time. The first load of that list took about three times as long, because it also saves every item.
+
+<details>
+<summary>All the large-list numbers</summary>
+
+Each value is the mean of five runs, SQLite / classic.
+
+| Measure | 1,000 items | 10,000 items | 50,000 items |
+|---|---:|---:|---:|
+| JavaScript memory (MiB) | 5.5 / 4.6 | 5.5 / 7.1 | 5.5 / 18.5 |
+| Total app memory (MiB) | 235 / 223 | 243 / 230 | 241 / 243 |
+| Tap to update, typical (ms) | 14.7 / 2.7 | 15.1 / 6.3 | 13.3 / 27.6 |
+| Tap to update, slowest 5% (ms) | 47.8 / 9.9 | 48.5 / 13.9 | 47.0 / 46.8 |
+| First load (ms) | 448 / 467 | 591 / 558 | 1,282 / 409 |
+| Reopen the app (ms) | 1,556 / 1,272 | 1,520 / 1,366 | 1,610 / 1,472 |
+
+[Full report](docs/benchmarks/android-17a-comparison.md)
+
+</details>
+
+### Saving a change
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/saving-changes-dark.svg">
+  <img alt="Typical time to save nine kinds of change. Values are in the table below." src="docs/assets/saving-changes-light.svg">
+</picture>
+
+Most changes took about as long as hand-written SQLite. Resetting a form and adding 100 events at once were clearly slower.
+
+<details>
+<summary>Compare with Drizzle, TypeORM and Ionic Storage</summary>
+
+Typical time until the screen updates, in milliseconds. Each value is the median of six rounds.
+
+| Change | NgRx SQLite | Hand-written SQLite | Drizzle | TypeORM | Ionic Storage | Classic NgRx (not saved) |
 |---|---:|---:|---:|---:|---:|---:|
-| First ready (ms) | 387 | 476 PB | 321 | 600 PB | 409 | 1278 PB |
-| Relaunch ready (ms) | 1498 | 1702 PB | 1398 | 1616 **FAIL** | 1519 | 1743 PB |
-| Toggle p50 (ms) | 4.2 | 16.4 PB | 7.7 | 16.9 PB | 30.4 | 16.5 PASS |
-| Toggle p95 (ms) | 11.9 | 64.7 PB | 17.4 | 69.2 PB | 54.0 | 62.3 PASS |
-| Emit p50 (ms) | 0.1 | 3.4 PB | 0.1 | 3.5 PB | 0.1 | 3.5 PB |
-| Emit p95 (ms) | 0.4 | 5.3 PB | 0.4 | 5.4 PB | 0.5 | 5.5 **FAIL** |
-| JS heap, loaded (MB) | 4.6 | 5.5 CB | 7.1 | 5.5 PASS | 18.5 | 5.5 PASS |
-| JS heap, after relaunch (MB) | 4.6 | 5.0 CB | 7.0 | 5.0 PASS | 18.5 | 5.0 PASS |
-| PSS total, loaded (MB) | 222 | 234 PB | 229 | 242 PB | 241 | 239 PASS |
-| PSS total, after relaunch (MB) | 221 | 221 PASS | 225 | 221 PASS | 237 | 222 PASS |
+| Change one key | 11.55 | 11.85 | 12.85 | 12.75 | 20.65 | 3.20 |
+| Change ten keys | 10.90 | 11.20 | 12.70 | 11.90 | 20.35 | 2.65 |
+| Replace a large object | 13.45 | 11.15 | 12.70 | 11.60 | 18.55 | 1.55 |
+| Edit a form field | 9.40 | 7.95 | 9.40 | 9.20 | 8.70 | 1.90 |
+| Edit a field 4 levels deep | 8.75 | 8.45 | 8.40 | 7.60 | 8.60 | 4.90 |
+| Edit a field 10 levels deep | 9.10 | 8.10 | 8.75 | 9.15 | 9.55 | 3.05 |
+| Reset a form | 26.60 | 10.10 | 9.15 | 10.25 | 8.25 | 5.20 |
+| Append 100 events | 17.95 | 13.05 | 14.55 | 14.55 | 14.85 | 4.45 |
+| Change a counter | 3.70 | 3.35 | 3.50 | 3.60 | 3.50 | 0.10 |
 
-Lists overall: **12 PASS / 16 PLATFORM-BOUND / 3 CODE-BOUND / 2 FAIL** of 33 metrics.
+[Method and raw data](docs/benchmarks/android-persistence-18-2026-12-17/README.md)
 
-Remaining list FAILs:
-- 10k relaunch is 48 ms over its allowance.
-- 50k emit p95 is 0.18 ms over.
+</details>
 
-At 10k and 50k items, sqlite keeps the JS heap flat (about 5 MB, against classic's 7–19 MB), because only the visible page is held in memory.
+### Latest phase: faster resets and bulk adds
 
-### Flat objects and workflow state (shapes)
+Phase 19 (19 December 2026) tried two ways to speed up the slowest changes. **Neither is in the store**, because both slowed the first load of 50,000 items by more than the project allows. The second attempt came closest:
 
-These workloads use flat objects of 50 / 500 / 5000 keys and a nested workflow form with drafts and events. Values are emit p50 in ms.
-
-| Workload | classic | sqlite | Verdict |
+| Measure | Current store | Second attempt | Result |
 |---|---:|---:|---|
-| Single key write, K=50 / 500 / 5000 | 0.4 / 0.4 / 1.6 | 10.3 / 9.2 / 11.1 | FAIL |
-| 10-key write, K=50 / 500 / 5000 | 0.4 / 0.5 / 1.5 | 9.4 / 10.5 / 11.5 | FAIL |
-| Replace 1% of keys, K=50 / 500 / 5000 | 0.4 / 0.4 / 0.4 | 7.7 / 9.5 / 13.9 | PB / PB / FAIL |
-| Workflow field edit, depth 1 / 4 / 10 | 0.4 / 0.4 / 0.5 | 8.6 / 8.7 / 8.5 | FAIL / FAIL / PB |
-| Workflow step change | 0.3 | 9.4 | FAIL |
-| Workflow form reset | 0.3 | 31.3 | FAIL |
-| Append 100 events | 0.4 | 12.6 | FAIL |
-| Load cycle (with simulated API) | 8.4 | 15.1 | PASS |
-| Relaunch ready | 1470 ms | 921 ms | PASS |
+| Reset a form | 26.70 ms | 22.95 ms | 14% faster |
+| Append 100 events | 15.30 ms | 13.90 ms | 9% faster, but only in three of six rounds |
+| First load of 50,000 items | n/a | +71.4 ms against the reference build | Over the 58.0 ms limit |
 
-Shapes overall: **3 PASS / 54 PLATFORM-BOUND / 0 CODE-BOUND / 29 FAIL** of 86 metrics.
+The phase did add seven regression tests. [Phase 19 results](docs/benchmarks/android-workflow-19-2026-12-19/README.md)
 
-The p95 latencies are mostly PLATFORM-BOUND. The remaining FAILs are:
-- median single writes, about 1–3 ms above the store-free commit+render floor;
-- reset and append100;
-- burst backlog (1–2 pending emissions against classic's 0; see ADR-0105);
-- heap and PSS at small state sizes.
+### How it scores
 
-Every write is persisted and committed before subscribers are notified. Classic keeps state only in memory, so its sub-millisecond emits have no durability cost.
+The project checks 119 measurements against classic NgRx. In the [last full run](docs/benchmarks/android-17a-comparison.md) (17 December 2026):
 
-### Status: Phase 16 goals met (2026-11-05)
-Both goals are met as defined, but not every metric is now within its allowance. The rows listed below are still raw FAIL in the reports; they are closed by a user acceptance or by an evidenced-limit ADR.
+- **16** matched or beat classic NgRx.
+- **70** were slower or larger, within the measured cost of saving to SQLite or loading the store's own code.
+- **33** were over that limit. Most are small changes, form resets, bulk adds and memory use with little data.
 
-**Large lists (33 metrics, 16L20):** 31 measure within the allowance (12 PASS / 16 PB / 3 CB). Two are accepted by the user as limitations:
+All results come from an Android 15 (API 35) emulator with release builds, so expect different times on a phone.
 
-| Metric | Over allowance | ADR |
-|---|---:|---|
-| 10k relaunch (one-time cold-start cost) | 48 ms | [ADR-0145](docs/decisions/0145-relaunch-startup-limit-accepted.md) |
-| 50k emit p95 | 0.18 ms | [ADR-0152](docs/decisions/0152-50k-emit-p95-accepted.md) |
+## Testing
 
-**Shapes (86 metrics, 16av):** 57 measure within the allowance (3 PASS / 54 PB). The other 29 are documented as evidenced limits:
+Use the in-memory driver when a test needs the real store:
 
-| Rows | Gap | Cause | ADR |
-|---|---|---|---|
-| Workflow reset ×4 | 14–19 ms over | The `onState` compatibility bridge must materialise the whole feature | [0146](docs/decisions/0146-onstate-reset-evidenced-limit.md) |
-| Append 100 events, replace at K=5000 ×4 | 3–6 ms over | Multi-row native writes plus the diff and copy persistence needs | [0147](docs/decisions/0147-bulk-write-evidenced-limits.md) |
-| Burst backlog ×3 | 2 vs 0 | A store-free commit+render control shows the same backlog | [0148](docs/decisions/0148-burst-backlog-platform-tail.md) |
-| Small writes ×9 | 0.4–3.2 ms over | One native commit plus a serial post-commit refresh (notify-after-commit) | [0149](docs/decisions/0149-small-write-post-commit-limit.md) |
-| JS heap ×5 | +0.7–1.8 MB | Library code plus the persistence metadata the write path needs | [0150](docs/decisions/0150-shape-heap-metadata-limit.md) |
-| PSS ×4 | +10–18 MB | Native SQLite/plugin and WebView working set; partly attributed | [0151](docs/decisions/0151-shape-pss-working-set-limit.md) |
+```ts
+import { provideStore, SqlJsDriver } from 'ngrx-sqlite-store';
 
-In practice, sqlite trades write latency and some memory for durable persistence:
-- **Writes:** a persisted write emits in about 8–14 ms, against about 0.4 ms for in-memory NgRx. A reset through the classic bridge takes about 31 ms.
-- **Memory:** process memory is a few MB higher.
-- **Large lists:** at 10k–50k items the JS heap stays near 5 MB, against 7–19 MB for classic.
-
-The per-run history is in [docs/decisions/README.md](docs/decisions/README.md), and the evidence is under [docs/benchmarks](docs/benchmarks).
-
----
-
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 22.2.3.
-
-## Development server
-
-To start a local development server, run:
-
-```bash
-ng serve
+TestBed.configureTestingModule({
+  providers: [provideStore(reducers, { sqlite: { driver: new SqlJsDriver() } })],
+});
 ```
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+## Good to know
 
-## Code scaffolding
+- **State must be plain JSON.** Dates, Maps, Sets and class instances are not supported.
+- **State now persists.** To start a feature fresh on each launch, set `persist: false` for it. Router state already works this way.
+- **Changing a feature's shape needs a plan.** Raise its `version`, and choose `onVersionMismatch: 'reseed'` to replace the old data.
+- **Effects run after the save.** They always see the saved state.
 
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+[All options](docs/public-api-contract.md#sqlite-options)
 
-```bash
-ng generate component component-name
-```
+## Set it up by hand
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+<details>
+<summary>Steps if you would rather not use the setup command</summary>
 
-```bash
-ng generate --help
-```
+1. In this repository, run `npm ci`, `npm run build:lib`, then `npm pack` inside `dist/ngrx-sqlite-store`.
+2. In your app, install that `.tgz` file with `@capacitor/core@8`, `@capacitor-community/sqlite@8`, `@ngrx/entity@22`, `jeep-sqlite@2.8.0` and `sql.js@1`.
+3. Import `provideStore`, `provideState`, `StoreModule`, `createFeature`, `createReducer` and the selector functions from `ngrx-sqlite-store`. Import `createEntityAdapter` from `ngrx-sqlite-store/entity`.
+4. Import `onState as on` from `ngrx-sqlite-store` in files with classic reducers.
+5. Copy the [example driver](projects/harness/src/app/store-impl/sqlite/driver.ts) and pass it to your root store: `provideStore(reducers, { sqlite: { driver: createHarnessDriver } })`.
+6. Copy [sql-wasm.wasm](projects/ngrx-sqlite-store/assets/sql-wasm.wasm) to your app's `assets` folder for browser development.
 
-## Building
+</details>
 
-To build the project run:
+## Work on the store
 
-```bash
-ng build
-```
+| Command | What it does |
+|---|---|
+| `npm run test:lib` | Run the library tests |
+| `npm run e2e` | Run the same browser tests on classic NgRx and SQLite |
+| `npm run build:lib` | Build the package |
+| `npm run docs:charts` | Redraw the charts from the saved results |
+| `npm run android:sqlite` | Prepare the Android test app |
 
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
+[Architecture](docs/architecture.md) · [Decisions](docs/decisions/README.md) · [Open questions](docs/open-questions.md) · [Benchmarks](docs/benchmarks) · [Test app](projects/harness/README.md)
 
-## Running unit tests
+## Licence
 
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
-
-```bash
-ng test
-```
-
-## Running end-to-end tests
-
-For end-to-end (e2e) testing, run:
-
-```bash
-ng e2e
-```
-
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
-
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+[MIT](LICENSE)
